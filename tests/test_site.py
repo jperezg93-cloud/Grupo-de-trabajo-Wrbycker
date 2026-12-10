@@ -98,24 +98,27 @@ class SiteTests(unittest.TestCase):
                 self.assertNotIn("linktr.ee", actual.lower())
 
     def test_v31_premium_gateway_preserves_canon_links_and_brand(self):
-        original = (DOCS / "laboratorio/puerta-v3/index.html").read_text(encoding="utf-8")
         refined = (DOCS / "laboratorio/puerta-v31/index.html").read_text(encoding="utf-8")
         fallback = (DOCS.parent / "laboratorio/puerta-v31/index.html").read_text(encoding="utf-8")
         logo_pattern = r'<img alt="Monograma wb original de WrBycker" src="([^"]+)"'
-        original_logo = re.search(logo_pattern, original)
         refined_logo = re.search(logo_pattern, refined)
-        self.assertIsNotNone(original_logo)
         self.assertIsNotNone(refined_logo)
-        self.assertEqual(original_logo.group(1), refined_logo.group(1))
         external_links = r'href="(https?://[^"]+)"'
-        self.assertEqual(sorted(re.findall(external_links, original)),
-                         sorted(re.findall(external_links, refined)))
+        self.assertEqual(sorted(re.findall(external_links, refined)),
+                         ["https://craveu.ai/es/user/uKmNfqCo","https://fonts.googleapis.com","https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap","https://fonts.gstatic.com","https://github.com/jperezg93-cloud","https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/","https://jperezg93-cloud.github.io/wrbycker-universe/","https://sayloai.com","https://www.cycleai.ai/es/app/profile/994251662","https://www.facebook.com/wrbycker93","https://www.instagram.com/wrbycker93","https://www.seaart.ai/user/15195065505d9c6f5faefeab86cef2aa?pageName=personal_center_page","https://x.com/_wrbycker93"])
         self.assertIn("No porque se haga igual", refined)
         self.assertIn("background:#030305", refined)
         self.assertIn("backdrop-filter:blur(16px)", refined)
         self.assertIn("prefers-reduced-motion", refined)
         self.assertNotIn("<script", refined)
         self.assertIn("url=../../docs/laboratorio/puerta-v31/", fallback)
+
+    def test_retired_gateway_prototypes_redirect(self):
+        for version in ("puerta-v2", "puerta-v3"):
+            page = (DOCS / "laboratorio" / version / "index.html").read_text(encoding="utf-8")
+            self.assertIn('url=../puerta-v31/', page)
+            self.assertIn('href="../puerta-v31/"', page)
+            self.assertLess(len(page), 1500)
 
     def test_root_brand_link_works_in_both_pages_modes(self):
         root = DOCS.parent
