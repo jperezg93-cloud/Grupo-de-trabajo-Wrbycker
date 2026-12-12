@@ -6,15 +6,19 @@ const SCOPE = self.registration.scope;
 const SCOPE_KEY = new URL(SCOPE).pathname.replace(/[^a-z0-9]/gi, "-");
 const PREFIX = "wrbycker-control-" + SCOPE_KEY + "-";
 const CACHE = PREFIX + "v16";
-const CORE = ["index.html", "app.css", "logic.js", "app.js", "manifest.webmanifest"];
-const OPTIONAL = ["../brand/wb-icon.svg", "wb-icon-192-v2.png", "wb-icon-512-v2.png", "../favicon.svg"];
+// The stable launch URL and the older /docs/app/ installation use the same files.
+const files = self.wrbyckerFiles || "./";
 const asset = (name) => new URL(name, SCOPE).href;
+const CORE = ["index.html", "manifest.webmanifest", files + "app.css", files + "logic.js", files + "app.js"];
+const OPTIONAL = ["../brand/wb-icon.svg", "wb-icon-192-v2.png", "wb-icon-512-v2.png", "../favicon.svg"]
+  .map((name) => files + name);
+const STATIC = new Set([...CORE, ...OPTIONAL].map(asset));
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     // The complete app shell must be saved before the worker activates.
-    await cache.addAll(CORE.map(asset));
+    await cache.addAll(CORE.map((name) => new Request(asset(name), { cache: "reload" })));
     // Missing icon/favicons must not break offline installation.
     await Promise.allSettled(OPTIONAL.map((name) => cache.add(asset(name))));
     await self.skipWaiting();
@@ -36,10 +40,10 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin ||
-      !url.pathname.startsWith(new URL(SCOPE).pathname)) return;
+  if (url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
+    if (url.pathname !== new URL(SCOPE).pathname && url.pathname !== new URL(asset("index.html")).pathname) return;
     event.respondWith((async () => {
       // Prefer fresh app HTML online; preserve the cached shell for offline use.
       const cache = await caches.open(CACHE);
@@ -57,6 +61,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Serve only this installation's enumerated resources, including the shared logo.
+  if (!STATIC.has(url.href)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const cached = await cache.match(request);

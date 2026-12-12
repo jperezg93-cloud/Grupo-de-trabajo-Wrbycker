@@ -1,9 +1,9 @@
+import hashlib
 from html.parser import HTMLParser
 from pathlib import Path
 import re
-import hashlib
-from urllib.parse import urlsplit, urljoin
 import unittest
+from urllib.parse import urljoin, urlsplit
 
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
@@ -63,9 +63,8 @@ class SiteTests(unittest.TestCase):
         self.assertIn("SIN BACKEND", self.page)
         self.assertIn("no ejecuta el agente", self.page)
 
-    def test_pages_paths_resolve_in_both_publish_modes(self):
-        # GitHub's automatic Pages workflow uploads the whole repository,
-        # while the custom workflow uploads the docs/ directory.
+    def test_both_installed_paths_resolve(self):
+        # Both launch paths remain valid for existing installations.
         root = DOCS.parent
         public_root = (root / "index.html").read_text(encoding="utf-8")
         self.assertIn('url=docs/', public_root)
@@ -73,27 +72,30 @@ class SiteTests(unittest.TestCase):
             with self.subTest(app=app):
                 document = (app / "index.html").read_text(encoding="utf-8")
                 self.assertNotIn('http-equiv="refresh"', document)
-                for asset in ("app.css", "app.js", "logic.js", "sw.js",
+                for asset in ("sw.js",
                               "manifest.webmanifest", "index.html"):
                     self.assertTrue((app / asset).is_file(), asset)
                 self.assertIn('href="manifest.webmanifest"', document)
-                self.assertIn('src="app.js"', document)
-                self.assertIn('src="logic.js"', document)
+                for asset in ("app.js", "logic.js", "app.css"):
+                    src = asset if app == DOCS / "app" else "../docs/app/" + asset
+                    self.assertIn(f'"{src}"', document)
+                    self.assertEqual((app / src).resolve(), DOCS / "app" / asset)
+                self.assertIn('class="portal-link"', document)
                 self.assertIn('data-offline-status', document)
 
     def test_two_app_shells_share_logic_and_layout(self):
         root = DOCS.parent
         for path in ("app.js", "app.css", "logic.js"):
-            self.assertEqual((root / "app" / path).read_bytes(),
-                             (DOCS / "app" / path).read_bytes())
+            self.assertFalse((root / "app" / path).exists())
+            self.assertTrue((DOCS / "app" / path).is_file())
         root_html = (root / "app/index.html").read_text(encoding="utf-8")
         docs_html = (DOCS / "app/index.html").read_text(encoding="utf-8")
-        self.assertEqual(root_html.replace('../docs/favicon.svg', '../favicon.svg')
+        self.assertEqual(root_html.replace('../docs/app/', '').replace('../docs/favicon.svg', '../favicon.svg')
                          .replace('../docs/brand/wb-icon.svg', '../brand/wb-icon.svg'),
                          docs_html)
 
     def test_gateway_urls_work_with_both_pages_publish_roots(self):
-        # Custom workflow publishes docs/; automatic Pages publishes repository root.
+        # Root redirects and their destinations are both part of the site.
         root = DOCS.parent
         for short_path in ("puerta/index.html", "laboratorio/puerta-v2/index.html"):
             with self.subTest(path=short_path):
@@ -257,7 +259,9 @@ class SiteTests(unittest.TestCase):
     def test_gateway_routes_and_original_artwork(self):
         page = (DOCS / "puerta/index.html").read_text(encoding="utf-8")
         preview = (DOCS / "laboratorio/puerta-v31/index.html").read_text(encoding="utf-8")
-        links = lambda html: sorted(re.findall(r'<a [^>]*href="(https://[^"]+)"', html))
+        def links(html):
+            return sorted(re.findall(r'<a [^>]*href="(https://[^"]+)"', html))
+
         self.assertEqual(links(page), links(preview))
         self.assertEqual(len(links(page)), 10)
         self.assertEqual(page.count("../brand/wrbycker.jpg"), 3)
@@ -272,9 +276,8 @@ class SiteTests(unittest.TestCase):
     def test_deployed_files_and_fragments_resolve(self):
         root = DOCS.parent
         documents = {}
-        for file in root.rglob("*.html"):
-            if any(part.startswith(".") for part in file.relative_to(root).parts):
-                continue
+        for file in [*root.glob("*.html"), *DOCS.rglob("*.html"), root / "app/index.html",
+                     root / "puerta/index.html", *root.glob("laboratorio/*/index.html")]:
             parsed = DocumentInfo()
             parsed.feed(file.read_text(encoding="utf-8"))
             self.assertEqual(len(parsed.ids), len(set(parsed.ids)), file)
