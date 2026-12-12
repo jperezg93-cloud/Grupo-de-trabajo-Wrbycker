@@ -17,7 +17,7 @@ Los valores se aproximaron a partir de los colores dominantes del kit PNG aproba
 
 - `wb-icon.svg` es un trazado automático **aproximado** a partir del PNG del icono aprobado, destinado a favicon, cabeceras y navegadores compatibles con iconos SVG. No sustituye al archivo maestro de diseño ni a un SVG producido manualmente con trazados verificados.
 - El kit maestro PNG transparente y las versiones horizontal/monocromática aprobadas se conservan como referencia del proyecto de identidad. Esta actualización de web no intenta reconstruir el texto `wrbycker` con otra tipografía.
-- Las dos rutas PWA ahora utilizan los iconos PNG oficiales `docs/app/icon-192.png` y `docs/app/icon-512.png`, optimizados a partir del isotipo aprobado. El manifest prioriza los PNG para Android; el SVG sigue como favicon y símbolo de las cabeceras. Algunos iconos ya instalados pueden tardar en actualizarse por la caché del navegador/sistema.
+- Las dos rutas PWA ahora utilizan los iconos PNG oficiales `docs/app/wb-icon-192-v2.png` y `docs/app/wb-icon-512-v2.png`, optimizados a partir del isotipo aprobado. El manifest prioriza los PNG para Android; el SVG sigue como favicon y símbolo de las cabeceras. Algunos iconos ya instalados pueden tardar en actualizarse por la caché del navegador/sistema.
 - Nunca reemplazar `localStorage`, `start_url`, `scope` ni las claves de datos de Control Center al actualizar recursos de marca.
 
 ## Aplicación coherente
@@ -27,21 +27,8 @@ Los valores se aproximaron a partir de los colores dominantes del kit PNG aproba
 - Enlace de afiliados: se mantiene exclusivamente en Linktree, con sus avisos propios. La identidad visual común **no** significa integrar anuncios o datos de OurDream en la aplicación.
 - Cualquier nueva variante comercial o comunitaria debe usar el mismo isotipo y añadir solo un subtítulo; no alterar el logo madre.
 
-## Publicación Android — versión 6 de caché
+## Rutas de marca y aplicaciones instaladas
 
-- Los PNG de 192 × 192 y 512 × 512 sustituyeron a los iconos provisionales. Sus bordes, tipografía del isotipo y color se derivaron del PNG aprobado por el creador.
-- Ambas versiones de GitHub Pages (`/app/` y `/docs/app/`) conservan sus rutas, `start_url`, `scope` y almacenamiento `localStorage` sin cambios.
-- La caché de recursos estáticos de la PWA cambia de `v5` a `v6`. Nunca borrar los datos del sitio ni desinstalar la aplicación por un cambio de icono. El respaldo JSON es una medida adicional de seguridad.
-- No modifica ni reemplaza el logotipo completo PNG de la identidad, ni incluye afiliados o enlaces externos nuevos.
+El JPG de la Puerta y de la revisión V3.1 reside en `brand/wrbycker.jpg`. Se extrajo sin recomprimir la imagen aprobada. Los iconos de los dos tamaños conservan las rutas versionadas del manifest. Los PNG sin sufijo tenían los mismos bytes y ya no se usan en el despliegue.
 
-## Actualización del icono en Chrome 144 y posteriores — octubre de 2026
-
-Google cambió el mecanismo de actualización de iconos a partir de Chrome 144: modificar el contenido del PNG **sin cambiar su URL** ya no basta para activar la revisión, porque el navegador evita descargar iconos si el listado de rutas del manifest no cambia.
-
-- Se conservaron los PNG originales por compatibilidad y se añadieron **los mismos archivos aprobados** bajo las URL nuevas `wb-icon-192-v2.png` y `wb-icon-512-v2.png`.
-- Se cambió exclusivamente `icons[].src` en ambos manifests y el precaché de recursos estáticos; `id`, `start_url` y `scope` permanecen exactamente iguales.
-- El service worker de ambas rutas utiliza caché `v7`; el contenido local del usuario no se borra, y su respaldo JSON se conserva por precaución.
-- El icono de la aplicación instalada puede requerir que el propietario acepte una propuesta **«Revisar actualización de la aplicación»** desde el menú de Chrome, o que Chrome programe una actualización. No borrar datos de Chrome ni desinstalar la PWA para forzar el icono.
-- Si la app es solo un acceso directo al sitio y no una WebAPK instalada, es posible que el icono del acceso directo no cambie automáticamente.
-
-Fuente técnica oficial: https://developer.chrome.com/blog/improvements-to-web-app-updates (21 de enero de 2026).
+El navegador puede tardar en actualizar los iconos instalados. Nunca borres el almacenamiento ni desinstales la aplicación para actualizar su marca.
