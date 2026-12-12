@@ -1,11 +1,7 @@
 name: Deploy Wrbycker Site
 on:
-  push:
-    branches: [main]
-    paths:
-      - "docs/**"
-      - "marca.html"
-      - ".github/workflows/pages.yml"
+  # Pages already publishes main from the repository root.
+  # Keep a manual fallback with the same public paths.
   workflow_dispatch:
 
 permissions:
@@ -17,12 +13,14 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Validate site
         run: |
-          python -m unittest discover -s tests -p 'test_site.py' -v
+          python -m unittest discover -s tests -v
+          node --test tests/test_app_logic.cjs
           node --check docs/main.js
           node --check docs/app/logic.js
           node --check docs/app/app.js
@@ -30,14 +28,18 @@ jobs:
       - name: Check packaged PWA assets
         run: |
           test -s docs/app/manifest.webmanifest
-          test -s docs/app/icon-192.png
-          test -s docs/app/icon-512.png
+          test -s docs/app/wb-icon-192-v2.png
+          test -s docs/app/wb-icon-512-v2.png
+      - name: Package public routes only
+        run: |
+          mkdir _site
+          cp -R app docs laboratorio puerta *.html robots.txt sitemap.xml .nojekyll _site/
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./docs
+          path: ./_site
   deploy:
     needs: build
     runs-on: ubuntu-latest
