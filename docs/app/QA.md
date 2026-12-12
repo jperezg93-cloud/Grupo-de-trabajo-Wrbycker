@@ -1,4 +1,4 @@
-# Wrbycker Control Center — verificación de versiones 1.0 y 1.1
+# Wrbycker Control Center — verificación de la versión 1.2.0
 
 ## Alcance gratuito
 
@@ -11,7 +11,7 @@ Los datos viven en `localStorage` del navegador de ese dispositivo. No se sincro
 - Python `unittest`: herramientas del agente local, autorización para notas, límites de rutas y auditoría.
 - Node `node --test`: modelos de datos, importación segura, formatos de prompts, fichas de personajes, reglas locales, manifest, iconos y ausencia de scripts externos en la app.
 - Comprobación de sintaxis del JavaScript y validación de web en GitHub Actions.
-- Despliegue del directorio `docs/` sobre GitHub Pages, con origen HTTPS público.
+- Validación de las entradas de Pages, los recursos compartidos y los dos scopes en HTTPS.
 
 Las pruebas automáticas **no equivalen** a una auditoría de seguridad externa ni sustituyen las pruebas de uso en un celular real.
 
@@ -60,7 +60,7 @@ La conexión con modelos comerciales de IA, la operación permanente de agentes 
 
 1. Vuelve a activar Wi‑Fi y abre la app instalada al menos una vez mientras hay conexión.
 2. Entra a **Configuración → Estado del producto** y comprueba el mensaje **«Acceso sin conexión preparado ✓»**. Si no aparece, no continúes con la prueba offline.
-3. En Configuración, exporta un respaldo JSON antes de limpiar datos o reinstalar.
+3. En Configuración, exporta un respaldo JSON. No borres datos ni reinstales para probar.
 4. Cierra por completo la app, activa modo avión sin Wi‑Fi y vuelve a abrirla desde su icono.
 5. Comprueba que la tarea de prueba y las demás funciones siguen visibles.
 
@@ -68,14 +68,14 @@ Si el icono sigue mostrando únicamente la pantalla de arranque, abre con conexi
 
 Una prueba de Node simula el service worker con red deshabilitada para ambas estructuras de publicación. No reemplaza la aceptación final con un Android real.
 
-## Pruebas recomendadas de Control Center 1.1 (pendientes de aceptación Android)
+## Regresión de la consolidación
 
-1. Antes de actualizar, **exporta el JSON** de datos en Configuración y consérvalo. No borres datos ni desinstales.
-2. Abre la PWA con internet una vez para permitir que se prepare la caché v8. Comprueba «Acceso sin conexión preparado ✓».
-3. Desde Resumen, busca una palabra guardada en alguna tarea, idea, prompt o personaje. Comprueba que aparece una coincidencia y que abre su sección.
-4. Repite una búsqueda con diferente combinación de mayúsculas y acentos.
-5. Si seleccionas un respaldo JSON, verifica que la confirmación muestre **los cinco conteos del archivo y los cinco actuales**. Pulsa **Cancelar** para comprobar que tus datos permanecen intactos. Para probar restauración real, usa una instalación de prueba o un respaldo previamente validado.
-6. Activa modo avión, reinicia la PWA y prueba el buscador sin internet.
-7. Verifica el enlace «Inicio Wrbycker», que abre el portafolio, sin cambiar la instalación de la aplicación.
+El propietario confirmó «Más» en la versión anterior con caché v16. Esa confirmación corresponde a la instalación previa. En la consolidación se probó con Chromium y perfiles de prueba independientes.
 
-**La restauración todavía sustituye todo el contenido local**; no fusiona respaldos. Estas pruebas no se marcan como superadas hasta recibir confirmación real desde Android.
+1. Abrir Resumen en móvil. Probar «Abrir Prompt Studio» y volver a Inicio.
+2. Abrir y cerrar «Más» por toque externo y Escape. Entrar en Prompt Studio, Workflows, Archivos y Configuración. Verificar que el menú se cierre en cada destino.
+3. Revisar Tareas, Ideas y Personajes. En escritorio recorrer las ocho secciones desde la barra lateral.
+4. Con datos ficticios, comprobar guardado, búsqueda global, análisis de un archivo de prueba y exportación de las cinco colecciones. Verificar la persistencia al actualizar y recargar sin conexión.
+5. Con internet, abrir la Puerta desde Resumen en móvil y desde la barra superior en escritorio. Verificar el acceso a Universe sin transferencia de registros.
+
+Queda pendiente la comprobación en el teléfono físico tras esta publicación. Para conservar los datos, no borrar el almacenamiento ni restaurar archivos durante la verificación.

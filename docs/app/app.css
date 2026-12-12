@@ -143,6 +143,7 @@ select{cursor:pointer}
 
 /* Wrbycker UX Core 1.2: quiet surfaces, functional accent and reachable controls. */
 .creative-hero{margin:0 0 1rem;background:#a989ff;color:#141020;border-radius:30px;padding:clamp(1.3rem,4vw,2.3rem);min-height:255px;display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
+.portal-link{display:none}
 .creative-hero-top{display:flex;justify-content:space-between;align-items:center;align-self:stretch;font-size:.69rem;font-weight:850;letter-spacing:.09em}
 .creative-hero h2{font-size:clamp(1.85rem,4vw,3.2rem);line-height:1.07;max-width:19ch;letter-spacing:-.045em;margin:.3rem 0 0}
 .creative-hero p{max-width:42ch;margin:0;font-size:.91rem;color:#251b3b}
@@ -215,7 +216,9 @@ select{cursor:pointer}
     color:var(--m3-on-primary-container);
     box-shadow:none;
   }
-  .creative-hero-top{color:#d8cdf7}
+  .creative-hero-top{color:#d8cdf7;gap:.4rem;flex-wrap:wrap}
+  .portal-link{display:inline-flex;align-items:center;min-height:44px;color:inherit;letter-spacing:0;font-size:.8rem;text-decoration:underline;text-underline-offset:3px}
+  .portal-link:focus-visible{outline:2px solid var(--m3-secondary);outline-offset:3px}
   .creative-hero h2{font-size:clamp(1.8rem,8vw,2.45rem);letter-spacing:-.035em}
   .creative-hero p{color:#d6cfea;font-size:.93rem}
   .creative-hero-action{

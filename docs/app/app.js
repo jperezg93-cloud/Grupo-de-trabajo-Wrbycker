@@ -15,6 +15,7 @@
   let characterSelection = null;
   let toastTimeout;
   let unreadableStorage = false;
+  let savedSnapshot = null;
 
   function notify(message) {
     const el = $("#toast");
@@ -27,8 +28,10 @@
   function load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
+      savedSnapshot = raw;
       if (raw === null) return D.blank();
-      const parsed = D.parseBackup(raw);
+      // Existing local data can exceed the size cap for incoming files.
+      const parsed = D.validateData(JSON.parse(raw));
       if (!parsed) {
         unreadableStorage = true;
         notify("Los datos locales no tienen un formato válido. No se sobrescribirán sin restaurar o borrar explícitamente.");
@@ -36,7 +39,8 @@
       }
       return parsed;
     } catch (_) {
-      notify("El navegador no permite leer el almacenamiento local. Puedes trabajar temporalmente.");
+      unreadableStorage = true;
+      notify("No se pudieron leer los datos locales. Se conservarán sin sobrescribirlos.");
       return D.blank();
     }
   }
@@ -48,7 +52,20 @@
     const valid = D.validateData(next);
     if (!valid) { notify("No se guardó: datos inválidos o se alcanzó el límite de registros."); return false; }
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(valid));
+      const json = JSON.stringify(valid);
+      const previous = localStorage.getItem(STORAGE_KEY);
+      if (!allowReset && previous !== savedSnapshot) {
+        notify("Los datos cambiaron en otra pestaña. Recarga antes de guardar.");
+        return false;
+      }
+      // Existing oversized collections can shrink. New backups must fit the importer.
+      const bytes = new Blob([json]).size;
+      if (bytes > D.MAX_IMPORT_BYTES && bytes >= new Blob([previous || ""]).size) {
+        notify("Se alcanzó el límite de respaldo de 1 MB. Exporta tus datos antes de reducirlos.");
+        return false;
+      }
+      localStorage.setItem(STORAGE_KEY, json);
+      savedSnapshot = json;
       model = valid;
       unreadableStorage = false;
       render();
@@ -208,6 +225,7 @@
         next.tasks = next.tasks.map((item) =>
           item.id === record.id ? { ...item, status: selector.value } : item);
         if (commit(next)) notify("Estado actualizado.");
+        else selector.value = record.status;
       });
       actions.append(selector, deleteButton("tasks", record));
       item.append(heading, description, actions);
@@ -507,7 +525,7 @@
     });
 
     $("#export-data").addEventListener("click", () => download("wrbycker-respaldo-" +
-      new Date().toISOString().slice(0, 10), JSON.stringify(model, null, 2), "application/json", ".json"));
+      new Date().toISOString().slice(0, 10), JSON.stringify(model), "application/json", ".json"));
     $("#import-data").addEventListener("change", async (event) => {
       const file = event.target.files?.[0];
       if (!file) return;

@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const D = require("../docs/app/logic.js");
 
+const shared = path.resolve(__dirname, "../docs/app");
 const now = "2026-10-22T10:00:00.000Z";
 const task = (id = "task-1") => ({ id, createdAt: now, title: "Probar app", detail: "en el móvil", status: "pending" });
 const idea = (id = "idea-1") => ({ id, createdAt: now, title: "Módulo nuevo", detail: "Agregar una sección." });
@@ -139,7 +140,7 @@ test("rejects invalid file summaries", () => {
   assert.equal(D.textFileStats("hola", -1), null);
 });
 
-test("both publication modes provide installable manifests and real shell entrypoints", () => {
+test("both launch paths provide installable manifests and real shell entrypoints", () => {
   for (const relative of ["../docs/app", "../app"]) {
     const root = path.join(__dirname, relative);
     const m = JSON.parse(fs.readFileSync(path.join(root, "manifest.webmanifest"), "utf8"));
@@ -161,7 +162,7 @@ test("both publication modes provide installable manifests and real shell entryp
   }
 });
 
-test("each offline worker can launch without any network, in both Pages modes", async () => {
+test("each offline worker can launch without any network, on both installed paths", async () => {
   const vm = require("node:vm");
   for (const folder of ["app", "docs/app"]) {
     const root = path.join(__dirname, "..", folder);
@@ -171,6 +172,7 @@ test("each offline worker can launch without any network, in both Pages modes", 
     const cache = {
       addAll: async (urls) => { for (const url of urls) await cache.add(url); },
       add: async (url) => {
+        url = url.url || url;
         const target = path.join(__dirname, "..", new URL(url).pathname
           .split("/Grupo-de-trabajo-Wrbycker/")[1]);
         if (!fs.existsSync(target)) throw new Error("asset unavailable: " + url);
@@ -190,9 +192,18 @@ test("each offline worker can launch without any network, in both Pages modes", 
       addEventListener: (name, cb) => { handlers[name] = cb; },
       skipWaiting: async () => true, clients: { claim: async () => true },
     };
-    vm.runInNewContext(fs.readFileSync(path.join(root, "sw.js"), "utf8"), {
-      self, caches, URL, Promise, fetch: async () => { throw Error("Network offline"); },
+    const context = vm.createContext({
+      self, caches, URL, Promise, Request, fetch: async () => { throw Error("Network offline"); },
+      importScripts(src) {
+        const worker = path.resolve(root, src);
+        assert.equal(worker, path.join(shared, "sw.js"));
+        vm.runInContext(fs.readFileSync(worker, "utf8"), context);
+      },
     });
+    vm.runInContext(fs.readFileSync(path.join(root, "sw.js"), "utf8"), context);
+    for (const url of [scope + "private.json", scope + "app.js?secret=1", "https://example.org/wrbycker-universe/"]) {
+      handlers.fetch({request: {method: "GET", url}, respondWith() { assert.fail("unexpected cache access"); }});
+    }
     let install;
     handlers.install({ waitUntil(p) { install = p; } });
     await install;
@@ -206,11 +217,13 @@ test("each offline worker can launch without any network, in both Pages modes", 
     });
     const offlinePage = await reply;
     const html = await offlinePage.text();
-    assert.ok(html.includes('src="app.js"'), folder + " should open offline");
-    for (const name of ["app.js", "logic.js", "app.css"]) {
+    assert.ok(html.includes('app.js"'), folder + " should open offline");
+    const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|svg))"/g)].map((m) => m[1]);
+    assert.equal(assets.length, 6);
+    for (const name of assets) {
       let assetResponse;
       handlers.fetch({
-        request: { method: "GET", url: scope + name, mode: "no-cors" },
+        request: { method: "GET", url: new URL(name, scope).href, mode: "no-cors" },
         respondWith(p) { assetResponse = p; },
       });
       assert.ok((await (await assetResponse).text()).length > 200,
@@ -253,7 +266,7 @@ test("JSON restore control has one visible accessible picker in both builds", ()
   for (const folder of ["app", "docs/app"]) {
     const root = path.join(__dirname, "..", folder);
     const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-    const css = fs.readFileSync(path.join(root, "app.css"), "utf8");
+    const css = fs.readFileSync(path.join(shared, "app.css"), "utf8");
     assert.equal((html.match(/id="import-data"/g) || []).length, 1);
     assert.ok(html.includes('for="import-data" class="file-label"'));
     assert.ok(html.includes('aria-describedby="import-help"'));
@@ -264,13 +277,10 @@ test("JSON restore control has one visible accessible picker in both builds", ()
 });
 
 test("offline app and readiness check use the current v16 cache", () => {
-  for (const folder of ["app", "docs/app"]) {
-    const root = path.join(__dirname, "..", folder);
-    const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-    const js = fs.readFileSync(path.join(root, "app.js"), "utf8");
-    assert.ok(sw.includes('const CACHE = PREFIX + "v16";'));
-    assert.ok(js.includes('"-v16"'));
-  }
+  const sw = fs.readFileSync(path.join(shared, "sw.js"), "utf8");
+  const js = fs.readFileSync(path.join(shared, "app.js"), "utf8");
+  assert.ok(sw.includes('const CACHE = PREFIX + "v16";'));
+  assert.ok(js.includes('"-v16"'));
 });
 
 test("Spanish item counters use singular and plural correctly", () => {
@@ -283,12 +293,10 @@ test("Spanish item counters use singular and plural correctly", () => {
   assert.equal(D.countLabel(-1,"tarea","tareas"), "");
 });
 
-test("both app copies call the tested count formatter", () => {
-  for(const folder of ["app","docs/app"]){
-    const src = fs.readFileSync(path.join(__dirname,"..",folder,"app.js"),"utf8");
-    for(const type of ["tasks","ideas","prompts","characters","workflows"])
-      assert.ok(src.includes("D.countLabel(model."+type+".length"),folder+" "+type);
-  }
+test("the shared UI calls the tested count formatter", () => {
+  const src = fs.readFileSync(path.join(shared, "app.js"),"utf8");
+  for(const type of ["tasks","ideas","prompts","characters","workflows"])
+    assert.ok(src.includes("D.countLabel(model."+type+".length"),type);
 });
 
 test("both PWA manifests use the approved PNG launcher icons with correct native dimensions", () => {
@@ -309,7 +317,7 @@ test("both PWA manifests use the approved PNG launcher icons with correct native
     assert.equal(manifest.start_url, "./index.html");
     assert.equal(manifest.scope, "./");
     assert.equal(manifest.id, "./");
-    const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+    const sw = fs.readFileSync(path.join(shared, "sw.js"), "utf8");
     assert.ok(sw.includes("wb-icon-192-v2.png"));
     assert.ok(sw.includes("wb-icon-512-v2.png"));
     for (const icon of manifest.icons) {
@@ -343,13 +351,13 @@ test("global search finds tasks, ideas, prompts, characters and flows without al
   assert.equal(JSON.stringify(data), before);
 });
 
-test("global search is bundled in both publication modes without changing stored schema", () => {
+test("global search is bundled in both launch paths without changing stored schema", () => {
   for (const folder of ["app", "docs/app"]) {
     const root = path.join(__dirname, "..", folder);
     const html = fs.readFileSync(path.join(root,"index.html"),"utf8");
-    const js = fs.readFileSync(path.join(root,"app.js"),"utf8");
-    const logic = fs.readFileSync(path.join(root,"logic.js"),"utf8");
-    const css = fs.readFileSync(path.join(root,"app.css"),"utf8");
+    const js = fs.readFileSync(path.join(shared, "app.js"),"utf8");
+    const logic = fs.readFileSync(path.join(shared, "logic.js"),"utf8");
+    const css = fs.readFileSync(path.join(shared, "app.css"),"utf8");
     assert.equal((html.match(/id="global-search-input"/g)||[]).length, 1);
     assert.ok(html.includes('id="global-search-results"'));
     assert.ok(html.includes('aria-live="polite"'));
@@ -361,7 +369,7 @@ test("global search is bundled in both publication modes without changing stored
     assert.ok(css.includes(".global-result-button"));
     assert.ok(logic.includes("function searchRecords("));
     assert.ok(js.includes('"-v16"'));
-    assert.ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes('PREFIX + "v16"'));
+    assert.ok(fs.readFileSync(path.join(shared, "sw.js"),"utf8").includes('PREFIX + "v16"'));
   }
   assert.equal(D.VERSION, 1);
   assert.deepEqual(D.blank(), {version:1,tasks:[],ideas:[],prompts:[],characters:[],workflows:[]});
@@ -371,9 +379,9 @@ test("v1.2 mobile Creative Workspace uses existing modules and preserved local d
   for (const folder of ["app", "docs/app"]) {
     const root = path.join(__dirname, "..", folder);
     const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-    const css = fs.readFileSync(path.join(root, "app.css"), "utf8");
-    const js = fs.readFileSync(path.join(root, "app.js"), "utf8");
-    const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+    const css = fs.readFileSync(path.join(shared, "app.css"), "utf8");
+    const js = fs.readFileSync(path.join(shared, "app.js"), "utf8");
+    const sw = fs.readFileSync(path.join(shared, "sw.js"), "utf8");
     assert.ok(html.includes('class="creative-hero"'));
     assert.ok(html.includes('id="bento-pending"'));
     assert.ok(html.includes('id="bento-characters"'));
@@ -401,12 +409,10 @@ test("v1.2 mobile Creative Workspace uses existing modules and preserved local d
 });
 
 test("PWA navigations check for fresh HTML when online before cached fallback", () => {
-  for (const folder of ["app","docs/app"]) {
-    const sw = fs.readFileSync(path.join(__dirname,"..",folder,"sw.js"),"utf8");
-    const onlineStart = sw.indexOf("const fresh = await fetch(request)");
-    const fallback = sw.indexOf('const shell = await cache.match(asset("index.html"))');
-    assert.ok(onlineStart > 0 && fallback > onlineStart);
-    assert.ok(sw.includes('await cache.put(asset("index.html"), fresh.clone())'));
-    assert.ok(sw.includes("if (shell) return shell"));
-  }
+  const sw = fs.readFileSync(path.join(shared, "sw.js"),"utf8");
+  const onlineStart = sw.indexOf("const fresh = await fetch(request)");
+  const fallback = sw.indexOf('const shell = await cache.match(asset("index.html"))');
+  assert.ok(onlineStart > 0 && fallback > onlineStart);
+  assert.ok(sw.includes('await cache.put(asset("index.html"), fresh.clone())'));
+  assert.ok(sw.includes("if (shell) return shell"));
 });

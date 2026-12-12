@@ -1,38 +1,25 @@
-# Ecosistema WrBycker — arquitectura de marca
+# Ecosistema WrBycker
 
-## Propósito
+La [Puerta Principal](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/) es la entrada oficial. El [portafolio](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/marca.html), Agent Lab y la guía conservan direcciones propias.
 
-WrBycker es la **marca paraguas**; no es un solo producto. Bajo ella conviven dos identidades independientes:
+| Componente | Responsabilidad | Fuente |
+| --- | --- | --- |
+| Puerta Principal | Presentación, acceso a los dos espacios y enlaces del creador | `Grupo-de-trabajo-Wrbycker/docs/puerta/` |
+| [Universe](https://jperezg93-cloud.github.io/wrbycker-universe/) | Exploración pública de personajes, historias, skills y plataformas | [wrbycker-universe](https://github.com/jperezg93-cloud/wrbycker-universe) |
+| [Control Center](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/) | Gestión en el dispositivo de tareas, ideas, plantillas, fichas y workflows | `docs/app/` y entrada compatible `app/` |
 
-1. **Wrbycker Agent Lab / Control Center:** software de código abierto y herramientas gratuitas, con su guía, licencia y repositorio. Esta app no requiere enlaces de afiliación ni integra promociones dentro de sus herramientas.
-2. **WrBycker | IA y Afiliados:** recomendaciones, personajes y plataformas externas de creación con IA, incluyendo OurDream cuando corresponda. Se presenta desde Linktree, con avisos comerciales y restricciones de edad apropiadas.
+## Integración y datos
 
-**Portal común:** [Ecosistema WrBycker](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/ecosistema.html). Su función es explicar ambos caminos y dirigir a los destinos correctos sin mezclarlos.
+Los dos repositorios permiten publicar y revertir las aplicaciones por separado sin cambiar sus direcciones instaladas. Ambos espacios enlazan a la Puerta. Los tres mantienen el monograma aprobado. El tema claro de Universe y el oscuro de Control Center conservan sus estilos propios. Cada aplicación puede instalarse y abrirse sin conexión después de preparar su caché. Cambiar de sitio requiere conexión si el destino no está disponible localmente.
 
-## Enlaces y orden recomendados para Linktree
+Control Center 1.2.0 utiliza la caché v16. La lógica de datos está en `docs/app/logic.js`, los formularios y la navegación en `docs/app/app.js` y la presentación en `docs/app/app.css`. El HTML y el manifest de cada ruta mantienen su contexto de instalación. El worker de `app/` importa la implementación de `docs/app/sw.js`. Los tests comparan las entradas y simulan el arranque de ambas. La navegación móvil tiene un solo controlador en `wireEvents()`.
 
-Estos pasos **todavía requieren editar Linktree**: disponer de acceso a GitHub no permite administrar un perfil de Linktree. No modificar ni sustituir enlaces existentes de afiliación.
+El contenido público de Universe se mantiene en su repositorio. Control Center no publica ni sincroniza registros. Los enlaces entre sitios no transportan datos. Los dos proyectos comparten el origen `jperezg93-cloud.github.io`, por lo que el almacenamiento local puede ser leído por código del mismo origen. El scope de cada worker restringe las páginas que controla, pero no aísla el almacenamiento de otros proyectos. No guardar secretos ni añadir scripts de terceros.
 
-Colocar una nueva tarjeta en la sección de proyectos, preferentemente cerca de redes y portafolio:
+La interfaz de Control Center es pública. La gestión es local y no existe autenticación, autorización por roles ni backend de administración. Ocultar un enlace no limitaría el acceso. Toda gestión centralizada futura requeriría definir identidad, permisos y aislamiento antes de conectar datos reales.
 
-- **Título:** Wrbycker Control Center · Herramientas gratuitas
-- **Descripción:** Organiza ideas, crea personajes y prompts, y prueba herramientas locales sin registro.
-- **URL:** https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/
-- **Etiqueta (si existe):** Software / Código abierto / Gratis
+## Recursos separados
 
-Conservar OurDream y otras plataformas en una sección **separada** de recomendaciones. Identificar los enlaces comerciales con una divulgación clara del tipo «Enlaces de afiliado: puedo recibir una comisión por compras elegibles». Mostrar 18+ o avisos de contenido sensible según el destino y las opciones de Linktree.
+[Linktree](https://linktr.ee/wrbycker) conserva su función de enlaces y recomendaciones externas, con los avisos de afiliación o edad correspondientes. Los proyectos gratuitos funcionan sin afiliados. Agent Lab conserva su [arquitectura de CLI](ARCHITECTURE.md) independiente.
 
-El portal de GitHub contiene **solo un enlace al perfil general** https://linktr.ee/wrbycker; no crea redirecciones de afiliado, no altera parámetros de seguimiento, no almacena credenciales y no añade los destinos comerciales a la app PWA.
-
-## Comunicación pública
-
-- Una identidad visual coherente: nombre WrBycker, estilo tecnológico oscuro, colores violeta/menta en el área de software.
-- Voz de Agent Lab: técnica, gratuita, documentada, centrada en funciones demostrables y limitaciones reales.
-- Voz de IA y Afiliados: creativa, editorial, transparente sobre el patrocinio/afiliación y adecuada a la edad del público.
-- Se invita a descubrir otros proyectos, nunca se presenta una recomendación comercial como requisito para usar Control Center.
-
-## Estado y limitaciones
-
-- **Hecho en GitHub:** portal público del ecosistema y enlaces de navegación desde la web de Agent Lab, guía y habilidades.
-- **Pendiente en Linktree:** añadir enlace de retorno a Control Center y revisar categorías/avisos en el perfil desde su editor.
-- **No implementado:** inicio de sesión común, sincronización entre proyectos, API de Linktree o integración técnica de OurDream en Control Center. No se necesita nada de esto para la identidad de marca compartida.
+Ver [publicación, comprobaciones y recuperación](DEPLOY.md).

@@ -1,10 +1,16 @@
+import hashlib
 from html.parser import HTMLParser
 from pathlib import Path
 import re
 import unittest
+from urllib.parse import urljoin, urlsplit
 
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
+
+
+PUBLIC = "https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/"
+UNIVERSE = "https://jperezg93-cloud.github.io/wrbycker-universe/"
 
 
 class DocumentInfo(HTMLParser):
@@ -20,9 +26,11 @@ class DocumentInfo(HTMLParser):
             self.ids.append(props["id"])
         if tag == "html":
             self.html_lang = props.get("lang")
-        if tag == "link":
+        if tag in ("a", "link") and "href" in props:
             self.links.append(props.get("href"))
-        if tag == "script" and "src" in props:
+        if tag == "meta" and props.get("property") == "og:image":
+            self.links.append(props["content"])
+        if tag in ("script", "img") and "src" in props:
             self.links.append(props["src"])
 
 
@@ -55,9 +63,8 @@ class SiteTests(unittest.TestCase):
         self.assertIn("SIN BACKEND", self.page)
         self.assertIn("no ejecuta el agente", self.page)
 
-    def test_pages_paths_resolve_in_both_publish_modes(self):
-        # GitHub's automatic Pages workflow uploads the whole repository,
-        # while the custom workflow uploads the docs/ directory.
+    def test_both_installed_paths_resolve(self):
+        # Both launch paths remain valid for existing installations.
         root = DOCS.parent
         public_root = (root / "index.html").read_text(encoding="utf-8")
         self.assertIn('url=docs/', public_root)
@@ -65,27 +72,30 @@ class SiteTests(unittest.TestCase):
             with self.subTest(app=app):
                 document = (app / "index.html").read_text(encoding="utf-8")
                 self.assertNotIn('http-equiv="refresh"', document)
-                for asset in ("app.css", "app.js", "logic.js", "sw.js",
+                for asset in ("sw.js",
                               "manifest.webmanifest", "index.html"):
                     self.assertTrue((app / asset).is_file(), asset)
                 self.assertIn('href="manifest.webmanifest"', document)
-                self.assertIn('src="app.js"', document)
-                self.assertIn('src="logic.js"', document)
+                for asset in ("app.js", "logic.js", "app.css"):
+                    src = asset if app == DOCS / "app" else "../docs/app/" + asset
+                    self.assertIn(f'"{src}"', document)
+                    self.assertEqual((app / src).resolve(), DOCS / "app" / asset)
+                self.assertIn('class="portal-link"', document)
                 self.assertIn('data-offline-status', document)
 
     def test_two_app_shells_share_logic_and_layout(self):
         root = DOCS.parent
         for path in ("app.js", "app.css", "logic.js"):
-            self.assertEqual((root / "app" / path).read_bytes(),
-                             (DOCS / "app" / path).read_bytes())
+            self.assertFalse((root / "app" / path).exists())
+            self.assertTrue((DOCS / "app" / path).is_file())
         root_html = (root / "app/index.html").read_text(encoding="utf-8")
         docs_html = (DOCS / "app/index.html").read_text(encoding="utf-8")
-        self.assertEqual(root_html.replace('../docs/favicon.svg', '../favicon.svg')
+        self.assertEqual(root_html.replace('../docs/app/', '').replace('../docs/favicon.svg', '../favicon.svg')
                          .replace('../docs/brand/wb-icon.svg', '../brand/wb-icon.svg'),
                          docs_html)
 
     def test_gateway_urls_work_with_both_pages_publish_roots(self):
-        # Custom workflow publishes docs/; automatic Pages publishes repository root.
+        # Root redirects and their destinations are both part of the site.
         root = DOCS.parent
         for short_path in ("puerta/index.html", "laboratorio/puerta-v2/index.html"):
             with self.subTest(path=short_path):
@@ -98,24 +108,28 @@ class SiteTests(unittest.TestCase):
                 self.assertNotIn("linktr.ee", actual.lower())
 
     def test_v31_premium_gateway_preserves_canon_links_and_brand(self):
-        original = (DOCS / "laboratorio/puerta-v3/index.html").read_text(encoding="utf-8")
         refined = (DOCS / "laboratorio/puerta-v31/index.html").read_text(encoding="utf-8")
         fallback = (DOCS.parent / "laboratorio/puerta-v31/index.html").read_text(encoding="utf-8")
         logo_pattern = r'<img alt="Monograma wb original de WrBycker" src="([^"]+)"'
-        original_logo = re.search(logo_pattern, original)
         refined_logo = re.search(logo_pattern, refined)
-        self.assertIsNotNone(original_logo)
         self.assertIsNotNone(refined_logo)
-        self.assertEqual(original_logo.group(1), refined_logo.group(1))
+        self.assertEqual(refined_logo.group(1), "../../brand/wrbycker.jpg")
         external_links = r'href="(https?://[^"]+)"'
-        self.assertEqual(sorted(re.findall(external_links, original)),
-                         sorted(re.findall(external_links, refined)))
+        self.assertEqual(sorted(re.findall(external_links, refined)),
+                         ["https://craveu.ai/es/user/uKmNfqCo","https://fonts.googleapis.com","https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap","https://fonts.gstatic.com","https://github.com/jperezg93-cloud","https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/","https://jperezg93-cloud.github.io/wrbycker-universe/","https://sayloai.com","https://www.cycleai.ai/es/app/profile/994251662","https://www.facebook.com/wrbycker93","https://www.instagram.com/wrbycker93","https://www.seaart.ai/user/15195065505d9c6f5faefeab86cef2aa?pageName=personal_center_page","https://x.com/_wrbycker93"])
         self.assertIn("No porque se haga igual", refined)
         self.assertIn("background:#030305", refined)
         self.assertIn("backdrop-filter:blur(16px)", refined)
         self.assertIn("prefers-reduced-motion", refined)
         self.assertNotIn("<script", refined)
         self.assertIn("url=../../docs/laboratorio/puerta-v31/", fallback)
+
+    def test_retired_gateway_prototypes_redirect(self):
+        for version in ("puerta-v2", "puerta-v3"):
+            page = (DOCS / "laboratorio" / version / "index.html").read_text(encoding="utf-8")
+            self.assertIn('url=../puerta-v31/', page)
+            self.assertIn('href="../puerta-v31/"', page)
+            self.assertLess(len(page), 1500)
 
     def test_root_brand_link_works_in_both_pages_modes(self):
         root = DOCS.parent
@@ -124,7 +138,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('url=docs/marca.html', root_entry)
         self.assertIn('href="./docs/marca.html"', root_entry)
         self.assertIn('href="#proyectos"', official)
-        self.assertIn('href="app/"', official)
+        self.assertIn(f'href="{PUBLIC}app/"', official)
         self.assertIn('src="app/wb-icon-512-v2.png"', official)
 
     def test_approved_brand_is_shared_by_site_and_app(self):
@@ -153,7 +167,7 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('name="viewport"', html)
                 self.assertIn('href="guide.css"', html)
                 self.assertNotIn('src="https://', html)
-                self.assertIn('href="app/"', html)
+                self.assertIn(f'href="{PUBLIC}app/"', html)
         self.assertTrue((DOCS / "guide.css").is_file())
         self.assertIn("Sin registro", home)
 
@@ -165,7 +179,7 @@ class SiteTests(unittest.TestCase):
         skills = (DOCS / "habilidades.html").read_text(encoding="utf-8")
         for html in (homepage, guide, skills):
             self.assertIn('href="ecosistema.html"', html)
-        self.assertIn('href="app/"', ecosystem)
+        self.assertIn(f'href="{PUBLIC}app/"', ecosystem)
         self.assertIn('href="guia.html"', ecosystem)
         self.assertIn('href="https://linktr.ee/wrbycker"', ecosystem)
         self.assertIn("WrBycker | IA y Afiliados", ecosystem)
@@ -189,7 +203,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn("No porque se haga igual, va a ser igual.", brand)
         self.assertIn("Wrbycker no busca ser otra página de IA", brand)
         self.assertIn('href="index.html"', brand)
-        self.assertIn('href="app/"', brand)
+        self.assertIn(f'href="{PUBLIC}app/"', brand)
         self.assertIn('href="ecosistema.html"', brand)
         self.assertIn('href="https://linktr.ee/wrbycker"', brand)
         for project in ("Wrbycker Agent Lab", "Wrbycker Control Center", "Personajes y experiencias"):
@@ -220,7 +234,7 @@ class SiteTests(unittest.TestCase):
                              (DOCS / name).read_text(encoding="utf-8"))
         sitemap = ET.fromstring((DOCS / "sitemap.xml").read_text(encoding="utf-8"))
         locations = {node.text for node in sitemap.iter() if node.tag.endswith("}loc")}
-        expected = {"", "marca.html", "ecosistema.html", "guia.html", "habilidades.html", "app/"}
+        expected = {"", "puerta/", "consistencia.html", "marca.html", "ecosistema.html", "guia.html", "habilidades.html", "app/"}
         self.assertEqual(locations, {prefix + suffix for suffix in expected})
         self.assertIn("Sitemap: " + prefix + "sitemap.xml",
                       (DOCS / "robots.txt").read_text(encoding="utf-8"))
@@ -241,6 +255,45 @@ class SiteTests(unittest.TestCase):
             html = path.read_text(encoding="utf-8")
             self.assertIn("Control Center 1.2: herramientas locales", html)
             self.assertIn("v1.2.0", html)
+
+    def test_gateway_routes_and_original_artwork(self):
+        page = (DOCS / "puerta/index.html").read_text(encoding="utf-8")
+        preview = (DOCS / "laboratorio/puerta-v31/index.html").read_text(encoding="utf-8")
+        def links(html):
+            return sorted(re.findall(r'<a [^>]*href="(https://[^"]+)"', html))
+
+        self.assertEqual(links(page), links(preview))
+        self.assertEqual(len(links(page)), 10)
+        self.assertEqual(page.count("../brand/wrbycker.jpg"), 3)
+        for name, digest in (("brand/wrbycker.jpg", "c89b513212ded5305e87239be986da46f368b570c2a4af8189b8f56225000e12"), ("puerta/hero.webp", "cc37af73a7eb84cf38c2320a76f057e6fa144c0db3731c48ac8c5e42df148dfb")):
+            self.assertEqual(hashlib.sha256((DOCS / name).read_bytes()).hexdigest(), digest)
+        for name in ("puerta/index.html", "ecosistema.html", "marca.html"):
+            html = (DOCS / name).read_text(encoding="utf-8")
+            for target in (PUBLIC + "app/", UNIVERSE):
+                self.assertIn(f'href="{target}"', html)
+        self.assertIn(f'rel="canonical" href="{PUBLIC}puerta/"', page)
+
+    def test_deployed_files_and_fragments_resolve(self):
+        root = DOCS.parent
+        documents = {}
+        for file in [*root.glob("*.html"), *DOCS.rglob("*.html"), root / "app/index.html",
+                     root / "puerta/index.html", *root.glob("laboratorio/*/index.html")]:
+            parsed = DocumentInfo()
+            parsed.feed(file.read_text(encoding="utf-8"))
+            self.assertEqual(len(parsed.ids), len(set(parsed.ids)), file)
+            documents[file.resolve()] = parsed
+        for file, parsed in documents.items():
+            for link in parsed.links:
+                url = urljoin(PUBLIC + file.relative_to(root).as_posix(), link)
+                if not url.startswith(PUBLIC):
+                    continue
+                path = urlsplit(url[len(PUBLIC):])
+                asset = root / path.path
+                if asset.is_dir():
+                    asset /= "index.html"
+                self.assertTrue(asset.is_file(), f"{file} → {link}")
+                if path.fragment:
+                    self.assertIn(path.fragment, documents[asset.resolve()].ids, str(file))
 
     def test_first_skill_has_scoped_instructions(self):
         skill_path = DOCS.parent / "skills" / "wrbycker-workspace-report" / "SKILL.md"
