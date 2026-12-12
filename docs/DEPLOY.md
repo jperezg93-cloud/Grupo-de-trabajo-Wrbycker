@@ -1,55 +1,50 @@
-# Publicar el sitio en GitHub Pages
+# Publicación y recuperación de WrBycker
 
-El sitio estático se encuentra en `docs/index.html` y funciona sin clave de API, backend o base de datos.
+## Origen y rutas
 
-## Configuración inicial
+En `Grupo-de-trabajo-Wrbycker`, GitHub Pages publica la raíz de `main` mediante el proceso automático **pages build and deployment**. El flujo adicional **Deploy Wrbycker Site** queda como respaldo manual desde `main`. Publica las mismas rutas web. Antes ambos procesos competían al integrar cambios y uno de ellos publicaba solo `docs/`, por lo que el orden podía dejar rutas distintas en producción.
 
-Un administrador del repositorio debe realizar esta configuración **una sola vez**:
+Las entradas de la raíz conservan direcciones históricas. La Puerta redirige a `docs/puerta/`. La ruta instalada `app/` no redirige. Sirve su propio HTML y manifest, y carga los recursos compartidos de `docs/app/`. Mantener `docs/app/` para instalaciones anteriores. No publicar solo `docs/` ni mover las rutas. La raíz del repositorio es pública, incluidos los archivos de desarrollo. Excluir siempre datos de usuario, credenciales y archivos de entorno del control de versiones.
 
-1. Abre [Settings → Pages](https://github.com/jperezg93-cloud/Grupo-de-trabajo-Wrbycker/settings/pages).
-2. Bajo **Build and deployment → Source**, selecciona **GitHub Actions**.
-3. Guarda y ejecuta el workflow **Deploy Wrbycker Site** desde **Actions**, o crea un nuevo commit en `main` dentro de `docs/`.
-4. Comprueba el resultado en `https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/`.
+En `wrbycker-universe`, **Deploy Universe to GitHub Pages** valida cada solicitud a `main`. Solo publica al integrar en `main` o al lanzar manualmente desde esa rama. El paquete contiene la portada, el manifest, el worker y los recursos de Universe.
 
-Este flujo sube solo el contenido estático de la carpeta `docs/` mediante las acciones oficiales de GitHub. Los cambios en pull requests se revisan con pruebas; solo `main` publica.
+## Antes de integrar
 
-**Si el workflow de Pages falla por configuración**, verifica primero que el origen de publicación esté establecido en **GitHub Actions** y que Pages esté habilitado. El bot de ChatGPT que edita archivos puede no disponer de permiso de administración para cambiar esta preferencia.
+1. Registrar el SHA vigente de cada `main` y trabajar en una rama independiente.
+2. Desde la raíz del primer repositorio ejecutar lo siguiente.
 
-## Validar la web localmente
+   ```sh
+   python3 -m unittest discover -s tests -v
+   node --test tests/test_app_logic.cjs
+   for file in docs/main.js docs/app/*.js app/sw.js; do node --check "$file" || exit 1; done
+   ```
 
-Basta con abrir `docs/index.html` en un navegador moderno. Las rutas CSS, JS y SVG son relativas. Las herramientas de IA descritas se ejecutan en la CLI de Python, **no** en el sitio web.
+3. En Universe ejecutar `node --test tests/site.cjs`, `node --check assets/app.js` y `node --check sw.js`.
+4. Servir los dos sitios por HTTPS bajo sus nombres de proyecto. Probar ambas direcciones de Control Center, navegación de ida y vuelta desde la Puerta, las cuatro secciones de Universe y las [pruebas móviles](app/QA.md). Usar datos de prueba en un perfil aislado.
+5. Revisar el diff, comprobar las ejecuciones del SHA propuesto e integrar por solicitud. Si la base avanzó, revisar la diferencia y repetir la validación.
 
-```bash
-python -m unittest discover -s tests -v
-node --check docs/main.js
+## Verificación posterior
+
+Esperar a que Pages confirme el commit integrado. Comprobar el documento final, los recursos, el manifest, los iconos y los enlaces, además del código HTTP. Comparar los archivos servidos con el árbol integrado. Comprobar los tres destinos de [Ecosistema](ECOSYSTEM.md), el retorno, «Más» y el arranque sin conexión. Los workers deben actualizarse con internet. Si se cambia el contenido precargado, revisar la versión de caché y su comprobación en la interfaz.
+
+## Recuperación
+
+Antes de la consolidación del 12 de diciembre de 2026 se creó `recuperacion/pre-consolidacion-20261212` en ambos repositorios.
+
+| Repositorio | Commit previo |
+| --- | --- |
+| Grupo-de-trabajo-Wrbycker | `a5add03f006bc19ee471fe5bd31681cb5fae2757` |
+| wrbycker-universe | `9c195d8352c0a9f1d5290ea397a43e2790a55f37` |
+
+Si un despliegue falla, recuperar solo el repositorio afectado. Crear una rama desde la versión actual de `main` y revertir el merge de consolidación conservando el primer padre. Sustituir la variable por el SHA del merge que muestra la solicitud integrada.
+
+```sh
+git fetch origin
+git switch -c revertir-consolidacion origin/main
+git revert -m 1 "$SHA_DEL_MERGE"
+git diff --stat origin/recuperacion/pre-consolidacion-20261212 HEAD
 ```
 
-No incluyas credenciales, tokens, datos personales ni código dependiente de claves en la web estática pública.
+Si hubo cambios posteriores, preservar esos cambios y revisar los conflictos. Ejecutar las pruebas disponibles de la revisión recuperada y verificar las rutas antes de enviar la rama e integrar la reversión. Una reversión completa del primer sitio también recupera la configuración anterior de dos despliegues. Vigilar ambas ejecuciones y comprobar el artefacto final. Nunca forzar `main`, borrar el historial ni desinstalar las PWA.
 
-
-## Dos orígenes de publicación y rutas compatibles
-
-Este repositorio puede mostrar dos workflows de Pages: `pages build and deployment` (GitHub, generado automáticamente cuando el origen es una rama) y `Deploy Wrbycker Site` (Actions propio, publica `docs/`). Son artefactos **diferentes** y pueden terminar en distinto orden.
-
-Para que las direcciones públicas anunciadas funcionen en ambos modos, existen dos entradas de compatibilidad en la raíz del repositorio:
-
-- `/index.html` redirige a `/docs/` cuando GitHub sirve el repositorio completo.
-- `/app/index.html` sirve una copia completa de la PWA, sin redirección, cuando GitHub publica el repositorio completo.
-
-Cuando el workflow propio publica únicamente `docs/`, se usan directamente `docs/index.html` y `docs/app/index.html`, sin redirección. Las pruebas automatizadas validan las dos páginas de inicio y ambas aplicaciones completas, incluidos los arranques sin red.
-
-**La configuración recomendada sigue siendo Settings → Pages → Build and deployment → Source: GitHub Actions**, que evita que el workflow automático de Jekyll genere otra publicación. El acceso público principal permanece en `https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/` y el de la aplicación en `.../app/`.
-
-Si ves un 404 tras una publicación, abre `https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/docs/app/` como enlace alternativo mientras revisas el origen configurado.
-
-
-## PWA offline compatible con ambos artefactos
-
-El fallo detectado al abrir la PWA en modo avión después de instalarla se trató en v1.0.1:
-
-- Si se despliega solamente `docs/`, la aplicación está en `docs/app/index.html` (servida públicamente como `/app/`).
-- Si se despliega toda la raíz mediante el workflow automático de GitHub, la aplicación **también** está en `app/index.html`, con copias de los archivos estáticos necesarios y su propio service worker. No usa una redirección para iniciar.
-- Los dos modos emplean el mismo código funcional y el mismo nombre de almacenamiento local. Las rutas del favicon y de iconos son relativas a cada publicación.
-- Los tests comprueban que ambas copias están sincronizadas y simulan un arranque completamente sin red.
-
-Para evitar duplicaciones y errores futuros, sigue siendo recomendable dejar **un solo origen de publicación: GitHub Actions** en Settings → Pages. Después de publicar una nueva versión de la PWA, sus usuarios deben abrirla con internet para que pueda instalarse el nuevo caché; nunca borres sus datos locales sin exportar respaldo.
+Git recupera código y archivos públicos. Los datos locales no están en Git. No limpiar almacenamiento. Una restauración JSON requiere respaldo previo y confirmación del propietario porque reemplaza las colecciones locales.

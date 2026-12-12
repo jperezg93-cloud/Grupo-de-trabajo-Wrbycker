@@ -11,7 +11,7 @@
 - [x] Informe de inventario local, gratuito y sin API, con exportación JSON
 - [x] Carpeta de ejemplo de uso
 - [x] Sitio estático adaptable a móviles, sin rastreadores
-- [x] Flujo de publicación para GitHub Pages (requiere activar GitHub Pages en Settings)
+- [x] Publicación en GitHub Pages
 - [x] Plantillas de incidencias y pull requests
 - [x] Nuevas pruebas del informe y sitio estático
 
@@ -51,5 +51,6 @@
 ## Control Center 1.2 — experiencia móvil
 - [x] Inicio Bento y protagonista visual creativo con contenido real del almacenamiento.
 - [x] Navegación inferior en móvil y acceso a los ocho módulos.
-- [x] Documentación UX Core y caché offline v9 en ambas rutas.
-- [ ] Prueba visual y funcional en Android del propietario, incluida apertura sin conexión.
+- [x] Documentación UX Core y caché v16 en ambas entradas.
+- [x] «Más» confirmado por el propietario en v16 antes de consolidar.
+- [ ] Revisar la instalación física en Android tras la consolidación, incluida la apertura sin conexión.

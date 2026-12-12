@@ -1,29 +1,7 @@
-# Puerta Principal WrBycker — preparación segura
+# Puerta Principal WrBycker
 
-Estado: **HTML original incorporado en esta rama**. La publicación pública depende de integrar la rama y confirmar el despliegue. No se ha sustituido ninguna página.
+[Entrada oficial](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/) · [Arquitectura](../ECOSYSTEM.md) · [Despliegue y recuperación](../DEPLOY.md)
 
-## Fuente aprobada
+La página conserva el diseño y los diez destinos del HTML aprobado el 21 de noviembre de 2026. Se mantienen la ilustración WebP y el logotipo JPG originales sin recomprimir. El logo se sirve una vez desde `../brand/wrbycker.jpg` y se reutiliza en la revisión V3.1. Google Fonts es opcional y hay tipografías de sistema de respaldo.
 
-Archivo original: `ACTIVOS_RECIENTES/Puerta_principal_Wrbycker_FINAL.html` dentro del respaldo maestro del 21/11/2026.
-
-Destino propuesto: `docs/puerta/index.html`.
-
-La página original debe copiarse **sin cambiar su contenido ni su identidad visual**. Los enlaces de Control Center y Universe ya son absolutos. La imagen principal está incorporada como data URI, así que no requiere subirla por separado. El documento utiliza Google Fonts como mejora visual.
-
-## Condiciones de publicación
-
-1. No editar `docs/marca.html`, `marca.html`, `docs/index.html`, `docs/app/`, ni `app/`.
-2. No alterar el monograma `wb`; conservar enlaces y no incorporar afiliados OurDream/Soulkyn ni Linktree.
-3. Mantener intactos manifest, service workers, scope, start_url y almacenamiento local de Control Center.
-4. Añadir únicamente `docs/puerta/index.html`; realizar commit en esta rama.
-5. Revisar diff y verificar enlaces, accesibilidad y vista móvil.
-6. Crear pull request contra main. El workflow `.github/workflows/pages.yml` solo despliega los cambios de `docs/**` integrados en main; tener esta rama no publica la página.
-7. Tras aprobar e integrar, comprobar la dirección `https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/`.
-
-## Reversión
-
-Para revertir el despliegue, se revierte exclusivamente el commit que añade `docs/puerta/index.html`. No se eliminan datos locales ni se modifica la PWA.
-
-## Seguimiento
-
-El HTML aprobado ya se añadió sin cambios de contenido desde el respaldo. No marcar publicación terminada hasta verificar el despliegue real.
+La ruta `/puerta/` abre esta página desde la raíz de Pages. La revisión Obsidian Frost V3.1 sigue en `/laboratorio/puerta-v31/`. Las direcciones anteriores de V2 y V3 conducen a esa revisión. Las pruebas verifican los destinos, la integridad de los gráficos y las rutas de compatibilidad.

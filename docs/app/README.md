@@ -40,14 +40,10 @@ Los tests JavaScript se encuentran en `tests/` de la raíz del repositorio.
 
 `logic.js` concentra validación, modelos de datos, plantillas y reglas y también puede ejecutarse con Node para pruebas. `app.js` solo controla formularios, interfaz y almacenamiento. `sw.js` almacena los recursos estáticos de la aplicación para uso sin conexión, sin ejecutar tareas programadas. `manifest.webmanifest` habilita el modo instalable.
 
-## Novedades de Control Center 1.1 (octubre de 2026)
+## Versión 1.2.0 y caché v16
 
-- **Búsqueda global de solo lectura:** desde el Resumen, busca palabras de tareas, ideas, plantillas, personajes y workflows. Tolera mayúsculas y acentos y permite abrir la sección relacionada.
-- **Vista previa de restauración:** al elegir un respaldo JSON válido muestra la cantidad de registros por módulo en el archivo y en el dispositivo antes de pedir confirmación. **Sigue reemplazando los datos locales**; todavía no fusiona respaldos, así que exporta los datos existentes antes.
-- **Navegación unificada:** acceso directo desde la app al portafolio principal de wrbycker.
-- La caché estática cambia a v8 para actualizar la PWA. Se conservan `localStorage`, el formato JSON de versión 1, el identificador de manifest, las rutas y el alcance de instalación.
-- Esta versión no tiene IA generativa, sincronización, búsqueda remota ni servidor. Todo se ejecuta localmente; no hay rastreo.
+Ambas entradas de instalación comparten los recursos y el controlador de navegación. La barra móvil muestra Inicio, Tareas, Ideas, Personajes y «Más». Este último abre Prompt Studio, Workflows, Archivos y Configuración. El enlace a la Puerta está en el Resumen móvil y en la navegación de escritorio.
 
-## Nueva navegación móvil 1.2
+La clave `wrbycker.control-center.v1`, el esquema JSON 1 y los manifiestos se conservan. Si otra pestaña modificó los registros, vuelve a abrir la vista antes de editar. Un contenido local ilegible se protege frente a escrituras normales. La aplicación evita que una colección crezca más allá del límite de importación de 1 MB. Si una colección anterior ya lo supera, se puede consultar y exportar, pero el importador mantiene su límite. Conserva ese archivo y comprueba su tamaño antes de plantear una restauración.
 
-Inicio creativo con tarjeta protagonista, Bento de tareas/personajes/Prompt Studio y barra inferior para Inicio, Tareas, Ideas, Personajes y «Más» (los cuatro módulos restantes). Los contadores usan los registros locales. [Reglas de UX](UX_CORE.md). La PWA usa caché v9; no borrar datos ni reinstalar para actualizar.
+[Separación de responsabilidades y límites del almacenamiento](../ECOSYSTEM.md).

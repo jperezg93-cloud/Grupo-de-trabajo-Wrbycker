@@ -6,6 +6,8 @@
 
 **Versiones actuales: Agent Lab CLI v0.2.0 y Control Center web 1.2.0.** Proyecto independiente en desarrollo; no es producto de seguridad auditado, ni un servidor MCP. Python 3.11+ y librería estándar para ejecución; OpenAI API es opcional.
 
+[Puerta Principal](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/) · [Universe](https://jperezg93-cloud.github.io/wrbycker-universe/) · [Control Center](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/) · [Arquitectura del ecosistema](docs/ECOSYSTEM.md)
+
 ## Empezar sin gastar créditos API
 
 ```bash
@@ -81,10 +83,10 @@ Una [bitácora de prueba exploratoria](docs/consistencia.html) documenta observa
 
 ## Web y documentación
 
-El sitio estático está en [`docs/index.html`](docs/index.html) y se puede abrir sin servidor. Hay un workflow preparado para desplegarlo mediante GitHub Pages **cuando se configure GitHub Pages como origen GitHub Actions** en Settings → Pages. No afirma ejecutar IA en el navegador y no solicita API keys.
+GitHub Pages sirve Agent Lab y la Puerta desde la raíz del repositorio. La aplicación instalada en `app/` comparte código con `docs/app/`. Los datos de Control Center permanecen en el navegador y la interfaz se puede abrir públicamente.
 
-- [Página pública (una vez activada)](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/)
-- [Cómo activar GitHub Pages](docs/DEPLOY.md)
+- [Agent Lab](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/)
+- [Publicar, comprobar y recuperar](docs/DEPLOY.md)
 - [Arquitectura y límites](docs/ARCHITECTURE.md)
 - [Hoja de ruta](docs/ROADMAP.md)
 - [Cómo contribuir](CONTRIBUTING.md)
