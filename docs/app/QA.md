@@ -1,3 +1,18 @@
+# WrBycker Control Center V2 · Aceptación
+
+## Prueba de actualización en perfil aislado
+
+1. En v1.2.0, crear una tarea, una idea, una plantilla, un personaje y una regla manual. Exportar JSON y conservar la copia fuera del navegador.
+2. Abrir V2 en el mismo origen y perfil. Comprobar que se muestra Inicio, que las cinco colecciones permanecen y que una nueva exportación coincide con la anterior. Probar por separado `/app/` y `/docs/app/`.
+3. En un perfil nuevo, revisar los siete apartados de ayuda, comenzar y volver a la bienvenida desde Configuración. Verificar que la barra deje visible la firma al terminar el desplazamiento.
+4. En Más, recorrer las ocho herramientas con teclado. Comprobar el foco, Escape, el cierre por toque exterior y el retorno al botón de apertura. Probar Plantillas y la apertura de un registro en Prompt Studio.
+5. Ejecutar una conversión y pulsar varias veces seguidas. Debe aparecer un solo registro con el aviso arriba del panel. Esperar a que se habilite Repetir. Cancelar, verificar los contadores y luego confirmar una repetición. Cambiar el registro de origen y repetir en sentido inverso.
+6. En el perfil de prueba, intentar importar un archivo inválido. Cancelar la vista previa de un respaldo anterior y comprobar que no haya escrituras. Confirmar el reemplazo solo con datos de laboratorio y comparar la exportación.
+7. Comprobar el estado sin conexión en Configuración. Cerrar, cortar la red y volver a abrir. Verificar logo, datos, edición y respaldo. No limpiar almacenamiento para actualizar.
+8. En Android físico queda por comprobar la instalación o actualización desde el navegador, el arranque desde el icono en modo avión, el teclado virtual, los gestos, las áreas seguras y TalkBack.
+
+La prueba opcional de navegador se describe en [README.md](README.md). Los resultados históricos que siguen corresponden a versiones anteriores.
+
 # Wrbycker Control Center — verificación de la versión 1.2.0
 
 ## Alcance gratuito

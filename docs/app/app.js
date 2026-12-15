@@ -1,4 +1,4 @@
-/* Wrbycker Control Center v1.2 — local, dependency-free browser UI. */
+/* WrBycker Control Center V2 — local, dependency-free browser UI. */
 (() => {
   "use strict";
   const D = window.WrbyckerData;
@@ -17,12 +17,24 @@
   let unreadableStorage = false;
   let savedSnapshot = null;
 
+  const workflowRuns = new Map();
+  const repeatDelay = 1600;
+  const panel = $("#panel");
+  const moreMenu = $("#dock-more-menu");
+  const moreButton = $("#dock-more");
+  const views = new Map([["summary", "Resumen"], ["more", "Más"]]);
+  for (const button of moreMenu.querySelectorAll("[data-view]")) {
+    views.set(button.dataset.view, button.textContent.trim());
+  }
+
+  // Keep the live region inside the active modal (other DOM is inert).
   function notify(message) {
     const el = $("#toast");
+    const parent = panel.open ? panel : document.body;
+    if (el.parentNode !== parent) parent.append(el);
     el.textContent = message;
-    el.hidden = false;
     window.clearTimeout(toastTimeout);
-    toastTimeout = window.setTimeout(() => { el.hidden = true; }, 4500);
+    toastTimeout = window.setTimeout(() => { el.textContent = ""; }, 4500);
   }
 
   function load() {
@@ -44,7 +56,7 @@
       return D.blank();
     }
   }
-  function commit(next, allowReset = false) {
+  function commit(next, allowReset = false, onSaved) {
     if (unreadableStorage && !allowReset) {
       notify("Los datos anteriores no se sobrescribirán. Usa Configuración para restaurar un respaldo o borrarlos.");
       return false;
@@ -67,6 +79,8 @@
       localStorage.setItem(STORAGE_KEY, json);
       savedSnapshot = json;
       model = valid;
+      if (allowReset) workflowRuns.clear();
+      onSaved?.();
       unreadableStorage = false;
       render();
       return true;
@@ -116,33 +130,86 @@
     btn.addEventListener("click", () => removeRecord(type, record.id));
     return btn;
   }
-  function openView(view) {
-    const known = ["overview", "tasks", "ideas", "prompts", "characters", "flows", "workspace", "settings"];
-    if (!known.includes(view)) view = "overview";
+  function setIntro(expanded) {
+    $("#intro").hidden = !expanded;
+    $("#learn").textContent = expanded ? "Ocultar información" : "Conoce las herramientas";
+    $("#learn").setAttribute("aria-expanded", String(expanded));
+  }
+
+  function openView(view, focusId) {
+    const modal = views.has(view);
+    const welcome = view === "welcome";
+    const title = $("#panel-title");
+    if (!modal && !welcome) view = "overview";
+    if (!modal && panel.open) panel.close();
+    $("#welcome-screen").hidden = !welcome;
+    $("#view-overview").hidden = welcome;
+    $("#dock").hidden = welcome;
+    const target = view === "more" ? moreMenu : $("#view-" + view);
     for (const section of $$(".view")) {
-      const active = section.id === "view-" + view;
-      section.hidden = !active;
-      section.classList.toggle("is-visible", active);
+      section.hidden = section !== target;
     }
     for (const nav of $$("[data-view]")) {
-      const active = nav.dataset.view === view;
-      nav.classList.toggle("is-active", active);
-      if (active) nav.setAttribute("aria-current", "page");
+      if (nav.dataset.view === view) nav.setAttribute("aria-current", "page");
       else nav.removeAttribute("aria-current");
     }
-    const moreMenu = $("#dock-more-menu");
-    if (moreMenu) moreMenu.hidden = true;
-    const moreButton = $("#dock-more");
-    if (moreButton) moreButton.setAttribute("aria-expanded", "false");
+    moreButton.setAttribute("aria-expanded", String(view === "more"));
     history.replaceState(null, "", "#" + view);
-    const title = $("#view-" + view + " h1");
-    if (title) title.focus({ preventScroll: true });
+    if (modal) {
+      const status = $("#toast");
+      if (status.parentNode === panel) status.textContent = "";
+      else panel.append(status);
+      title.textContent = views.get(view);
+      // A shortcut opens the same form, without scrolling through older records.
+      for (const list of $$("#view-tasks .collection, #view-ideas .collection")) {
+        list.hidden = Boolean(focusId);
+      }
+      if (!panel.open) panel.showModal();
+      panel.scrollTop = 0;
+      if (focusId) $("#" + focusId).focus();
+      else title.focus({ preventScroll: true });
+      return;
+    }
+    if (welcome) setIntro(focusId === "intro");
+    $(welcome ? "#welcome-title" : "#overview-title").focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
+  function drawInstruments() {
+    function shape(parent, tag, attributes) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+      parent.append(node);
+    }
+    for (let i = 0; i < 60; i++) {
+      const a = i * Math.PI / 30;
+      shape($("#ticks"), "line", {
+        x1: 120 + 99 * Math.sin(a), y1: 120 - 99 * Math.cos(a),
+        x2: 120 + 112 * Math.sin(a), y2: 120 - 112 * Math.cos(a),
+        "stroke-width": 2.8, "stroke-linecap": "round"
+      });
+    }
+    for (let i = 0; i < 84; i++) {
+      shape($("#studioDots"), "circle", {
+        cx: 5 + i % 28 * 10, cy: 5 + Math.floor(i / 28) * 10,
+        r: 2, fill: "#b99afa", opacity: .15 + .85 * Math.abs(Math.sin(i * .7))
+      });
+    }
+  }
+
   function overview() {
-    $("#metric-pending").textContent = model.tasks.filter((x) => x.status !== "done").length;
-    $("#metric-done").textContent = model.tasks.filter((x) => x.status === "done").length;
+    const total = model.tasks.length;
+    const done = model.tasks.filter((item) => item.status === "done").length;
+    const percent = total ? Math.round(done / total * 100) : 0;
+    $("#percent").textContent = percent + "%";
+    $("#dial").setAttribute("aria-label", "Progreso de tareas, " + percent + "%");
+    $("#count").textContent = done + " de " + total + (total === 1 ? " tarea completada" : " tareas completadas");
+    $("#status").textContent = !total ? "Listo para comenzar." : done === total ? "Todo listo." : "En movimiento.";
+    $$("#ticks line").forEach((tick, i) => {
+      tick.setAttribute("stroke", i < Math.round(percent * .6) ? "#b99afa" : "#292929");
+    });
+    $("#metric-pending").textContent = total - done;
+    $("#metric-done").textContent = done;
     $("#metric-ideas").textContent = model.ideas.length;
     const pending = model.tasks.filter((x) => x.status !== "done").slice(-4).reverse();
     const taskList = $("#overview-tasks");
@@ -163,8 +230,6 @@
     }
     $("#metric-prompts").textContent = model.prompts.length;
     $("#metric-characters").textContent = model.characters.length;
-    $("#bento-pending").textContent = model.tasks.filter((x) => x.status !== "done").length;
-    $("#bento-characters").textContent = model.characters.length;
   }
 
   function searchAll() {
@@ -220,11 +285,15 @@
         option.selected = value === record.status;
         selector.append(option);
       }
+      selector.dataset.task = record.id;
       selector.addEventListener("change", () => {
         const next = copyModel();
         next.tasks = next.tasks.map((item) =>
           item.id === record.id ? { ...item, status: selector.value } : item);
-        if (commit(next)) notify("Estado actualizado.");
+        if (commit(next)) {
+          list.querySelector('[data-task="' + record.id + '"]')?.focus({ preventScroll: true });
+          notify("Estado actualizado.");
+        }
         else selector.value = record.status;
       });
       actions.append(selector, deleteButton("tasks", record));
@@ -257,7 +326,22 @@
     const saved = $("#saved-prompts");
     clear(saved);
     const opt = element("option", "", "Nueva plantilla"); opt.value = ""; saved.append(opt);
+    const library = $("#template-list");
+    clear(library);
+    if (!model.prompts.length) appendEmpty(library, "Aún no tienes plantillas guardadas.");
     for (const record of model.prompts) {
+      const row = element("li");
+      const edit = element("button", "global-result-button");
+      edit.type = "button";
+      edit.append(element("strong", "", record.title), element("small", "", record.template.slice(0, 120)),
+        element("span", "", "Abrir en Prompt Studio"));
+      edit.addEventListener("click", () => {
+        saved.value = record.id;
+        saved.dispatchEvent(new Event("change"));
+        openView("prompts");
+      });
+      row.append(edit);
+      library.prepend(row);
       const option = element("option", "", record.title);
       option.value = record.id;
       saved.append(option);
@@ -267,7 +351,7 @@
     const list = $("#prompt-presets");
     clear(list);
     for (const preset of D.DEFAULT_PROMPTS) {
-      const btn = element("button", "preset-button", preset.title + " ↗");
+      const btn = element("button", "preset-button", preset.title);
       btn.type = "button";
       btn.addEventListener("click", () => {
         promptSelection = null;
@@ -311,7 +395,8 @@
           $("#character-" + field).value = record[field];
         }
         $("#character-submit").textContent = "Guardar cambios";
-        $("#character-form").scrollIntoView({ behavior: "smooth", block: "start" });
+        $("#character-title").focus();
+        $("#character-form").scrollIntoView({ block: "start" });
       });
       const exportBtn = element("button", "mini-button", "Exportar ficha");
       exportBtn.type = "button";
@@ -335,12 +420,33 @@
       const actions = element("div", "entry-actions");
       const run = element("button", "mini-button", "Ejecutar");
       run.type = "button";
+      run.dataset.flow = record.id;
+      const source = record.kind === "idea_to_task" ? model.ideas.at(-1) : model.tasks.at(-1);
+      const previous = workflowRuns.get(record.id);
+      const repeat = previous && previous.source === source?.id;
+      const remaining = repeat ? previous.until - performance.now() : 0;
+      if (repeat) run.textContent = "Repetir";
+      if (remaining > 0) {
+        run.setAttribute("aria-disabled", "true");
+        setTimeout(() => run.removeAttribute("aria-disabled"), remaining);
+      }
       run.addEventListener("click", () => {
+        // The list is rebuilt on every write. Guard the operation, not just the old button.
+        if (!run.isConnected || run.hasAttribute("aria-disabled") ||
+            (repeat && performance.now() < previous.until)) return;
         const label = record.kind === "idea_to_task" ? "tarea" : "idea";
-        if (!window.confirm("¿Crear una nueva " + label + " a partir del elemento más reciente?")) return;
+        if (!source) return notify("No hay elementos para convertir.");
+        const question = repeat
+          ? "Ya ejecutaste este flujo con «" + source.title + "». ¿Crear otra " + label + " con el mismo contenido?"
+          : "¿Crear una nueva " + label + " a partir de «" + source.title + "»?";
+        if (!window.confirm(question)) return;
         const result = D.runWorkflow(model, record.id, newId(), stamp());
-        if (!result) { notify("No hay elementos para convertir o se alcanzó el límite."); return; }
-        if (commit(result)) notify("Flujo ejecutado. Se creó una " + label + " local.");
+        if (!result) return notify("No hay elementos para convertir o se alcanzó el límite.");
+        if (!commit(result, false, () => {
+          workflowRuns.set(record.id, { source: source.id, until: performance.now() + repeatDelay });
+        })) return;
+        list.querySelector('[data-flow="' + record.id + '"]').focus({ preventScroll: true });
+        notify("Flujo ejecutado. Se creó una " + label + " local.");
       });
       actions.append(run, deleteButton("workflows", record));
       item.append(heading, detail, actions);
@@ -373,32 +479,35 @@
   }
 
   function wireEvents() {
-    // Single navigation owner for desktop, mobile dock and overview shortcuts.
-    const moreButton = $("#dock-more");
-    const moreMenu = $("#dock-more-menu");
-    moreButton.addEventListener("click", (event) => {
-      event.stopPropagation();
-      moreMenu.hidden = !moreMenu.hidden;
-      moreButton.setAttribute("aria-expanded", String(!moreMenu.hidden));
-    });
+    $("#start").addEventListener("click", () => openView("overview"));
+    $("#learn").addEventListener("click", () => setIntro($("#intro").hidden));
+    moreButton.addEventListener("click", () => openView("more"));
     for (const btn of $$("[data-view]")) {
       btn.addEventListener("click", () => openView(btn.dataset.view));
     }
     for (const btn of $$("[data-go]")) {
-      btn.addEventListener("click", () => openView(btn.dataset.go));
+      btn.addEventListener("click", () => openView(btn.dataset.go, btn.dataset.focus));
     }
-    document.addEventListener("click", (event) => {
-      if (!moreMenu.hidden && !moreMenu.contains(event.target) && !moreButton.contains(event.target)) {
-        moreMenu.hidden = true;
-        moreButton.setAttribute("aria-expanded", "false");
-      }
+    $("#close").addEventListener("click", () => panel.close());
+    panel.addEventListener("click", (event) => {
+      if (event.target !== panel) return;
+      const bounds = panel.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) panel.close();
     });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !$("#dock-more-menu").hidden) {
-        $("#dock-more-menu").hidden = true;
-        $("#dock-more").setAttribute("aria-expanded", "false");
-        $("#dock-more").focus();
+    panel.addEventListener("close", () => {
+      if (panel.open) return;
+      moreButton.setAttribute("aria-expanded", "false");
+      if ($("#welcome-screen").hidden) {
+        history.replaceState(null, "", "#overview");
+        for (const nav of $$("[data-view]")) nav.removeAttribute("aria-current");
+        $('[data-view="overview"]').setAttribute("aria-current", "page");
       }
+      $("#toast").textContent = "";
+    });
+    $("#create-template").addEventListener("click", () => {
+      $("#prompt-new").click();
+      openView("prompts", "prompt-title");
     });
     $("#task-form").addEventListener("submit", (event) => {
       event.preventDefault();
@@ -406,7 +515,9 @@
       if (!title) return;
       if (addRecord("tasks", { title, detail: $("#task-detail").value.trim(),
         status: $("#task-status").value })) {
-        event.target.reset(); notify("Tarea guardada en este dispositivo.");
+        event.target.reset();
+        if ($("#view-tasks .collection").hidden) openView("tasks");
+        notify("Tarea guardada en este dispositivo.");
       }
     });
     $("#idea-form").addEventListener("submit", (event) => {
@@ -415,7 +526,9 @@
       const detail = $("#idea-detail").value.trim();
       if (!title || !detail) return;
       if (addRecord("ideas", { title, detail })) {
-        event.target.reset(); notify("Idea guardada en este dispositivo.");
+        event.target.reset();
+        if ($("#view-ideas .collection").hidden) openView("ideas");
+        notify("Idea guardada en este dispositivo.");
       }
     });
     $("#global-search-input").addEventListener("input", searchAll);
@@ -559,25 +672,40 @@
 
   function initialize() {
     model = load();
+    drawInstruments();
     wireEvents(); render();
-    openView(location.hash.slice(1) || "overview");
-    window.addEventListener("hashchange", () => openView(location.hash.slice(1)));
+    // Existing profiles and direct links start at work. No new storage key or dummy record.
+    const firstVisit = !unreadableStorage && savedSnapshot === null;
+    openView(location.hash.slice(1) || (firstVisit ? "welcome" : "overview"));
+    window.addEventListener("hashchange", () => {
+      if (location.hash !== "#main") openView(location.hash.slice(1));
+    });
     // Installation is not the same as offline readiness. Show the real status.
     const updateStatus = (message) => {
       for (const element of document.querySelectorAll("[data-offline-status]")) element.textContent = message;
     };
-    if ("serviceWorker" in navigator && location.protocol === "https:") {
+    if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
+      const checkCache = async () => {
+        const controller = navigator.serviceWorker.controller;
+        if (!controller) return;
+        if (controller.state === "activating") {
+          controller.addEventListener("statechange", () => checkCache().catch(unavailable), { once: true });
+          return;
+        }
+        const scope = new URL("./", location.href);
+        const key = scope.pathname.replace(/[^a-z0-9]/gi, "-");
+        const name = "wrbycker-control-" + key + "-v17";
+        const shell = await caches.match(new URL("index.html", scope), { cacheName: name });
+        updateStatus(shell ? "Acceso sin conexión preparado ✓" :
+          "Caché sin conexión pendiente. Abre esta app con internet.");
+      };
+      const unavailable = () => updateStatus("Modo sin conexión pendiente. Vuelve a abrir con internet.");
       updateStatus("Preparando acceso sin conexión…");
-      navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      navigator.serviceWorker.addEventListener("controllerchange", () => checkCache().catch(unavailable));
+      navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
         .then(() => navigator.serviceWorker.ready)
-        .then(async () => {
-          const cacheNames = await caches.keys();
-          const here = new URL("./", location.href).pathname.replace(/[^a-z0-9]/gi, "-");
-          const matches = cacheNames.some((name) => name === "wrbycker-control-" + here + "-v16");
-          updateStatus(matches ? "Acceso sin conexión preparado ✓" :
-            "Caché sin conexión pendiente. Abre esta app con internet.");
-        })
-        .catch(() => updateStatus("Modo sin conexión no disponible todavía; vuelve a abrir con internet."));
+        .then(checkCache)
+        .catch(unavailable);
     } else {
       updateStatus("Modo sin conexión no disponible en este navegador.");
     }

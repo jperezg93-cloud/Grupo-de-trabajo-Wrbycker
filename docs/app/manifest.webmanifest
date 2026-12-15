@@ -1,12 +1,12 @@
 {
-  "name": "Wrbycker Control Center",
+  "name": "WrBycker Control Center",
   "short_name": "Control Center",
   "description": "Centro de control local para organizar tareas, ideas, prompts, personajes y workflows sin enviar tus datos a un servidor.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0e19",
-  "theme_color": "#0b0e19",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "lang": "es",
   "categories": [
     "productivity",
