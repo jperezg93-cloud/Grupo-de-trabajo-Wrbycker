@@ -1,402 +1,124 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<meta content="light" name="color-scheme"/><meta content="Wrbycker une desarrollo de software, inteligencia artificial y creatividad digital a través de Control Center y Universe." name="description"/><meta content="#F7F5FB" name="theme-color"/>
-<link href="../brand/wrbycker.jpg" rel="icon" type="image/jpeg"/>
-<link rel="canonical" href="https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/"/>
-<title>wrbycker | IA · Desarrollo · Creatividad digital</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-      :root{
-        --bg:#FDFCFF;
-        --sheet:#FDFCFF;
-        --surface:#FFFFFF;
-        --ink:#1B1735;
-        --muted:#57516E;
-        --violet:#6D28E8;
-        --violet-deep:#4C1D95;
-        --violet-soft:#F0EAFB;
-        --mint:#2BC98F;
-        --mint-deep:#0B8A63;
-        --mint-soft:#E1F6EC;
-        --line:#E8E1F6;
-        --dark:#17132E;
-      }
-      *{box-sizing:border-box;}
-      html{-webkit-text-size-adjust:100%;}
-      body{
-        margin:0;
-        font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-        background:var(--bg);
-        color:var(--ink);
-        line-height:1.45;
-      }
-
-      /* En móvil: fondo claro continuo, sin tarjeta flotante (interfaz tipo Android) */
-      .sheet{
-        max-width:600px;
-        overflow-x:clip;
-        margin:0 auto;
-        background:var(--sheet);
-        padding:20px 20px 36px;
-      }
-      @media (min-width:720px){
-        body{background:#EFEAF9;}
-        .sheet{
-          margin:40px auto;
-          border-radius:44px;
-          box-shadow:0 10px 34px rgba(27,23,53,.08);
-          padding:40px 38px 46px;
-        }
-      }
-
-      /* ---------- Barra superior: logo + wrbycker ---------- */
-      .brand{display:flex;align-items:center;gap:12px;}
-      .brand .logo{
-        width:52px;height:52px;display:block;border-radius:16px;
-      }
-      .brand .wordmark{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1;}
-
-      /* ---------- Hero ---------- */
-      .hero{position:relative;margin-top:30px;padding-bottom:4px;}
-      .hero-art{
-        position:absolute;top:-14px;right:-70px;width:62%;max-width:330px;height:auto;
-        -webkit-mask-image:linear-gradient(to left,#000 55%,transparent 98%),linear-gradient(to top,transparent 2%,#000 45%);
-        -webkit-mask-composite:source-in;
-        mask-image:linear-gradient(to left,#000 55%,transparent 98%),linear-gradient(to top,transparent 2%,#000 45%);
-        mask-composite:intersect;
-        opacity:.95;pointer-events:none;
-      }
-      .hero h1{
-        position:relative;z-index:1;
-        margin:0;font-size:clamp(29px,7.6vw,40px);line-height:1.14;font-weight:800;letter-spacing:-.015em;
-        max-width:15ch;
-      }
-      .hero h1 .v{color:var(--violet);}
-      .hero .sub{
-        position:relative;z-index:1;
-        margin:14px 0 0;font-size:16.5px;color:var(--ink);font-weight:700;max-width:34ch;line-height:1.4;
-      }
-      .hero .brief{
-        position:relative;z-index:1;
-        margin:8px 0 0;font-size:14.5px;color:var(--muted);font-weight:500;max-width:40ch;line-height:1.55;
-      }
-      @media (min-width:720px){ .hero .sub{font-size:17.5px;} }
-
-      /* ---------- Qué es Wrbycker: Misión / Visión ---------- */
-      .what{margin-top:30px;}
-      .what-head{display:flex;align-items:center;gap:8px;margin:0 2px 14px;}
-      .what-head h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;}
-      .mv{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-      .mv-card{min-width:0;overflow-wrap:anywhere;border-radius:26px;padding:18px 16px 16px;}
-      .mv-card.mision{background:var(--violet-soft);}
-      .mv-card.vision{background:var(--mint-soft);}
-      .mv-card .icon{width:34px;height:34px;display:block;}
-      .mv-card h3{margin:10px 0 6px;font-size:16.5px;font-weight:800;letter-spacing:-.01em;}
-      .mv-card p{margin:0;font-size:13.5px;color:#3F3A55;font-weight:500;line-height:1.5;}
-      @media (max-width:359px){
-        .mv-card{padding:14px 12px;}
-        .mv-card p{font-size:12.5px;}
-      }
-      .motto{
-        margin:18px 2px 0;text-align:center;
-        font-size:12.5px;font-weight:600;color:#8A84A3;letter-spacing:.01em;
-      }
-
-      /* ---------- Entradas principales (mismo peso y tamaño) ---------- */
-      .entries{margin-top:22px;display:grid;gap:14px;}
-      .entry{
-        display:flex;align-items:center;gap:16px;
-        border-radius:28px;padding:20px 18px;
-        text-decoration:none;
-        transition:transform .18s ease, background .18s ease;
-      }
-      .entry:active{transform:scale(.985);}
-      .entry .medal{
-        flex:0 0 auto;width:58px;height:58px;border-radius:50%;
-        display:flex;align-items:center;justify-content:center;
-      }
-      .entry .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;}
-      @media (max-width:380px){
-        .entry{gap:10px;padding:16px 12px;}
-        .entry .medal{width:44px;height:44px;}
-        .entry .go{width:38px;height:38px;}
-        .about .who,.gh-card .txt{overflow-wrap:anywhere;}
-      }
-      .entry .txt .t{display:block;font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.01em;}
-      .entry .txt .s{display:block;margin-top:3px;font-size:13.5px;font-weight:600;}
-      .entry .go{
-        flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--violet);
-        display:flex;align-items:center;justify-content:center;
-      }
-      .entry-dark{background:var(--dark);color:#fff;}
-      .entry-dark .medal{background:#241E4A;}
-      .entry-dark .txt .s{color:#C9C3E6;}
-      .entry-light{background:#F5F1FD;color:var(--ink);}
-      .entry-light .medal{background:var(--mint-soft);}
-      .entry-light .txt .s{color:var(--muted);}
-      .entry-light .t .u{color:var(--violet);}
-      @media (hover:hover){
-        .entry:hover{transform:translateY(-2px);}
-      }
-      .entry:focus-visible,.soc a:focus-visible,.tool:focus-visible,.gh-card:focus-visible{outline:3px solid var(--mint);outline-offset:3px;}
-
-      /* ---------- Sobre mí ---------- */
-      .about{
-        margin-top:14px;background:var(--surface);
-        border:1px solid var(--line);
-        border-radius:28px;padding:20px 18px;
-        display:flex;gap:16px;align-items:flex-start;
-      }
-      .about .logo-id{
-        flex:0 0 auto;width:64px;height:64px;border-radius:20px;display:block;
-      }
-      .about .who{min-width:0;}
-      .about .kicker{font-size:13px;font-weight:700;color:var(--muted);}
-      .about h2{margin:1px 0 7px;font-size:19px;font-weight:800;letter-spacing:-.01em;}
-      .about p{margin:0;font-size:14px;color:#3F3A55;font-weight:500;line-height:1.55;}
-
-      /* ---------- Secciones de enlaces ---------- */
-      .tools{margin-top:28px;}
-      .tools-head{display:flex;align-items:center;gap:8px;margin:0 2px 12px;}
-      .tools-head h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em;}
-      .tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
-      .tool{
-        background:#F7F4FC;border-radius:20px;
-        padding:11px 2px 9px;text-align:center;
-        display:block;text-decoration:none;color:inherit;
-        transition:transform .18s ease,background .18s ease;
-      }
-      @media (hover:hover){ .tool:hover{transform:translateY(-2px);background:#F3EFFC;} }
-      .tool:active{transform:scale(.985);}
-      .tool .glyph{
-        width:38px;height:38px;margin:0 auto 6px;border-radius:13px;
-        display:flex;align-items:center;justify-content:center;
-      }
-      .tool .lbl{display:block;font-size:11px;font-weight:700;color:#3F3A55;line-height:1.2;}
-      @media (max-width:359px){ .tool .lbl{font-size:10px;} .tool .glyph{width:34px;height:34px;} }
-
-      /* ---------- Final: redes, GitHub y contacto ---------- */
-      .socials{margin-top:30px;}
-      .soc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
-      .soc{text-align:center;}
-      .soc .bubble{
-        width:52px;height:52px;margin:0 auto 7px;border-radius:50%;
-        background:#F3EFFC;
-        display:flex;align-items:center;justify-content:center;color:var(--ink);
-        transition:transform .18s ease,background .18s ease;
-      }
-      .soc a{text-decoration:none;color:inherit;display:block;}
-      @media (hover:hover){ .soc a:hover .bubble{transform:translateY(-2px);background:var(--violet-soft);} }
-      .soc .pl{display:block;font-size:12.5px;font-weight:800;}
-      .soc .hd{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:1px;word-break:break-all;}
-
-      .gh-card{
-        margin-top:16px;
-        display:flex;align-items:center;gap:14px;
-        background:var(--violet-soft);
-        border-radius:24px;padding:16px 18px;
-        text-decoration:none;color:var(--ink);
-        transition:transform .18s ease, background .18s ease;
-      }
-      .gh-card:active{transform:scale(.985);}
-      @media (hover:hover){ .gh-card:hover{transform:translateY(-2px);background:#E9DFFB;} }
-      .gh-card .gh-ic{
-        flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:var(--dark);color:#fff;
-        display:flex;align-items:center;justify-content:center;
-      }
-      .gh-card .txt{flex:1 1 auto;min-width:0;}
-      .gh-card .txt .t{display:block;font-size:16.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;}
-      .gh-card .txt .s{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--muted);}
-      .gh-card .go{
-        flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--violet);
-        display:flex;align-items:center;justify-content:center;
-      }
-
-      .foot{margin-top:32px;text-align:center;}
-      .foot .brand-line{margin:0;font-size:12px;font-weight:600;color:#8A84A3;}
-      .foot .brand-line .dot{color:var(--mint);}
-      .foot .closing{
-        margin:10px 0 0;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.01em;
-      }
-
-      @media (prefers-reduced-motion:reduce){
-        .entry,.soc .bubble,.tool,.gh-card{transition:none;}
-      }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef2f8">
+  <meta name="description" content="WrBycker une desarrollo de software, inteligencia artificial y creatividad digital a través de Control Center y Universe.">
+  <link rel="canonical" href="https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/">
+  <link rel="icon" href="../brand/wrbycker.jpg" type="image/jpeg">
+  <title>WrBycker — La Puerta</title>
+  <link rel="stylesheet" href="puerta.css">
+  <script defer src="puerta.js"></script>
 </head>
 <body>
-<main class="sheet">
-<!-- Identidad de marca -->
-<div class="brand">
-<img alt="Logo oficial de Wrbycker" class="logo" height="864" src="../brand/wrbycker.jpg" width="864"/>
-<span class="wordmark">wrbycker</span>
-</div>
-<!-- Introducción -->
-<section class="hero">
-<img alt="" class="hero-art" height="1280" src="hero.webp" width="1920"/>
-<h1>Una marca. <span class="v">Dos espacios.</span></h1>
-<p class="sub">Software, inteligencia artificial y creatividad bajo una misma identidad.</p>
-<p class="brief">Wrbycker convierte ideas en herramientas y experiencias digitales manteniendo siempre el control humano.</p>
-</section>
-<!-- Qué es Wrbycker: misión y visión -->
-<section aria-label="Qué es Wrbycker" class="what">
-<div class="what-head">
-<svg aria-hidden="true" fill="#6D28E8" height="19" viewbox="0 0 24 24" width="19"><path d="M12 2.5 14.1 9.9 21.5 12 14.1 14.1 12 21.5 9.9 14.1 2.5 12 9.9 9.9 12 2.5Z"></path></svg>
-<h2>Qué es Wrbycker</h2>
-</div>
-<div class="mv">
-<article class="mv-card mision">
-<svg aria-hidden="true" class="icon" fill="none" stroke="#6D28E8" stroke-linecap="round" stroke-width="1.9" viewbox="0 0 24 24">
-<circle cx="12" cy="12" r="8.2"></circle>
-<circle cx="12" cy="12" r="4.4"></circle>
-<circle cx="12" cy="12" fill="#6D28E8" r="1.15" stroke="none"></circle>
-</svg>
-<h3>Nuestra misión</h3>
-<p>Crear herramientas y experiencias digitales originales que unan software, inteligencia artificial y creatividad, manteniendo siempre el control humano.</p>
-</article>
-<article class="mv-card vision">
-<svg aria-hidden="true" class="icon" fill="none" stroke="#0B8A63" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24">
-<path d="M2.5 12S6 5.4 12 5.4 21.5 12 21.5 12 18 18.6 12 18.6 2.5 12 2.5 12Z"></path>
-<circle cx="12" cy="12" r="3.1"></circle>
-</svg>
-<h3>Nuestra visión</h3>
-<p>Construir un ecosistema donde tecnología y creatividad evolucionen juntas bajo una misma identidad, sin depender de fórmulas repetidas.</p>
-</article>
-</div>
+  <main id="inicio">
+    <header class="top">
+      <span class="word"><img src="../brand/wrbycker.jpg" alt="" width="40" height="40">WrBycker</span>
+      <a href="#identidad">Sobre nosotros<span class="diagonal down" aria-hidden="true"></span></a>
+    </header>
 
-</section>
-<!-- Entradas principales -->
-<section aria-label="Explora Wrbycker" class="entries">
-<a class="entry entry-dark" href="https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/" rel="noopener noreferrer" target="_blank">
-<span aria-hidden="true" class="medal">
-<svg fill="none" height="30" stroke="#2BC98F" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="30">
-<path d="M12 3.2 20 7.6v8.8l-8 4.4-8-4.4V7.6L12 3.2Z"></path>
-<path d="M12 12 20 7.6M12 12v8.8M12 12 4 7.6" stroke="#8B5CF6"></path>
-</svg>
-</span>
-<span class="txt">
-<span class="t">Wrbycker Control Center</span>
-<span class="s">Tu trabajo. Tus datos. Tu control.</span>
-</span>
-<span aria-hidden="true" class="go">
-<svg fill="none" height="20" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="20"><path d="M4.5 12h15M13.5 5.5 20 12l-6.5 6.5"></path></svg>
-</span>
-</a>
-<a class="entry entry-light" href="https://jperezg93-cloud.github.io/wrbycker-universe/" rel="noopener noreferrer" target="_blank">
-<span aria-hidden="true" class="medal">
-<svg fill="none" height="30" stroke="#1B1735" stroke-linecap="round" stroke-width="1.7" viewbox="0 0 24 24" width="30">
-<circle cx="12" cy="12" r="4.6"></circle>
-<ellipse cx="12" cy="12" rx="10" ry="3.6" stroke="#6D28E8" transform="rotate(-18 12 12)"></ellipse>
-</svg>
-</span>
-<span class="txt">
-<span class="t">Wrbycker <span class="u">Universe</span></span>
-<span class="s">Crea. Explora. Da vida a tus ideas.</span>
-</span>
-<span aria-hidden="true" class="go">
-<svg fill="none" height="20" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="20"><path d="M4.5 12h15M13.5 5.5 20 12l-6.5 6.5"></path></svg>
-</span>
-</a>
-</section>
-<!-- Sobre mí -->
-<section aria-label="Sobre mí" class="about">
-<img alt="Logo oficial de Wrbycker" class="logo-id" height="864" src="../brand/wrbycker.jpg" width="864"/>
-<div class="who">
-<span class="kicker">Sobre mí</span>
-<h2>Jael | Wrbycker</h2>
-<p>Ingeniero en Desarrollo de Software y creador de contenido especializado en inteligencia artificial, personajes virtuales y experiencias digitales. Exploro cómo código, IA y creatividad pueden convertirse en herramientas y proyectos originales.</p>
-</div>
-</section>
-<!-- Mis plataformas creativas -->
-<section aria-label="Mis plataformas creativas" class="tools">
-<div class="tools-head">
-<svg aria-hidden="true" fill="#6D28E8" height="18" viewbox="0 0 24 24" width="18"><path d="M12 2.5 14.1 9.9 21.5 12 14.1 14.1 12 21.5 9.9 14.1 2.5 12 9.9 9.9 12 2.5Z"></path></svg>
-<h2>Mis plataformas creativas</h2>
-</div>
-<div class="tools-grid">
-<a aria-label="CraveU (abre en una pestaña nueva)" class="tool" href="https://craveu.ai/es/user/uKmNfqCo" rel="noopener noreferrer" target="_blank">
-<span aria-hidden="true" class="glyph" style="background:var(--violet-soft);">
-<svg fill="none" height="22" stroke="#6D28E8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="22"><path d="M12 20.3S4.6 15.9 4.6 10.6C4.6 8 6.5 6.2 8.7 6.2c1.4 0 2.6.7 3.3 1.8.7-1.1 1.9-1.8 3.3-1.8 2.2 0 4.1 1.8 4.1 4.4 0 5.3-7.4 9.7-7.4 9.7Z"></path></svg>
-</span>
-<span class="lbl">CraveU</span>
-</a>
-<a aria-label="Cycle AI (abre en una pestaña nueva)" class="tool" href="https://www.cycleai.ai/es/app/profile/994251662" rel="noopener noreferrer" target="_blank">
-<span aria-hidden="true" class="glyph" style="background:var(--mint-soft);">
-<svg fill="none" height="22" stroke="#0B8A63" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="22"><path d="M20 12a8 8 0 1 1-2.3-5.6"></path><path d="M20.2 3.6v3.6h-3.6"></path></svg>
-</span>
-<span class="lbl">Cycle AI</span>
-</a>
-<a aria-label="Saylo (abre en una pestaña nueva)" class="tool" href="https://sayloai.com" rel="noopener noreferrer" target="_blank">
-<span aria-hidden="true" class="glyph" style="background:var(--violet-soft);">
-<svg fill="none" height="22" stroke="#4C1D95" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="22"><path d="M20 12.2a7.6 7.6 0 0 1-7.6 7.4c-1.2 0-2.4-.3-3.4-.8L4.5 20l1.3-3.9A7.4 7.4 0 0 1 4.4 12 7.6 7.6 0 0 1 12 4.4a7.6 7.6 0 0 1 8 7.8Z"></path><path d="M8.4 11h.01M12 11h.01M15.6 11h.01" stroke-width="2.6"></path></svg>
-</span>
-<span class="lbl">Saylo</span>
-</a>
-<a aria-label="SeaArt (abre en una pestaña nueva)" class="tool" href="https://www.seaart.ai/user/15195065505d9c6f5faefeab86cef2aa?pageName=personal_center_page" rel="noopener noreferrer" target="_blank">
-<span aria-hidden="true" class="glyph" style="background:var(--mint-soft);">
-<svg fill="none" height="22" stroke="#0B8A63" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="22"><rect height="14" rx="3.5" width="17" x="3.5" y="5"></rect><circle cx="9" cy="10" r="1.4"></circle><path d="m5.5 17.2 4.7-4.1 3 2.6 2.2-1.9 3.1 2.7"></path></svg>
-</span>
-<span class="lbl">SeaArt</span>
-</a>
-</div>
-</section>
+    <section class="hero">
+      <p class="lead">Software, inteligencia artificial y creatividad. <strong>Una marca. Dos espacios.</strong></p>
+      <div class="scene">
+        <img src="hero.webp?v=3" alt="Manos acercándose a una puerta de cristal, en blanco y negro" width="1410" height="890" fetchpriority="high">
+        <div>
+          <span class="small">El umbral · 01</span>
+          <h1>Más allá de lo habitual.</h1>
+        </div>
+      </div>
+      <div class="under">
+        <span>La tecnología es el medio.</span>
+        <a href="#espacios">Explora <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
 
-<!-- Redes sociales -->
-<section aria-label="Conecta con Wrbycker" class="socials">
-<div class="soc-grid">
-<div class="soc">
-<a aria-label="Instagram de Wrbycker: wrbycker93" href="https://www.instagram.com/wrbycker93" rel="noopener noreferrer" target="_blank">
-<span aria-hidden="true" class="bubble">
-<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-width="1.9" viewbox="0 0 24 24" width="24"><rect height="17" rx="5" width="17" x="3.5" y="3.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" fill="currentColor" r="1.05" stroke="none"></circle></svg>
-</span>
-<span class="pl">Instagram</span>
-<span class="hd">wrbycker93</span>
-</a>
-</div>
-<div class="soc">
-<a aria-label="Facebook de Wrbycker: wrbycker93" href="https://www.facebook.com/wrbycker93" rel="noopener noreferrer" target="_blank">
-<span aria-hidden="true" class="bubble">
-<svg fill="currentColor" height="24" viewbox="0 0 24 24" width="24"><path d="M13.6 21v-7.2h2.4l.4-2.9h-2.8V9c0-.85.28-1.4 1.5-1.4h1.5V5.1c-.3-.04-1.25-.13-2.3-.13-2.3 0-3.85 1.4-3.85 3.95v2H8v2.9h2.45V21h3.15Z"></path></svg>
-</span>
-<span class="pl">Facebook</span>
-<span class="hd">wrbycker93</span>
-</a>
-</div>
-<div class="soc">
-<a aria-label="X de Wrbycker: _wrbycker93" href="https://x.com/_wrbycker93" rel="noopener noreferrer" target="_blank">
-<span aria-hidden="true" class="bubble">
-<svg fill="currentColor" height="21" viewbox="0 0 24 24" width="21"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.1h1.7L7.5 4.8H5.7l11 14.3Z"></path></svg>
-</span>
-<span class="pl">X</span>
-<span class="hd">_wrbycker93</span>
-</a>
-</div>
-</div>
-<!-- GitHub: perfil profesional -->
-<a aria-label="GitHub de Jael: jperezg93-cloud (abre en una pestaña nueva)" class="gh-card" href="https://github.com/jperezg93-cloud" rel="noopener noreferrer" target="_blank">
-<span aria-hidden="true" class="gh-ic">
-<svg fill="currentColor" height="26" viewbox="0 0 24 24" width="26"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34a2.65 2.65 0 0 0-1.11-1.46c-.91-.62.07-.61.07-.61a2.1 2.1 0 0 1 1.53 1 2.12 2.12 0 0 0 2.9.83 2.13 2.13 0 0 1 .63-1.33c-2.22-.25-4.56-1.11-4.56-4.94a3.87 3.87 0 0 1 1-2.67 3.6 3.6 0 0 1 .1-2.64s.84-.27 2.75 1a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1 2.75-1a3.6 3.6 0 0 1 .1 2.64 3.87 3.87 0 0 1 1 2.67c0 3.84-2.34 4.68-4.57 1.93a2.4 2.4 0 0 1 .7 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
-</span>
-<span class="txt">
-<span class="t">GitHub</span>
-<span class="s">jperezg93-cloud · Código y proyectos</span>
-</span>
-<span aria-hidden="true" class="go">
-<svg fill="none" height="18" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="18"><path d="M4.5 12h15M13.5 5.5 20 12l-6.5 6.5"></path></svg>
-</span>
-</a>
+    <section class="intro" id="identidad">
+      <span class="small">Quiénes somos</span>
+      <p>Somos WrBycker. <span>Una marca independiente que transforma ideas en herramientas, soluciones y experiencias digitales con identidad propia.</span></p>
+    </section>
 
-</section>
-<footer class="foot">
-<p class="brand-line">wrbycker <span class="dot">•</span> Jael</p>
-<p class="closing">No porque se haga igual, va a ser igual.</p>
-</footer>
-</main>
+    <section class="doors" id="espacios" aria-label="Dos espacios">
+      <div class="door control" id="control">
+        <div>
+          <span class="small">01 / Trabajar y construir</span>
+          <h2>Control<br>Center.</h2>
+          <p>Tu trabajo. Tus datos. Tu control.</p>
+        </div>
+        <p>Organiza tareas e ideas, crea prompts y fichas de personajes, ejecuta workflows manuales y respalda tus datos en JSON.</p>
+        <a class="enter" href="https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/">Entrar a Control Center <span class="arrow" aria-hidden="true"><span class="diagonal" aria-hidden="true"></span></span></a>
+      </div>
+      <div class="seam" hidden>
+        <label for="balance">El umbral</label>
+        <input id="balance" type="range" min="0" max="100" value="50" aria-label="El umbral · Cambia el énfasis visual entre ambos espacios">
+        <span aria-hidden="true">↔</span>
+      </div>
+      <div class="door universe" id="universe">
+        <div>
+          <span class="small">02 / Imaginar y explorar</span>
+          <h2>Universe.</h2>
+          <p>La creatividad no tiene una sola forma.</p>
+        </div>
+        <p>Descubre personajes originales, historias, mundos, skills y recursos creativos. Explora experiencias y encuentra inspiración para tus propias ideas.</p>
+        <a class="enter" href="https://jperezg93-cloud.github.io/wrbycker-universe/">Entrar a Universe <span class="arrow" aria-hidden="true"><span class="diagonal" aria-hidden="true"></span></span></a>
+      </div>
+      <p class="note install">Ambos espacios se pueden instalar como aplicaciones web (PWA) desde navegadores compatibles. Abre el espacio que prefieras y busca la opción de instalación en su navegador. En Control Center tus datos se guardan localmente; conserva respaldos JSON para trasladarlos.</p>
+    </section>
+
+    <section class="manifesto" id="filosofia">
+      <span class="small">Cómo lo hacemos</span>
+      <h2>La tecnología.<br>El criterio humano.</h2>
+      <p>Utilizamos software e inteligencia artificial para potenciar las capacidades humanas, no para sustituir el criterio ni la creatividad. Priorizamos soluciones útiles, originales y honestas, con control sobre los datos y resultados verificables.</p>
+      <div class="principles">
+        <span>Originalidad</span>
+        <span>Utilidad</span>
+        <span>Control humano</span>
+        <span>Honestidad</span>
+      </div>
+      <div class="switch" aria-label="Propósito de marca" role="group" hidden>
+        <button id="mission" aria-pressed="true" type="button" aria-controls="shape">Misión</button>
+        <button id="vision" aria-pressed="false" type="button" aria-controls="shape">Visión</button>
+      </div>
+      <div class="shape" id="shape" data-mode="mission" aria-live="polite" aria-atomic="true">
+        <div id="purpose-mission">
+          <h3>Misión</h3>
+          <p>Crear herramientas y experiencias digitales originales que unan software, IA y creatividad, manteniendo el control humano.</p>
+        </div>
+        <div id="purpose-vision">
+          <h3>Visión</h3>
+          <p>Construir un ecosistema donde tecnología y creatividad evolucionen juntas bajo una misma identidad, sin depender de fórmulas repetidas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="servicios">
+      <span class="small">Desarrollo independiente</span>
+      <h2>Construyamos algo diferente.</h2>
+      <p>Desarrollo de software, herramientas de productividad y soluciones digitales personalizadas. Proyectos orientados a necesidades reales, junto con creación de personajes y experiencias narrativas.</p>
+      <div class="links">
+        <a href="https://github.com/jperezg93-cloud/Grupo-de-trabajo-Wrbycker" class="github-feature">
+          <svg class="github-mark" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
+          <span class="github-copy"><strong>GitHub</strong><small>Explorar portafolio técnico de WrBycker</small></span>
+          <span class="arrow" aria-hidden="true"><span class="diagonal" aria-hidden="true"></span></span>
+        </a>
+        <a href="https://github.com/jperezg93-cloud/wrbycker-universe" class="github-secondary">Repositorio · Universe <span><span class="diagonal" aria-hidden="true"></span></span></a>
+      </div>
+      <p class="founder"><strong>Jael / WrBycker</strong><br>Fundador, desarrollador de software y creador digital. Mi trabajo une tecnología y creatividad para construir proyectos funcionales con identidad propia.</p>
+    </section>
+
+    <footer class="signature">
+      <strong>WrBycker</strong>
+      <div class="small">SOFTWARE · IA · CREATIVIDAD</div>
+      <div class="line"></div>
+      <em>No porque se haga igual,<br>va a ser igual.</em>
+      <small lang="en">Created by Jael · WrBycker</small>
+    </footer>
+
+    <nav class="dock" aria-label="Accesos rápidos">
+      <a href="#inicio"><span>Inicio <span aria-hidden="true">↑</span></span></a>
+      <a href="https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/"><span>Control Center<span class="diagonal" aria-hidden="true"></span></span></a>
+      <a href="https://jperezg93-cloud.github.io/wrbycker-universe/"><span>Universe<span class="diagonal" aria-hidden="true"></span></span></a>
+    </nav>
+  </main>
 </body>
 </html>

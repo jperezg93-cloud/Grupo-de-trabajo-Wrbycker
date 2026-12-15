@@ -256,22 +256,46 @@ class SiteTests(unittest.TestCase):
             self.assertIn("Control Center 1.2: herramientas locales", html)
             self.assertIn("v1.2.0", html)
 
-    def test_gateway_routes_and_original_artwork(self):
+    def test_gateway_v3_routes_and_original_artwork(self):
         page = (DOCS / "puerta/index.html").read_text(encoding="utf-8")
-        preview = (DOCS / "laboratorio/puerta-v31/index.html").read_text(encoding="utf-8")
-        def links(html):
-            return sorted(re.findall(r'<a [^>]*href="(https://[^"]+)"', html))
-
-        self.assertEqual(links(page), links(preview))
-        self.assertEqual(len(links(page)), 10)
-        self.assertEqual(page.count("../brand/wrbycker.jpg"), 3)
-        for name, digest in (("brand/wrbycker.jpg", "c89b513212ded5305e87239be986da46f368b570c2a4af8189b8f56225000e12"), ("puerta/hero.webp", "cc37af73a7eb84cf38c2320a76f057e6fa144c0db3731c48ac8c5e42df148dfb")):
+        # The December V3 gateway and the historical V3.1 lab have distinct links.
+        github = "https://github.com/jperezg93-cloud/"
+        self.assertEqual(re.findall(r'<a [^>]*href="([^"]+)"', page), [
+            "#identidad", "#espacios", PUBLIC + "app/", UNIVERSE,
+            github + "Grupo-de-trabajo-Wrbycker", github + "wrbycker-universe",
+            "#inicio", PUBLIC + "app/", UNIVERSE,
+        ])
+        self.assertIn('<img src="../brand/wrbycker.jpg"', page)
+        self.assertIn('<img src="hero.webp?v=3"', page)
+        images = {
+            "brand/wrbycker.jpg": "c89b513212ded5305e87239be986da46f368b570c2a4af8189b8f56225000e12",
+            "puerta/hero.webp": "95248d347ff16871d9a031c14d7028dcb36d4232d430610abcec0988d303e371",
+        }
+        for name, digest in images.items():
             self.assertEqual(hashlib.sha256((DOCS / name).read_bytes()).hexdigest(), digest)
         for name in ("puerta/index.html", "ecosistema.html", "marca.html"):
             html = (DOCS / name).read_text(encoding="utf-8")
             for target in (PUBLIC + "app/", UNIVERSE):
                 self.assertIn(f'href="{target}"', html)
         self.assertIn(f'rel="canonical" href="{PUBLIC}puerta/"', page)
+
+    def test_gateway_v3_content_without_javascript(self):
+        page = (DOCS / "puerta/index.html").read_text(encoding="utf-8")
+        parser = DocumentInfo()
+        parser.feed(page)
+        self.assertEqual(parser.html_lang, "es")
+        for anchor in ("inicio", "identidad", "espacios", "control", "universe",
+                       "filosofia", "servicios", "purpose-mission", "purpose-vision"):
+            self.assertIn(anchor, parser.ids)
+        for text in ("Una marca. Dos espacios.", "Más allá de lo habitual.",
+                     "Tu trabajo. Tus datos. Tu control.", "Crear herramientas y experiencias",
+                     "Construir un ecosistema", "soluciones digitales personalizadas",
+                     "No porque se haga igual,<br>va a ser igual.", "Created by Jael · WrBycker"):
+            self.assertIn(text, page)
+        self.assertNotIn('rel="manifest"', page)
+        self.assertEqual(re.findall(r'<script[^>]*src="([^"]+)"', page), ["puerta.js"])
+        self.assertIn("puerta.css", parser.links)
+        self.assertIn("prefers-reduced-motion", (DOCS / "puerta/puerta.css").read_text(encoding="utf-8"))
 
     def test_deployed_files_and_fragments_resolve(self):
         root = DOCS.parent
