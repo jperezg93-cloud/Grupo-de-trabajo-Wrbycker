@@ -149,7 +149,7 @@ test("both launch paths provide installable manifests and real shell entrypoints
     assert.equal(m.display, "standalone");
     assert.equal(m.id, "./");
     const entry = fs.readFileSync(path.join(root, "index.html"), "utf8");
-    assert.ok(entry.includes("Wrbycker Control Center"));
+    assert.ok(entry.includes("WrBycker Control Center"));
     assert.ok(!entry.includes('http-equiv="refresh"'), "PWA launch must not redirect");
     for (const icon of m.icons) {
       const target = path.resolve(root, icon.src);
@@ -217,10 +217,11 @@ test("each offline worker can launch without any network, on both installed path
     });
     const offlinePage = await reply;
     const html = await offlinePage.text();
-    assert.ok(html.includes('app.js"'), folder + " should open offline");
-    const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|svg))"/g)].map((m) => m[1]);
-    assert.equal(assets.length, 6);
+    assert.ok(html.includes('app.js?v=17"'), folder + " should open offline");
+    const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|svg|jpg)(?:\?v=17)?)"/g)].map((m) => m[1]);
+    assert.equal(assets.length, 5);
     for (const name of assets) {
+      assert.ok(stored.has(new URL(name, scope).href), "not precached: " + name);
       let assetResponse;
       handlers.fetch({
         request: { method: "GET", url: new URL(name, scope).href, mode: "no-cors" },
@@ -247,9 +248,9 @@ test("only textContent is used for imported user content", () => {
   assert.equal(src.includes("eval("), false);
 });
 
-test("all eight views are present and have nav entries", () => {
+test("all eight tools plus overview are present and have nav entries", () => {
   const html = fs.readFileSync(path.join(__dirname, "../docs/app/index.html"), "utf8");
-  for (const view of ["overview", "tasks", "ideas", "prompts", "characters", "flows", "workspace", "settings"]) {
+  for (const view of ["overview", "tasks", "ideas", "prompts", "characters", "templates", "flows", "workspace", "settings"]) {
     assert.ok(html.includes('id="view-' + view + '"'));
     assert.ok(html.includes('data-view="' + view + '"'));
   }
@@ -259,7 +260,7 @@ test("bundled app does not use third-party scripts", () => {
   const html = fs.readFileSync(path.join(__dirname, "../docs/app/index.html"), "utf8");
   assert.equal(/<script[^>]+src=["']https?:\/\//.test(html), false);
   assert.ok(html.includes('src="logic.js"'));
-  assert.ok(html.includes('src="app.js"'));
+  assert.ok(html.includes('src="app.js?v=17"'));
 });
 
 test("JSON restore control has one visible accessible picker in both builds", () => {
@@ -270,17 +271,17 @@ test("JSON restore control has one visible accessible picker in both builds", ()
     assert.equal((html.match(/id="import-data"/g) || []).length, 1);
     assert.ok(html.includes('for="import-data" class="file-label"'));
     assert.ok(html.includes('aria-describedby="import-help"'));
-    assert.ok(css.includes("#import-data{position:absolute;"));
+    assert.ok(css.includes("#import-data { position: absolute;"));
     assert.ok(css.includes("#import-data:focus-visible + .file-label"));
     assert.equal(html.includes('onclick="'), false);
   }
 });
 
-test("offline app and readiness check use the current v16 cache", () => {
+test("offline app and readiness check use the current v17 cache", () => {
   const sw = fs.readFileSync(path.join(shared, "sw.js"), "utf8");
   const js = fs.readFileSync(path.join(shared, "app.js"), "utf8");
-  assert.ok(sw.includes('const CACHE = PREFIX + "v16";'));
-  assert.ok(js.includes('"-v16"'));
+  assert.ok(sw.includes('const CACHE = PREFIX + "v17";'));
+  assert.ok(js.includes('"-v17"'));
 });
 
 test("Spanish item counters use singular and plural correctly", () => {
@@ -323,7 +324,7 @@ test("both PWA manifests use the approved PNG launcher icons with correct native
     for (const icon of manifest.icons) {
       assert.match(icon.src, /wb-icon-(192|512)-v2\.png$/, "new URL is required for Chrome's icon refresh");
     }
-    assert.ok(sw.includes("wb-icon.svg"));
+    assert.ok(sw.includes("wrbycker.jpg"));
   }
 });
 
@@ -361,39 +362,39 @@ test("global search is bundled in both launch paths without changing stored sche
     assert.equal((html.match(/id="global-search-input"/g)||[]).length, 1);
     assert.ok(html.includes('id="global-search-results"'));
     assert.ok(html.includes('aria-live="polite"'));
-    assert.ok(html.includes('href="https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/"'), "official brand gateway must be linked");
-    assert.ok(html.includes("v1.2.0"));
+    assert.ok(html.includes('href="https://sites.google.com/view/wrbycker"'), "official brand gateway must be linked");
+    assert.ok(html.includes("Control Center V2"));
     assert.ok(js.includes("D.searchRecords(model, query, 25)"));
     assert.ok(js.includes('$("#global-search-input").addEventListener("input", searchAll)'));
     assert.ok(js.includes("VISTA PREVIA DEL RESPALDO"));
     assert.ok(css.includes(".global-result-button"));
     assert.ok(logic.includes("function searchRecords("));
-    assert.ok(js.includes('"-v16"'));
-    assert.ok(fs.readFileSync(path.join(shared, "sw.js"),"utf8").includes('PREFIX + "v16"'));
+    assert.ok(js.includes('"-v17"'));
+    assert.ok(fs.readFileSync(path.join(shared, "sw.js"),"utf8").includes('PREFIX + "v17"'));
   }
   assert.equal(D.VERSION, 1);
   assert.deepEqual(D.blank(), {version:1,tasks:[],ideas:[],prompts:[],characters:[],workflows:[]});
 });
 
-test("v1.2 mobile Creative Workspace uses existing modules and preserved local data format", () => {
+test("V2 mobile Control Center uses existing modules and preserved local data format", () => {
   for (const folder of ["app", "docs/app"]) {
     const root = path.join(__dirname, "..", folder);
     const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
     const css = fs.readFileSync(path.join(shared, "app.css"), "utf8");
     const js = fs.readFileSync(path.join(shared, "app.js"), "utf8");
     const sw = fs.readFileSync(path.join(shared, "sw.js"), "utf8");
-    assert.ok(html.includes('class="creative-hero"'));
-    assert.ok(html.includes('id="bento-pending"'));
-    assert.ok(html.includes('id="bento-characters"'));
-    assert.ok(html.includes('class="mobile-dock"'));
+    assert.ok(html.includes('class="hero"'));
+    assert.ok(html.includes('id="percent"'));
+    assert.ok(html.includes('id="metric-characters"'));
+    assert.ok(html.includes('class="dock"'));
     assert.ok(html.includes('id="dock-more-menu"'));
     assert.ok(html.includes('data-view="settings"'));
-    for (const view of ["overview","tasks","ideas","prompts","characters","flows","workspace","settings"]) {
+    for (const view of ["overview","tasks","ideas","prompts","characters","templates","flows","workspace","settings"]) {
       assert.ok(html.includes('id="view-' + view + '"'));
     }
     assert.ok(css.includes('env(safe-area-inset-bottom'));
     assert.ok(css.includes('prefers-reduced-motion'));
-    assert.ok(js.includes('$("#bento-pending").textContent'));
+    assert.ok(js.includes('$("#metric-pending").textContent'));
     assert.ok(js.includes('moreButton.addEventListener("click"'));
     assert.ok(js.includes('for (const btn of $$("[data-view]")) {'), "all navigation buttons must use querySelectorAll");
     assert.ok(js.includes('for (const btn of $$("[data-go]")) {'), "all shortcut buttons must use querySelectorAll");
@@ -401,7 +402,7 @@ test("v1.2 mobile Creative Workspace uses existing modules and preserved local d
     assert.equal(js.includes('for (const btn of $("[data-go]")) {'), false, "do not iterate a single DOM element");
     assert.ok(js.includes('const moreMenu = $("#dock-more-menu")'), "More menu must be wired after shortcut handlers");
     assert.ok(js.includes('"wrbycker.control-center.v1"'));
-    assert.ok(sw.includes('PREFIX + "v16"'));
+    assert.ok(sw.includes('PREFIX + "v17"'));
   }
   const data = D.blank();
   data.tasks.push(task());
@@ -415,4 +416,18 @@ test("PWA navigations check for fresh HTML when online before cached fallback", 
   assert.ok(onlineStart > 0 && fallback > onlineStart);
   assert.ok(sw.includes('await cache.put(asset("index.html"), fresh.clone())'));
   assert.ok(sw.includes("if (shell) return shell"));
+});
+
+test("V2 ships the signed composition without prototype content or storage changes", () => {
+  const html = fs.readFileSync(path.join(shared, "index.html"), "utf8");
+  assert.equal((html.match(/<summary>/g) || []).length, 7);
+  assert.match(html, /id="welcome-screen".*hidden/);
+  assert.match(html, /data-go="welcome" data-focus="intro"/);
+  assert.ok(html.indexOf('class="workflow"') < html.indexOf('class="split templates"'));
+  assert.match(html, /<footer class="author-signature"[\s\S]*>WrBycker<.*\s+.*SOFTWARE · IA · CREATIVIDAD[\s\S]*No porque se haga igual, va a ser igual\.[\s\S]*Created by Jael · WrBycker/);
+  assert.match(html, /id="toast" role="status" aria-atomic="true" aria-live="polite"/);
+  assert.doesNotMatch(html, /maqueta|datos de ejemplo|ejemplo ejecutado|prototipo/i);
+  const js = fs.readFileSync(path.join(shared, "app.js"), "utf8");
+  assert.equal((js.match(/localStorage\.setItem\(/g) || []).length, 1);
+  assert.doesNotMatch(js, /localStorage\.(clear|removeItem)/);
 });

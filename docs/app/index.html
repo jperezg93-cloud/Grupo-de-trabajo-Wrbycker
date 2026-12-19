@@ -2,229 +2,427 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="Wrbycker Control Center: espacio personal gratuito para organizar tareas e ideas con guardado local, sin servidor ni registro.">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="WrBycker Control Center: espacio personal gratuito para organizar tareas e ideas con guardado local, sin servidor ni registro.">
   <meta name="color-scheme" content="dark">
-  <title>Wrbycker Control Center · Panel local</title>
+  <title>WrBycker Control Center · V2</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="app.css?v=17">
   <script src="logic.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=17" defer></script>
   <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
   <a href="#main" class="skip-link">Saltar al contenido</a>
-  <div class="shell">
-    <aside class="sidebar" aria-label="Navegación del Control Center">
-      <a class="brand" href="https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/" target="_blank" rel="noopener noreferrer" aria-label="Abrir puerta principal de Wrbycker"><img class="brand-symbol" src="../brand/wb-icon.svg" width="42" height="42" alt="" aria-hidden="true"><span>WRBYCKER<small>CONTROL CENTER</small></span></a>
-      <div class="side-caption">ESPACIO PERSONAL</div>
-      <nav class="side-nav" aria-label="Secciones">
-        <button type="button" class="nav-link is-active" data-view="overview" aria-current="page"><span aria-hidden="true">▦</span> Resumen</button>
-        <button type="button" class="nav-link" data-view="tasks"><span aria-hidden="true">☑</span> Tareas</button>
-        <button type="button" class="nav-link" data-view="ideas"><span aria-hidden="true">✦</span> Ideas</button>
-        <button type="button" class="nav-link" data-view="prompts"><span aria-hidden="true">✧</span> Prompt Studio</button>
-        <button type="button" class="nav-link" data-view="characters"><span aria-hidden="true">♙</span> Personajes</button>
-        <button type="button" class="nav-link" data-view="flows"><span aria-hidden="true">⇄</span> Workflows</button>
-        <button type="button" class="nav-link" data-view="workspace"><span aria-hidden="true">▤</span> Archivos</button>
-        <button type="button" class="nav-link" data-view="settings"><span aria-hidden="true">⚙</span> Configuración</button>
-      </nav>
-      <div class="sidebar-footer">
-        <span class="offline-dot" aria-hidden="true"></span>
-        <div><strong>Sin cuenta ni servidor</strong><small>Los datos viven en este navegador.</small><small data-offline-status role="status" aria-live="polite">Comprobando caché sin conexión…</small></div>
+  <main id="main" tabindex="-1">
+    <header>
+      <a class="portal-link" href="https://sites.google.com/view/wrbycker" target="_blank" rel="noopener noreferrer" aria-label="Abrir Puerta Principal de WrBycker">
+        <img class="brand-symbol" src="../brand/wrbycker.jpg" alt="Logotipo oficial WrBycker" width="56" height="56">
+        <span>WRBYCKER / CC</span>
+      </a>
+      <button type="button" class="iconbtn" data-go="settings" aria-label="Configuración"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.6 2.6 2.1 1.2 2.6-.7 2 3.6-2 1.8v3l2 1.8-2 3.6-2.6-.7-2.1 1.2L14 22h-4l-.6-2.6-2.1-1.2-2.6.7-2-3.6 2-1.8v-3l-2-1.8 2-3.6 2.6.7 2.1-1.2z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0"/></svg></button>
+    </header>
+    <noscript>Activa JavaScript para usar Control Center en este navegador.</noscript>
+    <section id="welcome-screen" class="welcome" aria-labelledby="welcome-title" hidden>
+      <div class="eyebrow">Tu espacio de trabajo independiente</div>
+      <h1 id="welcome-title" tabindex="-1">Menos improvisación.<br>Más control.</h1>
+      <p>Organiza tus proyectos, desarrolla ideas y prepara recursos para trabajar con inteligencia artificial, sin ceder el control de tu trabajo.</p>
+      <span class="pill">Gratuito</span><span class="pill">Sin registro</span><span class="pill">PWA instalable*</span>
+      <button type="button" class="wide primary" id="start">Comenzar a trabajar <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+      <button type="button" class="wide secondary" id="learn" aria-expanded="false" aria-controls="intro">Conoce las herramientas</button>
+      <p class="safe">*Instala Control Center desde el menú de un navegador compatible.</p>
+      <div id="intro" class="intro" hidden>
+        <h2>¿Para quién es?</h2>
+        <p>Desarrolladores independientes, creadores de contenido y personajes, trabajadores por cuenta propia, estudiantes y usuarios frecuentes de IA.</p>
+        <p>Control Center es un espacio de trabajo local. Aquí puedes pasar de una idea a una tarea, exportar una ficha de personaje o preparar un prompt listo para copiar.</p>
+        <article><strong>Tareas</strong>
+          <p>Registra pendientes y controla su estado.</p>
+        </article>
+        <article><strong>Ideas</strong>
+          <p>Captura propuestas para desarrollarlas después.</p>
+        </article>
+        <article><strong>Prompt Studio</strong>
+          <p>Prepara instrucciones reutilizables para IA externas.</p>
+        </article>
+        <article><strong>Personajes</strong>
+          <p>Organiza perfiles y fichas creativas.</p>
+        </article>
+        <article><strong>Plantillas</strong>
+          <p>Conserva estructuras de trabajo reutilizables.</p>
+        </article>
+        <article><strong>Workflows</strong>
+          <p>Define procesos y genera tareas mediante ejecución manual.</p>
+        </article>
+        <article><strong>Archivos</strong>
+          <p>Organiza referencias y recursos.</p>
+        </article>
+        <article><strong>Configuración</strong>
+          <p>Administra preferencias y respaldos.</p>
+        </article>
+        <h2>Transparencia</h2>
+        <details><summary>¿Cuánto cuesta?</summary>
+          <p>Las herramientas actuales son gratuitas y no requieren registro.</p></details>
+        <details><summary>¿Necesito pagar una IA?</summary>
+          <p>No para usar Control Center. Los servicios externos tienen sus propias condiciones.</p></details>
+        <details><summary>¿Dónde quedan mis datos?</summary>
+          <p>Se guardan localmente por navegador, perfil y origen. No hay sincronización en la nube.</p></details>
+        <details><summary>¿Y si cambio de teléfono?</summary>
+          <p>Exporta un respaldo JSON e impórtalo en el nuevo dispositivo. Si borras el almacenamiento sin respaldo puedes perder información.</p></details>
+        <details><summary>¿Funciona sin internet?</summary>
+          <p>Puede funcionar tras la carga inicial con los recursos en caché, en navegadores compatibles.</p></details>
+        <details><summary>¿Ejecuta IA o agentes?</summary>
+          <p>No. Prepara recursos para usar con herramientas externas. Los workflows se ejecutan manualmente.</p></details>
+        <details><summary>¿Cómo lo instalo?</summary>
+          <p>Utiliza la opción de instalación del navegador cuando esté disponible.</p></details>
+        <p>En Configuración puedes exportar tu respaldo JSON y restaurarlo. Revisa la vista previa antes de confirmar el reemplazo de los datos locales.</p>
+        <button type="button" class="wide primary" data-go="overview">Comenzar a trabajar <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
       </div>
-    </aside>
-    <nav class="mobile-dock" aria-label="Navegación principal móvil">
-      <button type="button" data-view="overview" class="dock-link is-active" aria-current="page"><img class="dock-logo" src="../brand/wb-icon.svg" alt="" aria-hidden="true"><small>Inicio</small></button>
-      <button type="button" data-view="tasks" class="dock-link"><span aria-hidden="true">☑</span><small>Tareas</small></button>
-      <button type="button" data-view="ideas" class="dock-link"><span aria-hidden="true">✦</span><small>Ideas</small></button>
-      <button type="button" data-view="characters" class="dock-link"><span aria-hidden="true">♙</span><small>Personajes</small></button>
-      <button type="button" id="dock-more" class="dock-link" aria-expanded="false" aria-controls="dock-more-menu"><span aria-hidden="true">☷</span><small>Más</small></button>
+    </section>
+    <section id="view-overview" aria-labelledby="overview-title" hidden>
+      <div class="hero">
+        <h1 id="overview-title" tabindex="-1">
+          <svg viewBox="0 0 320 110" aria-label="Control Center" role="img"><defs><pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse">
+            <circle cx="2.5" cy="2.5" r="1.65" fill="#eee"/></pattern></defs>
+            <text x="0" y="45" font-size="46" font-weight="900" fill="url(#dot)">CONTROL</text>
+            <text x="0" y="96" font-size="51" font-weight="900" fill="url(#dot)">CENTER<tspan fill="#9b75ef">.</tspan></text></svg></h1>
+        <p>Tu trabajo. Tus datos. Tu control.</p>
+      </div>
+      <div class="core">
+        <svg viewBox="0 0 240 240" role="img" aria-label="Progreso de tareas" id="dial">
+          <circle cx="120" cy="120" r="88" fill="#09070d"/>
+          <g id="ticks"></g>
+          <text id="percent" x="120" y="130" text-anchor="middle" font-family="monospace" font-size="55" fill="#eee">0%</text>
+          <text x="120" y="155" text-anchor="middle" font-family="monospace" font-size="11" letter-spacing="3" fill="#b99afa">PROGRESO</text></svg>
+        <h2 id="status">Listo para comenzar.</h2>
+        <p id="count">0 de 0 tareas completadas</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" data-go="tasks" data-focus="task-title"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span>Nueva tarea
+        </button>
+        <button type="button" data-go="ideas" data-focus="idea-title"><span aria-hidden="true" class="mint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C11 9 9 11 2 12c7 1 9 3 10 10 1-7 3-9 10-10C15 11 13 9 12 2Z"/></svg></span>Nueva idea
+        </button>
+      </div>
+      <div class="section">
+        <h2 class="eyebrow">Espacio creativo</h2>
+        <button type="button" class="studio" data-go="prompts"><span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span><span class="copy-h2">Prompt Studio</span><span class="copy-p">De la intención a la instrucción.</span>
+          <svg viewBox="0 0 280 30" aria-hidden="true" id="studioDots"></svg>
+        </button>
+        <button type="button" class="split" data-go="characters"><span class="orb" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0z"/></svg></span>
+          <span class="copy"><span class="copy-h2">Personajes</span><span class="copy-p">Construye y conserva tus perfiles creativos.</span></span><span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </button>
+      </div>
+      <div class="section">
+        <h2 class="eyebrow">Procesos y recursos</h2>
+        <button type="button" class="workflow" data-go="flows"><span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span><span class="copy-h2">Workflows</span>
+          <svg viewBox="0 0 260 70" aria-hidden="true"><path d="M35 35H225" stroke="#6c538f" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <g fill="#1e1828" stroke="#8064a7">
+              <circle cx="35" cy="35" r="23"/>
+              <circle cx="130" cy="35" r="23"/>
+              <circle cx="225" cy="35" r="23"/></g>
+            <g text-anchor="middle" fill="#d0b9fa" font-family="monospace" font-size="14">
+              <text x="35" y="40">01</text>
+              <text x="130" y="40">02</text>
+              <text x="225" y="40">03</text></g></svg><span class="copy-p">Estructura procesos y convierte sus pasos en tareas.</span>
+        </button>
+        <button type="button" class="split templates" data-go="templates">
+          <span class="copy"><span class="copy-h2">Plantillas</span><span class="copy-p">Conserva estructuras que funcionan. Vuelve a utilizarlas.</span><span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+          <svg viewBox="0 0 110 120" aria-hidden="true">
+            <rect x="15" y="8" width="69" height="83" rx="12" fill="#21192d" stroke="#8064a7"/>
+            <rect x="23" y="21" width="69" height="83" rx="12" fill="#30243e" stroke="#8064a7"/>
+            <rect x="31" y="34" width="69" height="83" rx="12" fill="#413052" stroke="#8064a7"/><path d="M43 58h35M43 69h25M43 80h30" stroke="#c1a7ef" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="split files" data-go="workspace"><span class="orb mint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11h18"/></svg></span>
+          <span class="copy"><span class="copy-h3">Archivos</span><span class="copy-p">Tus recursos de trabajo.</span></span><span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </button>
+      </div>
+      <button type="button" class="summary-link" data-go="summary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6"/></svg> Buscar y ver resumen</button>
+      <footer class="author-signature" aria-label="Firma de autor WrBycker"><strong>WrBycker</strong>
+        <p class="descriptor">SOFTWARE · IA · CREATIVIDAD</p>
+        <div class="accent" aria-hidden="true"></div>
+        <p class="philosophy">No porque se haga igual, va a ser igual.</p>
+        <p class="credit">Created by Jael · WrBycker</p>
+      </footer>
+    </section>
+  </main>
+  <div class="dock" id="dock" hidden>
+    <nav aria-label="Principal">
+      <button type="button" data-view="overview"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-7v-6h-4v6H3z"/></svg>Inicio</button>
+      <button type="button" data-view="tasks"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l1.5 1.5L7 4.5M10 6h11M3 12l1.5 1.5L7 10.5M10 12h11M3 18l1.5 1.5L7 16.5M10 18h11"/></svg>Tareas</button>
+      <button type="button" data-view="ideas"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C11 9 9 11 2 12c7 1 9 3 10 10 1-7 3-9 10-10C15 11 13 9 12 2Z"/></svg>Ideas</button>
+      <button type="button" id="dock-more" aria-expanded="false" aria-controls="dock-more-menu" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Más</button>
     </nav>
-    <nav class="dock-more-menu" id="dock-more-menu" aria-label="Más herramientas" hidden>
-      <button type="button" data-view="prompts">Prompt Studio</button>
-      <button type="button" data-view="flows">Workflows</button>
-      <button type="button" data-view="workspace">Archivos</button>
-      <button type="button" data-view="settings">Configuración</button>
-    </nav>
-    <div class="content">
-      <header class="topbar">
-        <div><span class="eyebrow">WRBYCKER / APP</span><strong>Tu espacio de trabajo</strong></div>
-        <div class="top-actions">
-          <span class="version">GRATIS · v1.2.0</span>
-          <a href="https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/" class="home-link" target="_blank" rel="noopener noreferrer">Puerta Wrbycker ↗</a>
-        </div>
-      </header>
-      <main id="main" tabindex="-1">
-        <section class="view is-visible" id="view-overview" aria-labelledby="overview-title">
-          <div class="view-heading"><div><div class="eyebrow">PANEL GENERAL</div><h1 id="overview-title" tabindex="-1">Tu centro de control<span class="accent">.</span></h1><p>Organiza tu trabajo, tus herramientas y tus proyectos desde un espacio local bajo tu control.</p></div><span class="chip">100% LOCAL</span></div>
-          <div class="creative-hero">
-            <div class="creative-hero-top"><span>WRBYCKER · CONTROL CENTER</span><a class="portal-link" href="https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/" target="_blank" rel="noopener noreferrer">Puerta ↗</a></div>
-            <h2>Tu trabajo. Tus datos. Tu control.</h2>
-            <p>Continúa donde lo dejaste con tus tareas, ideas, prompts y herramientas a un toque.</p>
-            <button type="button" class="creative-hero-action" data-go="prompts">Abrir Prompt Studio <span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="bento-entry" aria-label="Accesos a mi espacio">
-            <button type="button" class="bento-tile bento-tile-task" data-go="tasks"><span aria-hidden="true">☑</span><strong id="bento-pending">0</strong><small>Tareas pendientes</small></button>
-            <button type="button" class="bento-tile bento-tile-character" data-go="characters"><span aria-hidden="true">♙</span><strong id="bento-characters">0</strong><small>Personajes</small></button>
-            <button type="button" class="bento-tile bento-tile-wide" data-go="prompts"><span><strong>Prompt Studio</strong><small>Construye, adapta y reutiliza</small></span><span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="metrics" aria-label="Métricas de tu espacio">
-            <article class="metric"><span>Tareas pendientes</span><strong id="metric-pending">0</strong><small>Por realizar o en curso</small></article>
-            <article class="metric"><span>Completadas</span><strong id="metric-done">0</strong><small>Avances registrados</small></article>
-            <article class="metric"><span>Ideas guardadas</span><strong id="metric-ideas">0</strong><small>Tu biblioteca personal</small></article>
-          </div>
-          <div class="mini-metrics">
-            <div><span>Plantillas propias</span><strong id="metric-prompts">0</strong><button type="button" data-go="prompts">Abrir Prompt Studio ↗</button></div>
-            <div><span>Personajes creados</span><strong id="metric-characters">0</strong><button type="button" data-go="characters">Abrir fichas ↗</button></div>
-            <div><span>Ejecutar reglas</span><strong>→</strong><button type="button" data-go="flows">Ver workflows ↗</button></div>
-          </div>
-          <section class="panel global-search" aria-labelledby="global-search-title">
-            <div class="panel-head"><div><h2 id="global-search-title">Buscar en todo mi espacio</h2><p>Encuentra tareas, ideas, plantillas, personajes y workflows sin conexión y sin enviar datos.</p></div></div>
-            <label for="global-search-input">Palabra o nombre</label>
-            <input id="global-search-input" type="search" maxlength="120" autocomplete="off" placeholder="Ej. Yori, proyecto, fotografía…">
-            <p id="global-search-status" class="hint" role="status" aria-live="polite">Escribe para buscar en tus registros.</p>
-            <ul id="global-search-results" class="stack-list global-results" aria-label="Resultados de búsqueda"></ul>
-          </section>
-          <div class="overview-grid">
-            <article class="panel wide">
-              <div class="panel-head"><div><h2>Próximos pasos</h2><p>Acciones pendientes en tu espacio.</p></div><button type="button" class="text-action" data-go="tasks">Ver tareas ↗</button></div>
-              <ul id="overview-tasks" class="stack-list"><li class="empty">No hay tareas todavía. Agrega la primera en «Tareas».</li></ul>
-              <button class="ghost-button" type="button" data-go="tasks">+ Crear tarea</button>
-            </article>
-            <article class="panel">
-              <div class="panel-head"><div><h2>Notas rápidas</h2><p>Ideas guardadas localmente.</p></div><button type="button" class="text-action" data-go="ideas">Ver ideas ↗</button></div>
-              <ul id="overview-ideas" class="stack-list"><li class="empty">Aún no hay ideas guardadas.</li></ul>
-              <button class="ghost-button" type="button" data-go="ideas">+ Guardar idea</button>
-            </article>
-          </div>
-          <div class="privacy-note"><span aria-hidden="true">◇</span><p><strong>Tu información no sale de esta página.</strong> Este módulo funciona con almacenamiento local del navegador. Exporta una copia JSON desde Configuración para evitar pérdidas de datos.</p></div>
-        </section>
-        <section class="view" id="view-tasks" aria-labelledby="tasks-title" hidden>
-          <div class="view-heading"><div><div class="eyebrow">ORGANIZACIÓN</div><h1 id="tasks-title" tabindex="-1">Mis tareas<span class="accent">.</span></h1><p>Define qué quieres terminar y marca tus avances.</p></div></div>
-          <div class="workspace-grid">
-            <form id="task-form" class="panel editor">
-              <h2>Nueva tarea</h2>
-              <label for="task-title">Título</label>
-              <input id="task-title" name="title" maxlength="120" required placeholder="Ej. Revisar interfaz de Wrbycker">
-              <label for="task-detail">Descripción (opcional)</label>
-              <textarea id="task-detail" name="detail" maxlength="1200" rows="4" placeholder="Anota el siguiente paso concreto..."></textarea>
-              <label for="task-status">Estado inicial</label>
-              <select id="task-status" name="status"><option value="pending">Pendiente</option><option value="doing">En progreso</option></select>
-              <button type="submit" class="primary-button">Guardar tarea +</button>
-            </form>
-            <div class="panel collection">
-              <div class="panel-head"><div><h2>Lista de tareas</h2><p id="tasks-counter">0 tareas</p></div></div>
-              <div class="filter-row" role="group" aria-label="Filtrar tareas">
-                <button type="button" class="filter is-selected" data-task-filter="all" aria-pressed="true">Todas</button>
-                <button type="button" class="filter" data-task-filter="pending" aria-pressed="false">Pendientes</button>
-                <button type="button" class="filter" data-task-filter="doing" aria-pressed="false">En curso</button>
-                <button type="button" class="filter" data-task-filter="done" aria-pressed="false">Terminadas</button>
-              </div>
-              <ul id="tasks-list" class="entry-list"><li class="empty">Todavía no hay tareas.</li></ul>
-            </div>
-          </div>
-        </section>
-        <section class="view" id="view-ideas" aria-labelledby="ideas-title" hidden>
-          <div class="view-heading"><div><div class="eyebrow">CREATIVIDAD</div><h1 id="ideas-title" tabindex="-1">Mis ideas<span class="accent">.</span></h1><p>Captura conceptos y propuestas antes de que se pierdan.</p></div></div>
-          <div class="workspace-grid">
-            <form id="idea-form" class="panel editor">
-              <h2>Guardar una idea</h2>
-              <label for="idea-title">Nombre de la idea</label>
-              <input id="idea-title" name="title" maxlength="120" required placeholder="Ej. Módulo de personajes originales">
-              <label for="idea-detail">Descripción</label>
-              <textarea id="idea-detail" name="detail" maxlength="3000" rows="6" required placeholder="Describe la idea para retomarla después..."></textarea>
-              <button type="submit" class="primary-button">Guardar idea +</button>
-            </form>
-            <div class="panel collection">
-              <div class="panel-head"><div><h2>Biblioteca de ideas</h2><p id="ideas-counter">0 ideas</p></div></div>
-              <label class="search-label" for="ideas-search">Buscar ideas</label>
-              <input id="ideas-search" type="search" placeholder="Buscar por nombre o contenido">
-              <ul id="ideas-list" class="entry-list"><li class="empty">Todavía no hay ideas.</li></ul>
-            </div>
-          </div>
-        </section>
-<section class="view" id="view-prompts" aria-labelledby="prompts-title" hidden>
-          <div class="view-heading"><div><div class="eyebrow">CREACIÓN SIN API</div><h1 id="prompts-title" tabindex="-1">Prompt Studio<span class="accent">.</span></h1><p>Crea plantillas, combina variables y copia prompts listos para otras herramientas.</p></div><span class="chip">SIN MODELO EN LA WEB</span></div>
-          <div class="workspace-grid">
-            <form id="prompt-form" class="panel editor">
-              <h2>Editor de prompts</h2><label for="saved-prompts">Plantillas guardadas</label><select id="saved-prompts"><option value="">Nueva plantilla</option></select>
-              <div class="inline-controls"><button id="prompt-new" type="button" class="mini-button">Nueva plantilla</button><button id="prompt-delete" type="button" class="mini-button danger-text">Eliminar guardada</button></div>
-              <label for="prompt-title">Nombre</label><input id="prompt-title" maxlength="120" required placeholder="Ej. Cinemático natural">
-              <label for="prompt-template">Plantilla con variables</label><textarea id="prompt-template" maxlength="5000" required rows="7" placeholder="Retrato de {{nombre}} en estilo {{estilo}}, formato {{formato}}..."></textarea>
-              <p class="hint">Variables disponibles: <code>{{nombre}}</code> <code>{{estilo}}</code> <code>{{formato}}</code> <code>{{objetivo}}</code>.</p>
-              <button type="submit" class="primary-button">Guardar plantilla</button>
-            </form>
-            <div class="panel collection">
-              <div class="panel-head"><div><h2>Vista previa</h2><p id="prompts-counter">0 guardadas</p></div></div>
-              <div class="preset-area"><strong>Plantillas de ejemplo</strong><div id="prompt-presets" class="preset-list"></div></div>
-              <div class="compact-fields">
-                <label for="prompt-var-name">Nombre</label><input id="prompt-var-name" maxlength="160" placeholder="Tu personaje o tema">
-                <label for="prompt-var-style">Estilo</label><input id="prompt-var-style" maxlength="160" placeholder="Natural, cinematográfico...">
-                <label for="prompt-var-format">Formato</label><input id="prompt-var-format" maxlength="160" placeholder="9:16, 16:9, Markdown...">
-                <label for="prompt-var-goal">Objetivo</label><input id="prompt-var-goal" maxlength="160" placeholder="Qué quieres conseguir">
-              </div>
-              <pre class="preview" id="prompt-preview">Selecciona una plantilla o escribe la tuya.</pre>
-              <div class="inline-controls"><button id="prompt-copy" type="button" class="mini-button">Copiar texto</button><button id="prompt-download" type="button" class="mini-button">Descargar .txt</button></div>
-            </div>
-          </div>
-        </section>
-        <section class="view" id="view-characters" aria-labelledby="characters-title" hidden>
-          <div class="view-heading"><div><div class="eyebrow">FICHA MAESTRA</div><h1 id="characters-title" tabindex="-1">Mis personajes<span class="accent">.</span></h1><p>Conserva una identidad narrativa consistente y exporta sus características sin usar API.</p></div></div>
-          <div class="workspace-grid">
-            <form id="character-form" class="panel editor">
-              <div class="panel-head"><h2>Ficha maestra</h2><button id="character-new" type="button" class="mini-button">Nueva ficha</button></div>
-              <label for="character-title">Nombre</label><input id="character-title" maxlength="120" required placeholder="Nombre original del personaje">
-              <label for="character-age">Edad (opcional)</label><input id="character-age" maxlength="40" placeholder="Ej. 29 años">
-              <label for="character-role">Rol u ocupación</label><input id="character-role" maxlength="160" placeholder="Ej. Investigadora">
-              <label for="character-persona">Personalidad</label><textarea id="character-persona" maxlength="3000" rows="4" placeholder="Rasgos, motivaciones, límites, decisiones propias..."></textarea>
-              <label for="character-appearance">Apariencia</label><textarea id="character-appearance" maxlength="3000" rows="4" placeholder="Características físicas constantes..."></textarea>
-              <label for="character-scenario">Premisa y escenario</label><textarea id="character-scenario" maxlength="3000" rows="4" placeholder="Contexto, relaciones y conflicto principal..."></textarea>
-              <button id="character-submit" type="submit" class="primary-button">Guardar personaje</button>
-            </form>
-            <div class="panel collection"><div class="panel-head"><div><h2>Biblioteca de personajes</h2><p id="characters-counter">0 personajes</p></div></div>
-              <p class="hint">Puedes editar y exportar cada ficha en Markdown para adaptarla a otras plataformas. Los textos se guardan solo en este navegador.</p>
-              <ul id="characters-list" class="entry-list"><li class="empty">Todavía no hay personajes.</li></ul>
-            </div>
-          </div>
-        </section>
-        <section class="view" id="view-flows" aria-labelledby="flows-title" hidden>
-          <div class="view-heading"><div><div class="eyebrow">REGLAS LOCALES</div><h1 id="flows-title" tabindex="-1">Workflows<span class="accent">.</span></h1><p>Convierte ideas en tareas, o tareas en ideas, ejecutando reglas manuales sin IA ni servidor.</p></div></div>
-          <div class="workspace-grid">
-            <form id="flow-form" class="panel editor">
-              <h2>Nueva regla</h2>
-              <label for="flow-title">Nombre de la regla</label><input id="flow-title" maxlength="120" required placeholder="Ej. Convertir idea reciente en tarea">
-              <label for="flow-kind">Acción</label><select id="flow-kind"><option value="idea_to_task">Última idea → Nueva tarea</option><option value="task_to_idea">Última tarea → Nueva idea</option></select>
-              <p class="hint">Este editor no ejecuta procesos automáticamente. Tú pulsas «Ejecutar», confirmas y puedes revisar el resultado.</p>
-              <button type="submit" class="primary-button">Guardar regla</button>
-            </form>
-            <div class="panel collection"><div class="panel-head"><div><h2>Flujos disponibles</h2><p id="flows-counter">0 flujos</p></div></div>
-              <ul id="flows-list" class="entry-list"><li class="empty">Todavía no hay flujos.</li></ul>
-            </div>
-          </div>
-        </section>
-        <section class="view" id="view-workspace" aria-labelledby="workspace-title" hidden>
-          <div class="view-heading"><div><div class="eyebrow">HERRAMIENTAS LOCALES</div><h1 id="workspace-title" tabindex="-1">Mis archivos<span class="accent">.</span></h1><p>Obtén un informe básico de un archivo de texto seleccionado. Nunca se envía a un servidor.</p></div></div>
-          <div class="panel upload-panel">
-            <label for="inspect-file">Elegir archivo para analizar (máximo 256 KB)</label>
-            <input id="inspect-file" type="file" accept=".txt,.md,.json,.csv,.js,.py,.html,.css,.yml,.yaml,.toml">
-            <p class="hint">El archivo se analiza solo en la memoria de esta pestaña. No se guarda su contenido en el Control Center.</p>
-            <pre class="preview" id="file-report">Selecciona un archivo de texto para analizarlo localmente.</pre>
-          </div>
-        </section>
-        <section class="view" id="view-settings" aria-labelledby="settings-title" hidden>
-          <div class="view-heading"><div><div class="eyebrow">PRIVACIDAD Y DATOS</div><h1 id="settings-title" tabindex="-1">Configuración<span class="accent">.</span></h1><p>Tú controlas el contenido que guardas en este dispositivo.</p></div></div>
-          <div class="settings-grid">
-            <section class="panel"><h2>Crear respaldo</h2><p>Descarga tareas, ideas, prompts, personajes y workflows en un archivo JSON. Guárdalo en un lugar seguro: no sincronizamos información entre dispositivos.</p><button id="export-data" type="button" class="primary-button">Exportar respaldo JSON ↓</button></section>
-            <section class="panel"><h2>Restaurar respaldo</h2><p>Selecciona un archivo exportado desde Wrbycker Control Center. Se validará antes de reemplazar los datos actuales.</p><input id="import-data" type="file" accept=".json,application/json" aria-describedby="import-help"><label for="import-data" class="file-label">Seleccionar archivo JSON</label><small class="micro"><span id="import-help">Máximo 1 MB. Se mostrarán los contenidos por tipo antes de confirmar. Importar reemplaza todos los datos locales; exporta una copia primero.</span></small></section>
-            <section class="panel danger"><h2>Borrar datos de este navegador</h2><p>Elimina permanentemente todos los datos locales de esta instalación: tareas, ideas, prompts, personajes y workflows. Exporta un respaldo antes si quieres conservarlos.</p><button id="clear-data" type="button" class="danger-button">Eliminar mis datos locales</button></section>
-            <section class="panel"><h2>Estado del producto</h2><p data-offline-status role="status" aria-live="polite">Comprobando caché sin conexión…</p><p>Control Center 1.2: herramientas locales, Prompts, Personajes, Workflows manuales, archivos y respaldo JSON. El agente de IA por API y el servidor MCP son proyectos técnicos separados y <strong>no se ejecutan aquí</strong>.</p><a class="inline-link" href="https://github.com/jperezg93-cloud/Grupo-de-trabajo-Wrbycker/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Consultar roadmap ↗</a></section>
-          </div>
-        </section>
-      </main>
-      <footer class="footer"><span>WRBYCKER CONTROL CENTER · GRATUITO · v1.2.0</span><a href="https://github.com/jperezg93-cloud/Grupo-de-trabajo-Wrbycker" target="_blank" rel="noopener noreferrer">Código abierto ↗</a></footer>
-    </div>
   </div>
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panelhead">
+      <h2 id="panel-title" tabindex="-1"></h2>
+      <button class="iconbtn" type="button" id="close" aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+    <nav id="dock-more-menu" class="view" aria-label="Más herramientas" hidden>
+      <button type="button" class="menuitem" data-view="tasks">Tareas</button>
+      <button type="button" class="menuitem" data-view="ideas">Ideas</button>
+      <button type="button" class="menuitem" data-view="prompts">Prompt Studio</button>
+      <button type="button" class="menuitem" data-view="characters">Personajes</button>
+      <button type="button" class="menuitem" data-view="templates">Plantillas</button>
+      <button type="button" class="menuitem" data-view="flows">Workflows</button>
+      <button type="button" class="menuitem" data-view="workspace">Archivos</button>
+      <button type="button" class="menuitem" data-view="settings">Configuración</button>
+      <button type="button" class="menuitem" data-go="summary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6"/></svg> Buscar y ver resumen</button>
+    </nav>
+    <section class="view" id="view-summary" hidden>
+      <dl class="metrics">
+        <div><dt>Tareas pendientes</dt><dd id="metric-pending">0</dd>
+        </div>
+        <div><dt>Completadas</dt><dd id="metric-done">0</dd>
+        </div>
+        <div><dt>Ideas guardadas</dt><dd id="metric-ideas">0</dd>
+        </div>
+        <div><dt>Plantillas propias</dt><dd id="metric-prompts">0</dd>
+        </div>
+        <div><dt>Personajes creados</dt><dd id="metric-characters">0</dd>
+        </div>
+      </dl>
+      <section class="panel global-search" aria-labelledby="global-search-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="global-search-title">Buscar en todo mi espacio</h2>
+            <p>Encuentra tareas, ideas, plantillas, personajes y workflows sin conexión y sin enviar datos.</p>
+          </div>
+        </div>
+        <label for="global-search-input">Palabra o nombre</label>
+        <input id="global-search-input" type="search" maxlength="120" autocomplete="off" placeholder="Ej. Yori, proyecto, fotografía…">
+        <p id="global-search-status" class="hint" role="status" aria-live="polite">Escribe para buscar en tus registros.</p>
+        <ul id="global-search-results" class="stack-list global-results" aria-label="Resultados de búsqueda"></ul>
+      </section>
+      <div class="overview-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Próximos pasos</h2>
+              <p>Acciones pendientes en tu espacio.</p>
+            </div>
+            <button type="button" class="text-action" data-go="tasks">Ver tareas <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+          </div>
+          <ul id="overview-tasks" class="stack-list"><li class="empty">No hay tareas todavía. Agrega la primera en «Tareas».</li></ul>
+          <button class="ghost-button" type="button" data-go="tasks" data-focus="task-title">Crear tarea</button>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Notas rápidas</h2>
+              <p>Ideas guardadas localmente.</p>
+            </div>
+            <button type="button" class="text-action" data-go="ideas">Ver ideas <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+          </div>
+          <ul id="overview-ideas" class="stack-list"><li class="empty">Aún no hay ideas guardadas.</li></ul>
+          <button class="ghost-button" type="button" data-go="ideas" data-focus="idea-title">Guardar idea</button>
+        </article>
+      </div>
+    </section>
+    <section class="view" id="view-templates" hidden>
+      <p>Conserva estructuras que funcionan. Vuelve a utilizarlas.</p>
+      <button type="button" id="create-template" class="wide primary">Nueva plantilla</button>
+      <h3>Plantillas guardadas</h3>
+      <ul class="entry-list" id="template-list"></ul>
+    </section>
+    <section class="view" id="view-tasks" hidden>
+      <p>Define qué quieres terminar y marca tus avances.</p>
+      <div class="workspace-grid">
+        <div class="panel collection">
+          <div class="panel-head">
+            <div>
+              <h2>Lista de tareas</h2>
+              <p id="tasks-counter">0 tareas</p>
+            </div>
+          </div>
+          <div class="filter-row" role="group" aria-label="Filtrar tareas">
+            <button type="button" class="filter is-selected" data-task-filter="all" aria-pressed="true">Todas</button>
+            <button type="button" class="filter" data-task-filter="pending" aria-pressed="false">Pendientes</button>
+            <button type="button" class="filter" data-task-filter="doing" aria-pressed="false">En curso</button>
+            <button type="button" class="filter" data-task-filter="done" aria-pressed="false">Terminadas</button>
+          </div>
+          <ul id="tasks-list" class="entry-list"><li class="empty">Todavía no hay tareas.</li></ul>
+        </div>
+        <form id="task-form" class="panel editor">
+          <h2>Nueva tarea</h2>
+          <label for="task-title">Título</label>
+          <input id="task-title" name="title" maxlength="120" required placeholder="Ej. Revisar interfaz de WrBycker">
+          <label for="task-detail">Descripción (opcional)</label>
+          <textarea id="task-detail" name="detail" maxlength="1200" rows="4" placeholder="Anota el siguiente paso concreto..."></textarea>
+          <label for="task-status">Estado inicial</label>
+          <select id="task-status" name="status"><option value="pending">Pendiente</option><option value="doing">En progreso</option></select>
+          <button type="submit" class="primary-button">Guardar tarea</button>
+        </form>
+      </div>
+    </section>
+    <section class="view" id="view-ideas" hidden>
+      <p>Captura conceptos y propuestas antes de que se pierdan.</p>
+      <div class="workspace-grid">
+        <div class="panel collection">
+          <div class="panel-head">
+            <div>
+              <h2>Biblioteca de ideas</h2>
+              <p id="ideas-counter">0 ideas</p>
+            </div>
+          </div>
+          <label class="search-label" for="ideas-search">Buscar ideas</label>
+          <input id="ideas-search" type="search" placeholder="Buscar por nombre o contenido">
+          <ul id="ideas-list" class="entry-list"><li class="empty">Todavía no hay ideas.</li></ul>
+        </div>
+        <form id="idea-form" class="panel editor">
+          <h2>Guardar una idea</h2>
+          <label for="idea-title">Nombre de la idea</label>
+          <input id="idea-title" name="title" maxlength="120" required placeholder="Ej. Módulo de personajes originales">
+          <label for="idea-detail">Descripción</label>
+          <textarea id="idea-detail" name="detail" maxlength="3000" rows="6" required placeholder="Describe la idea para retomarla después..."></textarea>
+          <button type="submit" class="primary-button">Guardar idea</button>
+        </form>
+      </div>
+    </section>
+    <section class="view" id="view-prompts" hidden>
+      <p>Crea plantillas, combina variables y copia prompts listos para otras herramientas.</p>
+      <div class="workspace-grid">
+        <form id="prompt-form" class="panel editor">
+          <h2>Editor de prompts</h2>
+          <label for="saved-prompts">Plantillas guardadas</label>
+          <select id="saved-prompts"><option value="">Nueva plantilla</option></select>
+          <div class="inline-controls">
+            <button id="prompt-new" type="button" class="mini-button">Nueva plantilla</button>
+            <button id="prompt-delete" type="button" class="mini-button danger-text">Eliminar guardada</button>
+          </div>
+          <label for="prompt-title">Nombre</label>
+          <input id="prompt-title" maxlength="120" required placeholder="Ej. Cinemático natural">
+          <label for="prompt-template">Plantilla con variables</label>
+          <textarea id="prompt-template" maxlength="5000" required rows="7" placeholder="Retrato de {{nombre}} en estilo {{estilo}}, formato {{formato}}..."></textarea>
+          <p class="hint">Variables disponibles: <code>{{nombre}}</code> <code>{{estilo}}</code> <code>{{formato}}</code> <code>{{objetivo}}</code>.</p>
+          <button type="submit" class="primary-button">Guardar plantilla</button>
+        </form>
+        <div class="panel collection">
+          <div class="panel-head">
+            <div>
+              <h2>Vista previa</h2>
+              <p id="prompts-counter">0 guardadas</p>
+            </div>
+          </div>
+          <div class="preset-area"><strong>Plantillas de ejemplo</strong>
+            <div id="prompt-presets" class="preset-list"></div>
+          </div>
+          <div class="compact-fields">
+            <label for="prompt-var-name">Nombre</label>
+            <input id="prompt-var-name" maxlength="160" placeholder="Tu personaje o tema">
+            <label for="prompt-var-style">Estilo</label>
+            <input id="prompt-var-style" maxlength="160" placeholder="Natural, cinematográfico...">
+            <label for="prompt-var-format">Formato</label>
+            <input id="prompt-var-format" maxlength="160" placeholder="9:16, 16:9, Markdown...">
+            <label for="prompt-var-goal">Objetivo</label>
+            <input id="prompt-var-goal" maxlength="160" placeholder="Qué quieres conseguir">
+          </div>
+          <pre class="preview" id="prompt-preview">Selecciona una plantilla o escribe la tuya.</pre>
+          <div class="inline-controls">
+            <button id="prompt-copy" type="button" class="mini-button">Copiar texto</button>
+            <button id="prompt-download" type="button" class="mini-button">Descargar .txt</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="view-characters" hidden>
+      <p>Conserva una identidad narrativa consistente y exporta sus características sin usar API.</p>
+      <div class="workspace-grid">
+        <form id="character-form" class="panel editor">
+          <div class="panel-head">
+            <h2>Ficha maestra</h2>
+            <button id="character-new" type="button" class="mini-button">Nueva ficha</button>
+          </div>
+          <label for="character-title">Nombre</label>
+          <input id="character-title" maxlength="120" required placeholder="Nombre original del personaje">
+          <label for="character-age">Edad (opcional)</label>
+          <input id="character-age" maxlength="40" placeholder="Ej. 29 años">
+          <label for="character-role">Rol u ocupación</label>
+          <input id="character-role" maxlength="160" placeholder="Ej. Investigadora">
+          <label for="character-persona">Personalidad</label>
+          <textarea id="character-persona" maxlength="3000" rows="4" placeholder="Rasgos, motivaciones, límites, decisiones propias..."></textarea>
+          <label for="character-appearance">Apariencia</label>
+          <textarea id="character-appearance" maxlength="3000" rows="4" placeholder="Características físicas constantes..."></textarea>
+          <label for="character-scenario">Premisa y escenario</label>
+          <textarea id="character-scenario" maxlength="3000" rows="4" placeholder="Contexto, relaciones y conflicto principal..."></textarea>
+          <button id="character-submit" type="submit" class="primary-button">Guardar personaje</button>
+        </form>
+        <div class="panel collection">
+          <div class="panel-head">
+            <div>
+              <h2>Biblioteca de personajes</h2>
+              <p id="characters-counter">0 personajes</p>
+            </div>
+          </div>
+          <p class="hint">Puedes editar y exportar cada ficha en Markdown para adaptarla a otras plataformas. Los textos se guardan solo en este navegador.</p>
+          <ul id="characters-list" class="entry-list"><li class="empty">Todavía no hay personajes.</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="view-flows" hidden>
+      <p>Convierte ideas en tareas, o tareas en ideas, ejecutando reglas manuales sin IA ni servidor.</p>
+      <div class="workspace-grid">
+        <form id="flow-form" class="panel editor">
+          <h2>Nueva regla</h2>
+          <label for="flow-title">Nombre de la regla</label>
+          <input id="flow-title" maxlength="120" required placeholder="Ej. Convertir idea reciente en tarea">
+          <label for="flow-kind">Acción</label>
+          <select id="flow-kind"><option value="idea_to_task">Última idea → Nueva tarea</option><option value="task_to_idea">Última tarea → Nueva idea</option></select>
+          <p class="hint">Este editor no ejecuta procesos automáticamente. Tú pulsas «Ejecutar», confirmas y puedes revisar el resultado.</p>
+          <button type="submit" class="primary-button">Guardar regla</button>
+        </form>
+        <div class="panel collection">
+          <div class="panel-head">
+            <div>
+              <h2>Flujos disponibles</h2>
+              <p id="flows-counter">0 flujos</p>
+            </div>
+          </div>
+          <ul id="flows-list" class="entry-list"><li class="empty">Todavía no hay flujos.</li></ul>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="view-workspace" hidden>
+      <p>Obtén un informe básico de un archivo de texto seleccionado. Nunca se envía a un servidor.</p>
+      <div class="panel upload-panel">
+        <label for="inspect-file">Elegir archivo para analizar (máximo 256 KB)</label>
+        <input id="inspect-file" type="file" accept=".txt,.md,.json,.csv,.js,.py,.html,.css,.yml,.yaml,.toml">
+        <p class="hint">El archivo se analiza solo en la memoria de esta pestaña. No se guarda su contenido en el Control Center.</p>
+        <pre class="preview" id="file-report">Selecciona un archivo de texto para analizarlo localmente.</pre>
+      </div>
+    </section>
+    <section class="view" id="view-settings" hidden>
+      <p>Tú controlas el contenido que guardas en este dispositivo.</p>
+      <div class="settings-grid">
+        <button type="button" class="wide secondary" data-go="welcome" data-focus="intro">Ver información y bienvenida</button>
+        <section class="panel">
+          <h2>Crear respaldo</h2>
+          <p>Descarga tareas, ideas, prompts, personajes y workflows en un archivo JSON. Guárdalo en un lugar seguro. No sincronizamos información entre dispositivos.</p>
+          <button id="export-data" type="button" class="primary-button">Exportar respaldo JSON <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg></button>
+        </section>
+        <section class="panel">
+          <h2>Restaurar respaldo</h2>
+          <p>Selecciona un archivo exportado desde WrBycker Control Center. Se validará antes de reemplazar los datos actuales.</p>
+          <input id="import-data" type="file" accept=".json,application/json" aria-describedby="import-help">
+          <label for="import-data" class="file-label">Seleccionar archivo JSON</label><small class="micro"><span id="import-help">Máximo 1 MB. Revisa las cantidades por tipo antes de confirmar. Importar reemplaza todos los datos locales. Exporta una copia primero.</span></small>
+        </section>
+        <section class="panel danger">
+          <h2>Borrar datos de este navegador</h2>
+          <p>Elimina permanentemente todos los datos locales de esta instalación: tareas, ideas, prompts, personajes y workflows. Exporta un respaldo antes si quieres conservarlos.</p>
+          <button id="clear-data" type="button" class="danger-button">Eliminar mis datos locales</button>
+        </section>
+        <section class="panel">
+          <h2>Estado del producto</h2>
+          <a class="inline-link" href="https://jperezg93-cloud.github.io/wrbycker-universe/" target="_blank" rel="noopener noreferrer">Explorar Universe ↗</a>
+          <p>Para instalar la PWA, utiliza la opción de instalación del navegador cuando esté disponible.</p>
+          <p data-offline-status role="status" aria-live="polite">Comprobando caché sin conexión…</p>
+          <p>WrBycker Control Center V2 · Herramientas locales gratuitas. El agente de IA por API y el servidor MCP son proyectos técnicos separados y <strong>no se ejecutan aquí</strong>.</p>
+          <a class="inline-link" href="https://github.com/jperezg93-cloud/Grupo-de-trabajo-Wrbycker/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">Consultar roadmap <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="inline-link" href="https://github.com/jperezg93-cloud/Grupo-de-trabajo-Wrbycker" target="_blank" rel="noopener noreferrer">Código abierto <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </section>
+      </div>
+    </section>
+    <div class="notice" id="toast" role="status" aria-atomic="true" aria-live="polite"></div>
+  </dialog>
 </body>
 </html>

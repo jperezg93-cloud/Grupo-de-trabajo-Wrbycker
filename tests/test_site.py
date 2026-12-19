@@ -78,7 +78,8 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('href="manifest.webmanifest"', document)
                 for asset in ("app.js", "logic.js", "app.css"):
                     src = asset if app == DOCS / "app" else "../docs/app/" + asset
-                    self.assertIn(f'"{src}"', document)
+                    revision = "?v=17" if asset in ("app.css", "app.js") else ""
+                    self.assertIn(f'"{src}{revision}"', document)
                     self.assertEqual((app / src).resolve(), DOCS / "app" / asset)
                 self.assertIn('class="portal-link"', document)
                 self.assertIn('data-offline-status', document)
@@ -91,7 +92,7 @@ class SiteTests(unittest.TestCase):
         root_html = (root / "app/index.html").read_text(encoding="utf-8")
         docs_html = (DOCS / "app/index.html").read_text(encoding="utf-8")
         self.assertEqual(root_html.replace('../docs/app/', '').replace('../docs/favicon.svg', '../favicon.svg')
-                         .replace('../docs/brand/wb-icon.svg', '../brand/wb-icon.svg'),
+                         .replace('../docs/brand/wrbycker.jpg', '../brand/wrbycker.jpg'),
                          docs_html)
 
     def test_gateway_urls_work_with_both_pages_publish_roots(self):
@@ -155,7 +156,7 @@ class SiteTests(unittest.TestCase):
         for app in (DOCS.parent / "app", DOCS / "app"):
             html = (app / "index.html").read_text(encoding="utf-8")
             self.assertIn('class="brand-symbol"', html)
-            self.assertIn("wb-icon.svg", html)
+            self.assertIn("brand/wrbycker.jpg", html)
 
     def test_public_guides_are_linked_and_static(self):
         home = (DOCS / "index.html").read_text(encoding="utf-8")
@@ -248,13 +249,13 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="marca.html">Wrbycker', 
                       (DOCS / "guia.html").read_text(encoding="utf-8"))
 
-    def test_visible_control_center_version_is_consistent(self):
+    def test_control_center_v2_keeps_existing_landing_untouched(self):
         landing = (DOCS / "index.html").read_text(encoding="utf-8")
         self.assertIn("CONTROL CENTER 1.2", landing)
         for path in (DOCS / "app/index.html", DOCS.parent / "app/index.html"):
             html = path.read_text(encoding="utf-8")
-            self.assertIn("Control Center 1.2: herramientas locales", html)
-            self.assertIn("v1.2.0", html)
+            self.assertIn("WrBycker Control Center V2", html)
+            self.assertIn("Tu trabajo. Tus datos. Tu control.", html)
 
     def test_gateway_v3_routes_and_original_artwork(self):
         page = (DOCS / "puerta/index.html").read_text(encoding="utf-8")
