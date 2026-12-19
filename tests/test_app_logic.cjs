@@ -362,7 +362,7 @@ test("global search is bundled in both launch paths without changing stored sche
     assert.equal((html.match(/id="global-search-input"/g)||[]).length, 1);
     assert.ok(html.includes('id="global-search-results"'));
     assert.ok(html.includes('aria-live="polite"'));
-    assert.ok(html.includes('href="https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/"'), "official brand gateway must be linked");
+    assert.ok(html.includes('href="https://sites.google.com/view/wrbycker"'), "official brand gateway must be linked");
     assert.ok(html.includes("Control Center V2"));
     assert.ok(js.includes("D.searchRecords(model, query, 25)"));
     assert.ok(js.includes('$("#global-search-input").addEventListener("input", searchAll)'));
