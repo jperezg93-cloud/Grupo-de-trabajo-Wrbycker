@@ -271,17 +271,7 @@ h1 {
 .github-feature .arrow { width: 40px; height: 40px; font-size: 22px; }
 .github-secondary { background: #fff9; color: #302145; box-shadow: 0 4px 12px #43296712; border-radius: 26px; }
 .services .founder { margin-top: 28px; }
-.signature {
-  background: linear-gradient(180deg, transparent, #32234b 35%, #090909 72%);
-  color: white;
-  text-align: center;
-  padding: 110px 20px 65px;
-}
-.signature strong { font-size: 32px; letter-spacing: -.05em; }
-.signature .small { color: #b9b9b9; margin: 10px 0; }
 .line { height: 2px; width: 36px; background: #9b75ef; margin: 20px auto; }
-.signature em { display: block; line-height: 1.5; }
-.signature small { display: block; color: #aaa; margin-top: 18px; }
 
 .dock {
   position: sticky;
@@ -337,3 +327,18 @@ h1 {
   .shape { transition: border-radius .4s; }
   .enter:hover .arrow { transform: rotate(-12deg); }
 }
+
+body.wb-embed { background:#000; margin:0; padding:0; min-height:0 }
+.wb-embed footer.wb-sign { margin:0 }
+main footer.wb-sign { margin:0; padding-bottom:calc(102px + var(--bottom)) }
+
+/* Firma institucional */
+footer.wb-sign { container-type:inline-size; background:#000; color:white; margin:36px 0 0; padding:32px clamp(14px,4vw,40px); text-align:left; font:400 14px/1.55 system-ui,sans-serif; letter-spacing:normal }
+.wb-sign > * { max-width:680px; margin:0 auto }
+.wb-sign .wb-row { display:flex; align-items:center; gap:min(4cqw,20px); margin-bottom:21px }
+.wb-row img { width:clamp(48px,21cqw,92px); height:auto; display:block }
+.wb-row span { border-left:1px solid #454545; padding-left:min(4cqw,20px); font-size:clamp(10px,5cqw,21px); font-weight:600; white-space:nowrap }
+.wb-sign p { color:#b0b0b0; font:400 clamp(14px,3.8cqw,16px)/1.55 system-ui,sans-serif; margin:7px auto 0; text-align:left }
+.wb-sign .wb-major { color:#fff; font-size:clamp(16px,4.5cqw,19px); font-weight:550; line-height:1.4 }
+.wb-sign hr { border:0; border-top:1px solid #303030; margin:24px auto }
+.wb-sign small { display:block; margin:10px auto 0; font-size:12px; color:#888 }

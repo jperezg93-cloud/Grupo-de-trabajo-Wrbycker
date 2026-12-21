@@ -13,3 +13,7 @@ La fotografía de 1410 × 890 se extrajo del prototipo sin recodificar. El encab
 3. Verificar los tres enlaces internos, los dos repositorios y ambos accesos a cada aplicación. Comprobar el regreso a Puerta y el arranque sin conexión de las PWA después de su primera carga en línea.
 
 Para recuperar la versión previa, partir de `976069c1f4c960c8b87493a469fad0c5cbb95362` como referencia. Revertir los cambios de Puerta y sus pruebas mediante una nueva rama y PR, sin restablecer la rama principal ni borrar datos locales.
+
+---
+
+![WrBycker · Filosofía de creación. Creamos desde ambos lados de la experiencia. Construimos como desarrolladores, experimentamos como usuarios y perfeccionamos hasta encontrar el equilibrio entre intención, funcionalidad y satisfacción. Una filosofía. Múltiples formas de crear. Created by Jael · WrBycker](../brand/firma-wrbycker.svg)

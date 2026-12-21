@@ -217,9 +217,9 @@ test("each offline worker can launch without any network, on both installed path
     });
     const offlinePage = await reply;
     const html = await offlinePage.text();
-    assert.ok(html.includes('app.js?v=17"'), folder + " should open offline");
-    const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|svg|jpg)(?:\?v=17)?)"/g)].map((m) => m[1]);
-    assert.equal(assets.length, 5);
+    assert.ok(html.includes('app.js?v=18"'), folder + " should open offline");
+    const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|svg|jpg)(?:\?v=18)?)"/g)].map((m) => m[1]);
+    assert.equal(assets.length, 6);
     for (const name of assets) {
       assert.ok(stored.has(new URL(name, scope).href), "not precached: " + name);
       let assetResponse;
@@ -260,7 +260,7 @@ test("bundled app does not use third-party scripts", () => {
   const html = fs.readFileSync(path.join(__dirname, "../docs/app/index.html"), "utf8");
   assert.equal(/<script[^>]+src=["']https?:\/\//.test(html), false);
   assert.ok(html.includes('src="logic.js"'));
-  assert.ok(html.includes('src="app.js?v=17"'));
+  assert.ok(html.includes('src="app.js?v=18"'));
 });
 
 test("JSON restore control has one visible accessible picker in both builds", () => {
@@ -277,11 +277,11 @@ test("JSON restore control has one visible accessible picker in both builds", ()
   }
 });
 
-test("offline app and readiness check use the current v17 cache", () => {
+test("offline app and readiness check use the current v18 cache", () => {
   const sw = fs.readFileSync(path.join(shared, "sw.js"), "utf8");
   const js = fs.readFileSync(path.join(shared, "app.js"), "utf8");
-  assert.ok(sw.includes('const CACHE = PREFIX + "v17";'));
-  assert.ok(js.includes('"-v17"'));
+  assert.ok(sw.includes('const CACHE = PREFIX + "v18";'));
+  assert.ok(js.includes('"-v18"'));
 });
 
 test("Spanish item counters use singular and plural correctly", () => {
@@ -369,8 +369,8 @@ test("global search is bundled in both launch paths without changing stored sche
     assert.ok(js.includes("VISTA PREVIA DEL RESPALDO"));
     assert.ok(css.includes(".global-result-button"));
     assert.ok(logic.includes("function searchRecords("));
-    assert.ok(js.includes('"-v17"'));
-    assert.ok(fs.readFileSync(path.join(shared, "sw.js"),"utf8").includes('PREFIX + "v17"'));
+    assert.ok(js.includes('"-v18"'));
+    assert.ok(fs.readFileSync(path.join(shared, "sw.js"),"utf8").includes('PREFIX + "v18"'));
   }
   assert.equal(D.VERSION, 1);
   assert.deepEqual(D.blank(), {version:1,tasks:[],ideas:[],prompts:[],characters:[],workflows:[]});
@@ -402,7 +402,7 @@ test("V2 mobile Control Center uses existing modules and preserved local data fo
     assert.equal(js.includes('for (const btn of $("[data-go]")) {'), false, "do not iterate a single DOM element");
     assert.ok(js.includes('const moreMenu = $("#dock-more-menu")'), "More menu must be wired after shortcut handlers");
     assert.ok(js.includes('"wrbycker.control-center.v1"'));
-    assert.ok(sw.includes('PREFIX + "v17"'));
+    assert.ok(sw.includes('PREFIX + "v18"'));
   }
   const data = D.blank();
   data.tasks.push(task());
@@ -424,10 +424,12 @@ test("V2 ships the signed composition without prototype content or storage chang
   assert.match(html, /id="welcome-screen".*hidden/);
   assert.match(html, /data-go="welcome" data-focus="intro"/);
   assert.ok(html.indexOf('class="workflow"') < html.indexOf('class="split templates"'));
-  assert.match(html, /<footer class="author-signature"[\s\S]*>WrBycker<.*\s+.*SOFTWARE · IA · CREATIVIDAD[\s\S]*No porque se haga igual, va a ser igual\.[\s\S]*Created by Jael · WrBycker/);
+  assert.match(html, /<footer class="wb-sign"[\s\S]*FILOSOFÍA DE CREACIÓN[\s\S]*Creamos desde ambos lados de la experiencia[\s\S]*Created by Jael · WrBycker/);
   assert.match(html, /id="toast" role="status" aria-atomic="true" aria-live="polite"/);
   assert.doesNotMatch(html, /maqueta|datos de ejemplo|ejemplo ejecutado|prototipo/i);
   const js = fs.readFileSync(path.join(shared, "app.js"), "utf8");
-  assert.equal((js.match(/localStorage\.setItem\(/g) || []).length, 1);
+  assert.equal((js.match(/localStorage\.setItem\(/g) || []).length, 2);
+  assert.ok(js.includes("localStorage.setItem(STORAGE_KEY, json)"));
+  assert.ok(js.includes("localStorage.setItem(THEME_KEY, theme)"));
   assert.doesNotMatch(js, /localStorage\.(clear|removeItem)/);
 });
