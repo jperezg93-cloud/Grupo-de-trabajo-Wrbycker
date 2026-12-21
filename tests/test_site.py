@@ -78,7 +78,7 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('href="manifest.webmanifest"', document)
                 for asset in ("app.js", "logic.js", "app.css"):
                     src = asset if app == DOCS / "app" else "../docs/app/" + asset
-                    revision = "?v=18" if asset in ("app.css", "app.js") else ""
+                    revision = "?v=19" if asset in ("app.css", "app.js") else ""
                     self.assertIn(f'"{src}{revision}"', document)
                     self.assertEqual((app / src).resolve(), DOCS / "app" / asset)
                 self.assertIn('class="portal-link"', document)
