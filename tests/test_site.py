@@ -78,7 +78,7 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('href="manifest.webmanifest"', document)
                 for asset in ("app.js", "logic.js", "app.css"):
                     src = asset if app == DOCS / "app" else "../docs/app/" + asset
-                    revision = "?v=17" if asset in ("app.css", "app.js") else ""
+                    revision = "?v=18" if asset in ("app.css", "app.js") else ""
                     self.assertIn(f'"{src}{revision}"', document)
                     self.assertEqual((app / src).resolve(), DOCS / "app" / asset)
                 self.assertIn('class="portal-link"', document)
@@ -291,7 +291,7 @@ class SiteTests(unittest.TestCase):
         for text in ("Una marca. Dos espacios.", "Más allá de lo habitual.",
                      "Tu trabajo. Tus datos. Tu control.", "Crear herramientas y experiencias",
                      "Construir un ecosistema", "soluciones digitales personalizadas",
-                     "No porque se haga igual,<br>va a ser igual.", "Created by Jael · WrBycker"):
+                     "Creamos desde ambos lados de la experiencia.", "Created by Jael · WrBycker"):
             self.assertIn(text, page)
         self.assertNotIn('rel="manifest"', page)
         self.assertEqual(re.findall(r'<script[^>]*src="([^"]+)"', page), ["puerta.js"])

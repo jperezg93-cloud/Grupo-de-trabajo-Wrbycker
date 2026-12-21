@@ -8,9 +8,9 @@
   <meta name="color-scheme" content="dark">
   <title>WrBycker Control Center · V2</title>
   <link rel="icon" type="image/svg+xml" href="../docs/favicon.svg">
-  <link rel="stylesheet" href="../docs/app/app.css?v=17">
+  <link rel="stylesheet" href="../docs/app/app.css?v=18">
   <script src="../docs/app/logic.js" defer></script>
-  <script src="../docs/app/app.js?v=17" defer></script>
+  <script src="../docs/app/app.js?v=18" defer></script>
   <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
@@ -21,6 +21,7 @@
         <img class="brand-symbol" src="../docs/brand/wrbycker.jpg" alt="Logotipo oficial WrBycker" width="56" height="56">
         <span>WRBYCKER / CC</span>
       </a>
+      <button type="button" class="iconbtn field-theme" id="field-theme" aria-label="Tema violeta" aria-pressed="false" title="Alternar rojo y violeta">◐</button>
       <button type="button" class="iconbtn" data-go="settings" aria-label="Configuración"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.6 2.6 2.1 1.2 2.6-.7 2 3.6-2 1.8v3l2 1.8-2 3.6-2.6-.7-2.1 1.2L14 22h-4l-.6-2.6-2.1-1.2-2.6.7-2-3.6 2-1.8v-3l-2-1.8 2-3.6 2.6.7 2.1-1.2z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0"/></svg></button>
     </header>
     <noscript>Activa JavaScript para usar Control Center en este navegador.</noscript>
@@ -81,19 +82,15 @@
     </section>
     <section id="view-overview" aria-labelledby="overview-title" hidden>
       <div class="hero">
-        <h1 id="overview-title" tabindex="-1">
-          <svg viewBox="0 0 320 110" aria-label="Control Center" role="img"><defs><pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse">
-            <circle cx="2.5" cy="2.5" r="1.65" fill="#eee"/></pattern></defs>
-            <text x="0" y="45" font-size="46" font-weight="900" fill="url(#dot)">CONTROL</text>
-            <text x="0" y="96" font-size="51" font-weight="900" fill="url(#dot)">CENTER<tspan fill="#9b75ef">.</tspan></text></svg></h1>
-        <p>Tu trabajo. Tus datos. Tu control.</p>
+        <h1 id="overview-title" tabindex="-1">Control<br><em>Center</em> V2</h1>
+        <p>Un panel único para tu estudio, tus flujos y tus archivos. Menos ruido, más atmósfera.</p>
       </div>
       <div class="core">
         <svg viewBox="0 0 240 240" role="img" aria-label="Progreso de tareas" id="dial">
-          <circle cx="120" cy="120" r="88" fill="#09070d"/>
+          <circle cx="120" cy="120" r="88" fill="var(--cell-3)"/>
           <g id="ticks"></g>
           <text id="percent" x="120" y="130" text-anchor="middle" font-family="monospace" font-size="55" fill="#eee">0%</text>
-          <text x="120" y="155" text-anchor="middle" font-family="monospace" font-size="11" letter-spacing="3" fill="#b99afa">PROGRESO</text></svg>
+          <text x="120" y="155" text-anchor="middle" font-family="monospace" font-size="11" letter-spacing="3" fill="var(--v)">PROGRESO</text></svg>
         <h2 id="status">Listo para comenzar.</h2>
         <p id="count">0 de 0 tareas completadas</p>
       </div>
@@ -102,6 +99,8 @@
         </button>
         <button type="button" data-go="ideas" data-focus="idea-title"><span aria-hidden="true" class="mint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C11 9 9 11 2 12c7 1 9 3 10 10 1-7 3-9 10-10C15 11 13 9 12 2Z"/></svg></span>Nueva idea
         </button>
+        <button type="button" id="quick-export"><span aria-hidden="true">↧</span>Exportar</button>
+        <button type="button" id="quick-import"><span aria-hidden="true">↥</span>Importar</button>
       </div>
       <div class="section">
         <h2 class="eyebrow">Espacio creativo</h2>
@@ -115,12 +114,12 @@
       <div class="section">
         <h2 class="eyebrow">Procesos y recursos</h2>
         <button type="button" class="workflow" data-go="flows"><span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span><span class="copy-h2">Workflows</span>
-          <svg viewBox="0 0 260 70" aria-hidden="true"><path d="M35 35H225" stroke="#6c538f" stroke-width="1.5" stroke-dasharray="4 5"/>
-            <g fill="#1e1828" stroke="#8064a7">
+          <svg viewBox="0 0 260 70" aria-hidden="true"><path d="M35 35H225" stroke="var(--v)" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <g fill="var(--cell-3)" stroke="var(--v)">
               <circle cx="35" cy="35" r="23"/>
               <circle cx="130" cy="35" r="23"/>
               <circle cx="225" cy="35" r="23"/></g>
-            <g text-anchor="middle" fill="#d0b9fa" font-family="monospace" font-size="14">
+            <g text-anchor="middle" fill="var(--v)" font-family="monospace" font-size="14">
               <text x="35" y="40">01</text>
               <text x="130" y="40">02</text>
               <text x="225" y="40">03</text></g></svg><span class="copy-p">Estructura procesos y convierte sus pasos en tareas.</span>
@@ -128,20 +127,23 @@
         <button type="button" class="split templates" data-go="templates">
           <span class="copy"><span class="copy-h2">Plantillas</span><span class="copy-p">Conserva estructuras que funcionan. Vuelve a utilizarlas.</span><span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
           <svg viewBox="0 0 110 120" aria-hidden="true">
-            <rect x="15" y="8" width="69" height="83" rx="12" fill="#21192d" stroke="#8064a7"/>
-            <rect x="23" y="21" width="69" height="83" rx="12" fill="#30243e" stroke="#8064a7"/>
-            <rect x="31" y="34" width="69" height="83" rx="12" fill="#413052" stroke="#8064a7"/><path d="M43 58h35M43 69h25M43 80h30" stroke="#c1a7ef" stroke-width="2" stroke-linecap="round"/></svg>
+            <rect x="15" y="8" width="69" height="83" rx="12" fill="var(--cell-3)" stroke="var(--v)"/>
+            <rect x="23" y="21" width="69" height="83" rx="12" fill="var(--cell-3)" stroke="var(--v)"/>
+            <rect x="31" y="34" width="69" height="83" rx="12" fill="var(--cell-3)" stroke="var(--v)"/><path d="M43 58h35M43 69h25M43 80h30" stroke="var(--v)" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
         <button type="button" class="split files" data-go="workspace"><span class="orb mint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11h18"/></svg></span>
           <span class="copy"><span class="copy-h3">Archivos</span><span class="copy-p">Tus recursos de trabajo.</span></span><span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
         </button>
       </div>
       <button type="button" class="summary-link" data-go="summary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6"/></svg> Buscar y ver resumen</button>
-      <footer class="author-signature" aria-label="Firma de autor WrBycker"><strong>WrBycker</strong>
-        <p class="descriptor">SOFTWARE · IA · CREATIVIDAD</p>
-        <div class="accent" aria-hidden="true"></div>
-        <p class="philosophy">No porque se haga igual, va a ser igual.</p>
-        <p class="credit">Created by Jael · WrBycker</p>
+      <footer class="wb-sign" aria-label="Filosofía de creación de WrBycker">
+        <div class="wb-row"><img src="../docs/brand/wrbycker.jpg" alt="WrBycker" width="84" height="84"><span>FILOSOFÍA DE CREACIÓN</span></div>
+        <p class="wb-major">Creamos desde ambos lados de la experiencia.</p>
+        <p>Construimos como desarrolladores, experimentamos como usuarios y perfeccionamos hasta encontrar el equilibrio entre intención, funcionalidad y satisfacción.</p>
+        <hr>
+        <p class="wb-major">WRBYCKER</p>
+        <p>Una filosofía. Múltiples formas de crear.</p>
+        <small lang="en">Created by Jael · WrBycker</small>
       </footer>
     </section>
   </main>
@@ -394,6 +396,9 @@
     <section class="view" id="view-settings" hidden>
       <p>Tú controlas el contenido que guardas en este dispositivo.</p>
       <div class="settings-grid">
+        <section class="panel"><h2>Apariencia</h2>
+          <div class="field-options"><button type="button" data-field="red">Rojo</button><button type="button" data-field="violet">Violeta</button></div>
+        </section>
         <button type="button" class="wide secondary" data-go="welcome" data-focus="intro">Ver información y bienvenida</button>
         <section class="panel">
           <h2>Crear respaldo</h2>

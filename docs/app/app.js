@@ -192,7 +192,7 @@
     for (let i = 0; i < 84; i++) {
       shape($("#studioDots"), "circle", {
         cx: 5 + i % 28 * 10, cy: 5 + Math.floor(i / 28) * 10,
-        r: 2, fill: "#b99afa", opacity: .15 + .85 * Math.abs(Math.sin(i * .7))
+        r: 2, fill: "var(--v)", opacity: .15 + .85 * Math.abs(Math.sin(i * .7))
       });
     }
   }
@@ -206,7 +206,7 @@
     $("#count").textContent = done + " de " + total + (total === 1 ? " tarea completada" : " tareas completadas");
     $("#status").textContent = !total ? "Listo para comenzar." : done === total ? "Todo listo." : "En movimiento.";
     $$("#ticks line").forEach((tick, i) => {
-      tick.setAttribute("stroke", i < Math.round(percent * .6) ? "#b99afa" : "#292929");
+      tick.setAttribute("stroke", i < Math.round(percent * .6) ? "var(--v)" : "#292929");
     });
     $("#metric-pending").textContent = total - done;
     $("#metric-done").textContent = done;
@@ -671,10 +671,32 @@
   }
 
   function initialize() {
+    const THEME_KEY = "wrbycker.control-center.theme";
+    function applyTheme(theme, persist) {
+      document.documentElement.dataset.theme = theme;
+      $("#field-theme").setAttribute("aria-pressed", String(theme === "violet"));
+      $$("[data-field]").forEach(button =>
+        button.setAttribute("aria-pressed", String(button.dataset.field === theme)));
+      $('meta[name="theme-color"]').content = theme === "violet" ? "#05030a" : "#000000";
+      if (persist) {
+        try { localStorage.setItem(THEME_KEY, theme); }
+        catch { notify("Tema aplicado solo para esta sesión."); }
+      }
+    }
+    let initial = "red";
+    try { if (localStorage.getItem(THEME_KEY) === "violet") initial = "violet"; }
+    catch { /* The app also runs with storage disabled. */ }
+    applyTheme(initial, false);
+    $("#field-theme").addEventListener("click", () =>
+      applyTheme(document.documentElement.dataset.theme === "red" ? "violet" : "red", true));
+    $$("[data-field]").forEach(button =>
+      button.addEventListener("click", () => applyTheme(button.dataset.field, true)));
+    $("#quick-export").addEventListener("click", () => $("#export-data").click());
+    $("#quick-import").addEventListener("click", () => $("#import-data").click());
     model = load();
     drawInstruments();
     wireEvents(); render();
-    // Existing profiles and direct links start at work. No new storage key or dummy record.
+    // Existing profiles and direct links start at work. No dummy records.
     const firstVisit = !unreadableStorage && savedSnapshot === null;
     openView(location.hash.slice(1) || (firstVisit ? "welcome" : "overview"));
     window.addEventListener("hashchange", () => {
@@ -694,7 +716,7 @@
         }
         const scope = new URL("./", location.href);
         const key = scope.pathname.replace(/[^a-z0-9]/gi, "-");
-        const name = "wrbycker-control-" + key + "-v17";
+        const name = "wrbycker-control-" + key + "-v18";
         const shell = await caches.match(new URL("index.html", scope), { cacheName: name });
         updateStatus(shell ? "Acceso sin conexión preparado ✓" :
           "Caché sin conexión pendiente. Abre esta app con internet.");
