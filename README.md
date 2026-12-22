@@ -1,3 +1,7 @@
+<p align="center"><img src="https://raw.githubusercontent.com/jperezg93-cloud/Wrbycker/main/assets/wrbycker-filosofia.svg" alt="wrbycker — Filosofía de creación" width="100%"></p>
+
+---
+
 # Wrbycker Agent Lab 🤖
 
 **Herramientas experimentales, abiertas y educativas para aprender a construir agentes de IA con permisos limitados, supervisión humana y auditoría local.**
