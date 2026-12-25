@@ -1,4 +1,4 @@
-<p align="center"><img src="./assets/portada-control-center.png" alt="Control Center. Guía, plantillas y orden local en tu navegador" width="100%"></p>
+<p align="center"><img src="./assets/cover-control-center.png" alt="Control Center. Guía, plantillas y orden local en tu navegador" width="100%"></p>
 
 # wrbycker Control Center
 
@@ -50,4 +50,4 @@ python -m unittest discover -s tests -v
 
 ---
 
-<p align="center"><img src="./assets/firma-wrbycker.png" alt="WrBycker · Filosofía de creación. Creamos desde ambos lados de la experiencia. Una filosofía. Múltiples formas de crear. Created by Jael" width="70%"></p>
+<p align="center"><img src="./assets/wrbycker-filosofia-footer.png" alt="WrBycker · Filosofía de creación. Creamos desde ambos lados de la experiencia. Una filosofía. Múltiples formas de crear. Created by Jael · WrBycker" width="100%"></p>
