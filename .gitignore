@@ -10,3 +10,7 @@ venv/
 *.egg-info/
 build/
 dist/
+*.jks
+*.keystore
+my-upload-key.jks
+.aistudio/
