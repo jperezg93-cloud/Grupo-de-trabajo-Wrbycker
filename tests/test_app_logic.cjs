@@ -461,6 +461,7 @@ test("V2 ships the signed composition without prototype content or storage chang
   assert.match(html, /data-go="welcome" data-focus="intro"/);
   assert.ok(html.includes("Convierte la última idea en una tarea, o la última tarea en una idea."));
   assert.match(html, /<footer class="wb-sign"[\s\S]*wrbycker-signature-card\.png[\s\S]*Created by Jael/);
+  assert.ok(html.includes('id="signature-knockout"'));
   assert.equal(html.includes("Created by Jael · WrBycker"), false);
   assert.ok(html.includes("cover-control-center.png"));
   assert.ok(html.includes("https://jperezg93-cloud.github.io/wrbycker-universe/"));

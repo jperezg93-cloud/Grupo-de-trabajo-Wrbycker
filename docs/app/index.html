@@ -119,7 +119,9 @@
       </div>
       <button type="button" class="summary-link" data-go="summary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6"/></svg> Buscar y ver resumen</button>
       <footer class="wb-sign" aria-label="Firma de wrbycker">
-        <img class="signature" src="../../assets/wrbycker-signature-card.png" alt="wrbycker" width="2400" height="800">
+        <div class="signature-crop">
+          <img class="signature" src="../../assets/wrbycker-signature-card.png" alt="wrbycker" width="2400" height="800">
+        </div>
         <small lang="en">Created by Jael</small>
       </footer>
     </section>
@@ -411,5 +413,14 @@
     </section>
     <div class="notice" id="toast" role="status" aria-atomic="true" aria-live="polite"></div>
   </dialog>
+  <svg class="svg-filters" aria-hidden="true" width="0" height="0">
+    <filter id="signature-knockout" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="1.08" intercept="-0.045"></feFuncR>
+        <feFuncG type="linear" slope="1.08" intercept="-0.045"></feFuncG>
+        <feFuncB type="linear" slope="1.08" intercept="-0.045"></feFuncB>
+      </feComponentTransfer>
+    </filter>
+  </svg>
 </body>
 </html>
