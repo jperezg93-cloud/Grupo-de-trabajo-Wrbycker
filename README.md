@@ -25,6 +25,4 @@ Tus datos se guardan solo en tu navegador: sin cuentas, sin pagos y sin seguimie
 
 Este repositorio se distribuye bajo la licencia MIT. Consulta [LICENSE](LICENSE).
 
-![wrbycker](assets/wrbycker-signature-card.png)
-
-Created by Jael
+![wrbycker · Created by Jael](assets/wrbycker-signature-card.png)
