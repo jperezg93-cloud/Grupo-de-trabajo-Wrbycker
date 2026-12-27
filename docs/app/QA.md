@@ -1,11 +1,11 @@
-# WrBycker Control Center V2 · Aceptación
+# wrbycker Control Center · Aceptación
 
 ## Prueba de actualización en perfil aislado
 
 1. En v1.2.0, crear una tarea, una idea, una plantilla, un personaje y una regla manual. Exportar JSON y conservar la copia fuera del navegador.
 2. Abrir V2 en el mismo origen y perfil. Comprobar que se muestra Inicio, que las cinco colecciones permanecen y que una nueva exportación coincide con la anterior. Probar por separado `/app/` y `/docs/app/`.
 3. En un perfil nuevo, revisar los siete apartados de ayuda, comenzar y volver a la bienvenida desde Configuración. Verificar que la barra deje visible la firma al terminar el desplazamiento.
-4. En Más, recorrer las ocho herramientas con teclado. Comprobar el foco, Escape, el cierre por toque exterior y el retorno al botón de apertura. Probar Plantillas y la apertura de un registro en Prompt Studio.
+4. En Más, recorrer las herramientas con teclado. Comprobar el foco, Escape, el cierre por toque exterior y el retorno al botón de apertura. Abrir `#templates` y comprobar que llega a Prompt Studio con las plantillas guardadas.
 5. Ejecutar una conversión y pulsar varias veces seguidas. Debe aparecer un solo registro con el aviso arriba del panel. Esperar a que se habilite Repetir. Cancelar, verificar los contadores y luego confirmar una repetición. Cambiar el registro de origen y repetir en sentido inverso.
 6. En el perfil de prueba, intentar importar un archivo inválido. Cancelar la vista previa de un respaldo anterior y comprobar que no haya escrituras. Confirmar el reemplazo solo con datos de laboratorio y comparar la exportación.
 7. Comprobar el estado sin conexión en Configuración. Cerrar, cortar la red y volver a abrir. Verificar logo, datos, edición y respaldo. No limpiar almacenamiento para actualizar.
@@ -88,7 +88,7 @@ Una prueba de Node simula el service worker con red deshabilitada para ambas est
 El propietario confirmó «Más» en la versión anterior con caché v16. Esa confirmación corresponde a la instalación previa. En la consolidación se probó con Chromium y perfiles de prueba independientes.
 
 1. Abrir Resumen en móvil. Probar «Abrir Prompt Studio» y volver a Inicio.
-2. Abrir y cerrar «Más» por toque externo y Escape. Entrar en Prompt Studio, Workflows, Archivos y Configuración. Verificar que el menú se cierre en cada destino.
+2. Abrir y cerrar «Más» por toque externo y Escape. Entrar en Prompt Studio, Workflows, Análisis de texto y Configuración. Verificar que el menú se cierre en cada destino.
 3. Revisar Tareas, Ideas y Personajes. En escritorio recorrer las ocho secciones desde la barra lateral.
 4. Con datos ficticios, comprobar guardado, búsqueda global, análisis de un archivo de prueba y exportación de las cinco colecciones. Verificar la persistencia al actualizar y recargar sin conexión.
 5. Con internet, abrir la Puerta desde Resumen en móvil y desde la barra superior en escritorio. Verificar el acceso a Universe sin transferencia de registros.

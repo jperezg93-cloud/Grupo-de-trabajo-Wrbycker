@@ -78,7 +78,7 @@ class SiteTests(unittest.TestCase):
                 self.assertIn('href="manifest.webmanifest"', document)
                 for asset in ("app.js", "logic.js", "app.css"):
                     src = asset if app == DOCS / "app" else "../docs/app/" + asset
-                    revision = "?v=20" if asset in ("app.css", "app.js") else ""
+                    revision = "?v=23" if asset in ("app.css", "app.js") else ""
                     self.assertIn(f'"{src}{revision}"', document)
                     self.assertEqual((app / src).resolve(), DOCS / "app" / asset)
                 self.assertIn('class="portal-link"', document)
@@ -92,7 +92,8 @@ class SiteTests(unittest.TestCase):
         root_html = (root / "app/index.html").read_text(encoding="utf-8")
         docs_html = (DOCS / "app/index.html").read_text(encoding="utf-8")
         self.assertEqual(root_html.replace('../docs/app/', '').replace('../docs/favicon.svg', '../favicon.svg')
-                         .replace('../docs/brand/wrbycker.jpg', '../brand/wrbycker.jpg'),
+                         .replace('../docs/brand/wrbycker.jpg', '../brand/wrbycker.jpg')
+                         .replace('../assets/', '../../assets/'),
                          docs_html)
 
     def test_gateway_urls_work_with_both_pages_publish_roots(self):
@@ -254,8 +255,11 @@ class SiteTests(unittest.TestCase):
         self.assertIn("CONTROL CENTER 1.2", landing)
         for path in (DOCS / "app/index.html", DOCS.parent / "app/index.html"):
             html = path.read_text(encoding="utf-8")
-            self.assertIn("WrBycker Control Center V2", html)
+            self.assertIn("wrbycker Control Center", html)
+            self.assertNotIn("WrBycker Control Center V2", html)
             self.assertIn("Tu trabajo. Tus datos. Tu control.", html)
+            self.assertIn("Análisis de texto", html)
+            self.assertNotIn("Agent Lab", html)
 
     def test_gateway_redirects_to_canonical_puerta_v2(self):
         page = (DOCS / "puerta/index.html").read_text(encoding="utf-8")
