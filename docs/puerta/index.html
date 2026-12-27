@@ -3,124 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#eef2f8">
-  <meta name="description" content="WrBycker une desarrollo de software, inteligencia artificial y creatividad digital a través de Control Center y Universe.">
-  <link rel="canonical" href="https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/">
-  <link rel="icon" href="../brand/wrbycker.jpg" type="image/jpeg">
-  <title>WrBycker — La Puerta</title>
-  <link rel="stylesheet" href="puerta.css">
-  <script defer src="puerta.js"></script>
+  <meta name="theme-color" content="#0B0E19">
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="La Puerta Principal de wrbycker v2.0 vive en https://jperezg93-cloud.github.io/Wrbycker/.">
+  <link rel="canonical" href="https://jperezg93-cloud.github.io/Wrbycker/">
+  <meta http-equiv="refresh" content="0; url=https://jperezg93-cloud.github.io/Wrbycker/">
+  <title>wrbycker · puerta principal</title>
+  <link rel="icon" href="../brand/wb-icon.svg" type="image/svg+xml">
+  <script>
+    window.location.replace("https://jperezg93-cloud.github.io/Wrbycker/");
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #000000;
+      --night: #0B0E19;
+      --violet: #7239FC;
+      --mint: #75EBCB;
+      --snow: #FDFDFD;
+      --muted: #B4BDD2;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background:
+        radial-gradient(ellipse 70% 40% at 88% 8%, #7239FC33, transparent 70%),
+        radial-gradient(ellipse 50% 35% at 8% 92%, #75EBCB22, transparent 72%),
+        var(--black);
+      color: var(--snow);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: min(440px, 100%);
+      background: var(--night);
+      border: 1px solid #303A52;
+      border-radius: 28px;
+      padding: 36px 28px 28px;
+      box-shadow: 0 24px 60px #00000080;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      font-weight: 800;
+      letter-spacing: -.06em;
+      font-size: 22px;
+    }
+    .brand img { width: 40px; height: 40px; border-radius: 12px; display: block; }
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--mint);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 7vw, 36px);
+      line-height: 1.05;
+      letter-spacing: -.05em;
+    }
+    p { margin: 0 0 24px; color: var(--muted); line-height: 1.55; font-size: 15px; }
+    a.cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--violet);
+      color: var(--snow);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    a.cta:hover { filter: brightness(1.08); }
+    a.cta:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #303A52;
+      color: #8B93A7;
+      font-size: 12px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      a.cta { transition: none; }
+    }
+  </style>
 </head>
 <body>
-  <main id="inicio">
-    <header class="top">
-      <span class="word"><img src="../brand/wrbycker.jpg" alt="" width="40" height="40">WrBycker</span>
-      <a href="#identidad">Sobre nosotros<span class="diagonal down" aria-hidden="true"></span></a>
-    </header>
-
-    <section class="hero">
-      <p class="lead">Software, inteligencia artificial y creatividad. <strong>Una marca. Dos espacios.</strong></p>
-      <div class="scene">
-        <img src="hero.webp?v=3" alt="Manos acercándose a una puerta de cristal, en blanco y negro" width="1410" height="890" fetchpriority="high">
-        <div>
-          <span class="small">El umbral · 01</span>
-          <h1>Más allá de lo habitual.</h1>
-        </div>
-      </div>
-      <div class="under">
-        <span>La tecnología es el medio.</span>
-        <a href="#espacios">Explora <span aria-hidden="true">↓</span></a>
-      </div>
-    </section>
-
-    <section class="intro" id="identidad">
-      <span class="small">Quiénes somos</span>
-      <p>Somos WrBycker. <span>Una marca independiente que transforma ideas en herramientas, soluciones y experiencias digitales con identidad propia.</span></p>
-    </section>
-
-    <section class="doors" id="espacios" aria-label="Dos espacios">
-      <div class="door control" id="control">
-        <div>
-          <span class="small">01 / Trabajar y construir</span>
-          <h2>Control<br>Center.</h2>
-          <p>Tu trabajo. Tus datos. Tu control.</p>
-        </div>
-        <p>Organiza tareas e ideas, crea prompts y fichas de personajes, ejecuta workflows manuales y respalda tus datos en JSON.</p>
-        <a class="enter" href="https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/">Entrar a Control Center <span class="arrow" aria-hidden="true"><span class="diagonal" aria-hidden="true"></span></span></a>
-      </div>
-      <div class="seam" hidden>
-        <label for="balance">El umbral</label>
-        <input id="balance" type="range" min="0" max="100" value="50" aria-label="El umbral · Cambia el énfasis visual entre ambos espacios">
-        <span aria-hidden="true">↔</span>
-      </div>
-      <div class="door universe" id="universe">
-        <div>
-          <span class="small">02 / Imaginar y explorar</span>
-          <h2>Universe.</h2>
-          <p>La creatividad no tiene una sola forma.</p>
-        </div>
-        <p>Descubre personajes originales, historias, mundos, skills y recursos creativos. Explora experiencias y encuentra inspiración para tus propias ideas.</p>
-        <a class="enter" href="https://jperezg93-cloud.github.io/wrbycker-universe/">Entrar a Universe <span class="arrow" aria-hidden="true"><span class="diagonal" aria-hidden="true"></span></span></a>
-      </div>
-      <p class="note install">Ambos espacios se pueden instalar como aplicaciones web (PWA) desde navegadores compatibles. Abre el espacio que prefieras y busca la opción de instalación en su navegador. En Control Center tus datos se guardan localmente; conserva respaldos JSON para trasladarlos.</p>
-    </section>
-
-    <section class="manifesto" id="filosofia">
-      <span class="small">Cómo lo hacemos</span>
-      <h2>La tecnología.<br>El criterio humano.</h2>
-      <p>Utilizamos software e inteligencia artificial para potenciar las capacidades humanas, no para sustituir el criterio ni la creatividad. Priorizamos soluciones útiles, originales y honestas, con control sobre los datos y resultados verificables.</p>
-      <div class="principles">
-        <span>Originalidad</span>
-        <span>Utilidad</span>
-        <span>Control humano</span>
-        <span>Honestidad</span>
-      </div>
-      <div class="switch" aria-label="Propósito de marca" role="group" hidden>
-        <button id="mission" aria-pressed="true" type="button" aria-controls="shape">Misión</button>
-        <button id="vision" aria-pressed="false" type="button" aria-controls="shape">Visión</button>
-      </div>
-      <div class="shape" id="shape" data-mode="mission" aria-live="polite" aria-atomic="true">
-        <div id="purpose-mission">
-          <h3>Misión</h3>
-          <p>Crear herramientas y experiencias digitales originales que unan software, IA y creatividad, manteniendo el control humano.</p>
-        </div>
-        <div id="purpose-vision">
-          <h3>Visión</h3>
-          <p>Construir un ecosistema donde tecnología y creatividad evolucionen juntas bajo una misma identidad, sin depender de fórmulas repetidas.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="services" id="servicios">
-      <span class="small">Desarrollo independiente</span>
-      <h2>Construyamos algo diferente.</h2>
-      <p>Desarrollo de software, herramientas de productividad y soluciones digitales personalizadas. Proyectos orientados a necesidades reales, junto con creación de personajes y experiencias narrativas.</p>
-      <div class="links">
-        <a href="https://github.com/jperezg93-cloud/Grupo-de-trabajo-Wrbycker" class="github-feature">
-          <svg class="github-mark" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg>
-          <span class="github-copy"><strong>GitHub</strong><small>Explorar portafolio técnico de WrBycker</small></span>
-          <span class="arrow" aria-hidden="true"><span class="diagonal" aria-hidden="true"></span></span>
-        </a>
-        <a href="https://github.com/jperezg93-cloud/wrbycker-universe" class="github-secondary">Repositorio · Universe <span><span class="diagonal" aria-hidden="true"></span></span></a>
-      </div>
-      <p class="founder"><strong>Jael / WrBycker</strong><br>Fundador, desarrollador de software y creador digital. Mi trabajo une tecnología y creatividad para construir proyectos funcionales con identidad propia.</p>
-    </section>
-
-    <footer class="wb-sign" aria-label="Filosofía de creación de WrBycker">
-        <div class="wb-row"><img src="../brand/wrbycker.jpg" alt="WrBycker" width="84" height="84"><span>FILOSOFÍA DE CREACIÓN</span></div>
-        <p class="wb-major">Creamos desde ambos lados de la experiencia.</p>
-        <p>Construimos como desarrolladores, experimentamos como usuarios y perfeccionamos hasta encontrar el equilibrio entre intención, funcionalidad y satisfacción.</p>
-        <hr>
-        <p class="wb-major">WRBYCKER</p>
-        <p>Una filosofía. Múltiples formas de crear.</p>
-        <small lang="en">Created by Jael · WrBycker</small>
-      </footer>
-
-    <nav class="dock" aria-label="Accesos rápidos">
-      <a href="#inicio"><span>Inicio <span aria-hidden="true">↑</span></span></a>
-      <a href="https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/"><span>Control Center<span class="diagonal" aria-hidden="true"></span></span></a>
-      <a href="https://jperezg93-cloud.github.io/wrbycker-universe/"><span>Universe<span class="diagonal" aria-hidden="true"></span></span></a>
-    </nav>
+  <main>
+    <div class="brand">
+      <img src="../brand/wb-icon.svg" alt="" width="40" height="40">
+      wrbycker
+    </div>
+    <p class="kicker">puerta principal · v2.0</p>
+    <h1>La entrada se ha mudado.</h1>
+    <p>Esta dirección antigua redirige a la Puerta Principal canónica de wrbycker. Si la redirección automática no ocurre, usa el botón para continuar.</p>
+    <a class="cta" href="https://jperezg93-cloud.github.io/Wrbycker/">Ir a la Puerta Principal</a>
+    <footer>Created by Jael</footer>
   </main>
 </body>
 </html>

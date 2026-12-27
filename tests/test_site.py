@@ -257,46 +257,44 @@ class SiteTests(unittest.TestCase):
             self.assertIn("WrBycker Control Center V2", html)
             self.assertIn("Tu trabajo. Tus datos. Tu control.", html)
 
-    def test_gateway_v3_routes_and_original_artwork(self):
+    def test_gateway_redirects_to_canonical_puerta_v2(self):
         page = (DOCS / "puerta/index.html").read_text(encoding="utf-8")
-        # The December V3 gateway and the historical V3.1 lab have distinct links.
-        github = "https://github.com/jperezg93-cloud/"
-        self.assertEqual(re.findall(r'<a [^>]*href="([^"]+)"', page), [
-            "#identidad", "#espacios", PUBLIC + "app/", UNIVERSE,
-            github + "Grupo-de-trabajo-Wrbycker", github + "wrbycker-universe",
-            "#inicio", PUBLIC + "app/", UNIVERSE,
-        ])
-        self.assertIn('<img src="../brand/wrbycker.jpg"', page)
-        self.assertIn('<img src="hero.webp?v=3"', page)
+        canonical = "https://jperezg93-cloud.github.io/Wrbycker/"
+        self.assertIn(f'rel="canonical" href="{canonical}"', page)
+        self.assertIn(f'http-equiv="refresh" content="0; url={canonical}"', page)
+        self.assertIn(f'window.location.replace("{canonical}");', page)
+        self.assertIn(f'href="{canonical}"', page)
+        self.assertIn('lang="es"', page)
+        self.assertIn("wrbycker", page)
+        self.assertIn("Created by Jael", page)
+        for color in ("#000000", "#0B0E19", "#7239FC", "#75EBCB", "#FDFDFD"):
+            self.assertIn(color, page)
+        self.assertNotIn("linktr.ee", page.lower())
         images = {
             "brand/wrbycker.jpg": "c89b513212ded5305e87239be986da46f368b570c2a4af8189b8f56225000e12",
             "puerta/hero.webp": "95248d347ff16871d9a031c14d7028dcb36d4232d430610abcec0988d303e371",
         }
         for name, digest in images.items():
             self.assertEqual(hashlib.sha256((DOCS / name).read_bytes()).hexdigest(), digest)
-        for name in ("puerta/index.html", "ecosistema.html", "marca.html"):
+        for name in ("ecosistema.html", "marca.html"):
             html = (DOCS / name).read_text(encoding="utf-8")
             for target in (PUBLIC + "app/", UNIVERSE):
                 self.assertIn(f'href="{target}"', html)
-        self.assertIn(f'rel="canonical" href="{PUBLIC}puerta/"', page)
 
-    def test_gateway_v3_content_without_javascript(self):
+    def test_gateway_redirect_fallback_without_javascript(self):
         page = (DOCS / "puerta/index.html").read_text(encoding="utf-8")
         parser = DocumentInfo()
         parser.feed(page)
         self.assertEqual(parser.html_lang, "es")
-        for anchor in ("inicio", "identidad", "espacios", "control", "universe",
-                       "filosofia", "servicios", "purpose-mission", "purpose-vision"):
-            self.assertIn(anchor, parser.ids)
-        for text in ("Una marca. Dos espacios.", "Más allá de lo habitual.",
-                     "Tu trabajo. Tus datos. Tu control.", "Crear herramientas y experiencias",
-                     "Construir un ecosistema", "soluciones digitales personalizadas",
-                     "Creamos desde ambos lados de la experiencia.", "Created by Jael · WrBycker"):
+        canonical = "https://jperezg93-cloud.github.io/Wrbycker/"
+        self.assertIn(canonical, parser.links)
+        for text in ("La entrada se ha mudado.", "Ir a la Puerta Principal",
+                     "Created by Jael"):
             self.assertIn(text, page)
         self.assertNotIn('rel="manifest"', page)
-        self.assertEqual(re.findall(r'<script[^>]*src="([^"]+)"', page), ["puerta.js"])
-        self.assertIn("puerta.css", parser.links)
-        self.assertIn("prefers-reduced-motion", (DOCS / "puerta/puerta.css").read_text(encoding="utf-8"))
+        self.assertEqual(re.findall(r'<script[^>]*src="([^"]+)"', page), [])
+        self.assertIn("prefers-reduced-motion", page)
+        self.assertLess(len(page), 6000)
 
     def test_deployed_files_and_fragments_resolve(self):
         root = DOCS.parent
