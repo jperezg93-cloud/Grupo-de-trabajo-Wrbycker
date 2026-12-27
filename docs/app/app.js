@@ -1,4 +1,4 @@
-/* WrBycker Control Center V2 — local, dependency-free browser UI. */
+/* wrbycker Control Center — local, dependency-free browser UI. */
 (() => {
   "use strict";
   const D = window.WrbyckerData;
@@ -137,6 +137,7 @@
   }
 
   function openView(view, focusId) {
+    if (view === "templates") view = "prompts";
     const modal = views.has(view);
     const welcome = view === "welcome";
     const title = $("#panel-title");
@@ -186,13 +187,7 @@
       shape($("#ticks"), "line", {
         x1: 120 + 99 * Math.sin(a), y1: 120 - 99 * Math.cos(a),
         x2: 120 + 112 * Math.sin(a), y2: 120 - 112 * Math.cos(a),
-        "stroke-width": 2.8, "stroke-linecap": "round"
-      });
-    }
-    for (let i = 0; i < 84; i++) {
-      shape($("#studioDots"), "circle", {
-        cx: 5 + i % 28 * 10, cy: 5 + Math.floor(i / 28) * 10,
-        r: 2, fill: "var(--v)", opacity: .15 + .85 * Math.abs(Math.sin(i * .7))
+        "stroke-width": 1.6, "stroke-linecap": "round"
       });
     }
   }
@@ -206,7 +201,7 @@
     $("#count").textContent = done + " de " + total + (total === 1 ? " tarea completada" : " tareas completadas");
     $("#status").textContent = !total ? "Listo para comenzar." : done === total ? "Todo listo." : "En movimiento.";
     $$("#ticks line").forEach((tick, i) => {
-      tick.setAttribute("stroke", i < Math.round(percent * .6) ? "var(--v)" : "#292929");
+      tick.setAttribute("stroke", i < Math.round(percent * .6) ? "var(--violet)" : "#1A2033");
     });
     $("#metric-pending").textContent = total - done;
     $("#metric-done").textContent = done;
@@ -304,11 +299,11 @@
 
   function ideas() {
     const list = $("#ideas-list");
-    const needle = $("#ideas-search").value.trim().toLocaleLowerCase();
+    const needle = D.foldText($("#ideas-search").value.trim());
     clear(list);
     $("#ideas-counter").textContent = D.countLabel(model.ideas.length, "idea", "ideas");
     const visible = model.ideas.filter((x) =>
-      (x.title + " " + x.detail).toLocaleLowerCase().includes(needle)).slice().reverse();
+      D.foldText(x.title + " " + x.detail).includes(needle)).slice().reverse();
     if (!visible.length) appendEmpty(list, "No se encontraron ideas.");
     for (const record of visible) {
       const item = element("li", "entry-card");
@@ -660,11 +655,11 @@
           $("#character-new").click(); $("#prompt-new").click();
           notify("Respaldo restaurado correctamente.");
         }
-      } catch (_) { notify("No se importó. Selecciona un respaldo JSON válido de Wrbycker (máximo 1 MB)."); }
+      } catch (_) { notify("No se importó. Selecciona un respaldo JSON válido de wrbycker (máximo 1 MB)."); }
       finally { event.target.value = ""; }
     });
     $("#clear-data").addEventListener("click", () => {
-      if (!window.confirm("¿Eliminar TODOS los datos locales de Wrbycker de este navegador?") ||
+      if (!window.confirm("¿Eliminar TODOS los datos locales de wrbycker de este navegador?") ||
           !window.confirm("Última confirmación: no podrás recuperarlos sin un respaldo.")) return;
       if (commit(D.blank(), true)) notify("Datos locales eliminados.");
     });
@@ -672,25 +667,11 @@
 
   function initialize() {
     const THEME_KEY = "wrbycker.control-center.theme";
-    function applyTheme(theme, persist) {
-      document.documentElement.dataset.theme = theme;
-      $("#field-theme").setAttribute("aria-pressed", String(theme === "violet"));
-      $$("[data-field]").forEach(button =>
-        button.setAttribute("aria-pressed", String(button.dataset.field === theme)));
-      $('meta[name="theme-color"]').content = theme === "violet" ? "#05030a" : "#000000";
-      if (persist) {
-        try { localStorage.setItem(THEME_KEY, theme); }
-        catch { notify("Tema aplicado solo para esta sesión."); }
-      }
-    }
-    let initial = "red";
-    try { if (localStorage.getItem(THEME_KEY) === "violet") initial = "violet"; }
+    // Keep the stored theme key. A previous "red" value must not restore that palette.
+    try { localStorage.getItem(THEME_KEY); }
     catch { /* The app also runs with storage disabled. */ }
-    applyTheme(initial, false);
-    $("#field-theme").addEventListener("click", () =>
-      applyTheme(document.documentElement.dataset.theme === "red" ? "violet" : "red", true));
-    $$("[data-field]").forEach(button =>
-      button.addEventListener("click", () => applyTheme(button.dataset.field, true)));
+    document.documentElement.dataset.theme = "v2";
+    $('meta[name="theme-color"]').content = "#000000";
     $("#quick-export").addEventListener("click", () => $("#export-data").click());
     $("#quick-import").addEventListener("click", () => $("#import-data").click());
     model = load();
@@ -716,7 +697,7 @@
         }
         const scope = new URL("./", location.href);
         const key = scope.pathname.replace(/[^a-z0-9]/gi, "-");
-        const name = "wrbycker-control-" + key + "-v20";
+        const name = "wrbycker-control-" + key + "-v21";
         const shell = await caches.match(new URL("index.html", scope), { cacheName: name });
         updateStatus(shell ? "Acceso sin conexión preparado ✓" :
           "Caché sin conexión pendiente. Abre esta app con internet.");

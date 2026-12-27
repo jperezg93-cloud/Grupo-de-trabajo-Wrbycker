@@ -89,13 +89,28 @@
     try { return validateData(JSON.parse(text)); }
     catch (_) { return null; }
   }
+  function tidyPrompt(text) {
+    return String(text)
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/[ \t]{2,}/g, " ")
+      .replace(/[ \t]+([.,;:!?])/g, "$1")
+      .replace(/([:：])[ \t]*\./g, "$1")
+      .replace(/\(\s*\)/g, "")
+      .replace(/[ \t]{2,}/g, " ")
+      .trim();
+  }
   function promptFromTemplate(template, variables) {
     if (typeof template !== "string" || template.length > MAX_TEXT.template ||
         !variables || typeof variables !== "object") return "";
     const accepted = ["nombre", "estilo", "formato", "objetivo"];
     const values = {};
     for (const key of accepted) values[key] = limitString(variables[key] || "", 160) ?? "";
-    return template.replace(/\{\{\s*(nombre|estilo|formato|objetivo)\s*\}\}/g, (_, key) => values[key]);
+    const filled = template.replace(/\{\{\s*(nombre|estilo|formato|objetivo)\s*\}\}/g, (_, key) =>
+      values[key] || "[" + key + "]");
+    return tidyPrompt(filled);
+  }
+  function foldText(value) {
+    return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
   }
   function characterToMarkdown(character) {
     const clean = validateRecord(character, "characters");
@@ -139,9 +154,7 @@
     if (!data || typeof data !== "object" ||
         typeof query !== "string" || query.length > 120 ||
         !Number.isSafeInteger(maxResults) || maxResults < 1 || maxResults > 50) return [];
-    const fold = (value) => String(value).normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
-    const needle = fold(query.trim());
+    const needle = foldText(query.trim());
     if (!needle) return [];
     const fields = {
       tasks: ["title", "detail"], ideas: ["title", "detail"],
@@ -156,8 +169,8 @@
         if (!record || !validId(record.id) || typeof record.title !== "string") continue;
         const values = fields[type].map((field) =>
           typeof record[field] === "string" ? record[field] : "");
-        if (!values.some((value) => fold(value).includes(needle))) continue;
-        const snippet = values.slice(1).find((value) => fold(value).includes(needle)) ||
+        if (!values.some((value) => foldText(value).includes(needle))) continue;
+        const snippet = values.slice(1).find((value) => foldText(value).includes(needle)) ||
           values[1] || "";
         found.push({ type, id: record.id, title: record.title, snippet: snippet.slice(0, 160) });
         if (found.length >= maxResults) return found;
@@ -175,7 +188,8 @@
   const api = Object.freeze({
     VERSION, MAX_ITEMS, MAX_IMPORT_BYTES, TYPES, STATUS, DEFAULT_PROMPTS,
     blank, limitString, validId, validateRecord, validateData, parseBackup,
-    promptFromTemplate, characterToMarkdown, runWorkflow, searchRecords, textFileStats, countLabel
+    promptFromTemplate, characterToMarkdown, runWorkflow, searchRecords, textFileStats, countLabel,
+    foldText, tidyPrompt
   });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.WrbyckerData = api;
