@@ -697,7 +697,7 @@
         }
         const scope = new URL("./", location.href);
         const key = scope.pathname.replace(/[^a-z0-9]/gi, "-");
-        const name = "wrbycker-control-" + key + "-v22";
+        const name = "wrbycker-control-" + key + "-v23";
         const shell = await caches.match(new URL("index.html", scope), { cacheName: name });
         updateStatus(shell ? "Acceso sin conexión preparado ✓" :
           "Caché sin conexión pendiente. Abre esta app con internet.");

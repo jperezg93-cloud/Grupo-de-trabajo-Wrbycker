@@ -173,28 +173,38 @@ select { text-overflow: ellipsis }
 }
 .notice:empty { padding: 0 }
 .eco-links { display: flex; flex-direction: column; align-items: flex-start; margin-top: 8px }
+.inicio-stage {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin: -8px 0 28px; padding: 8px 0 4px;
+}
+.inicio-stage .cover {
+  position: absolute; z-index: 0; pointer-events: none;
+  top: -22%; right: -12%; width: 108%; height: 138%;
+  object-fit: cover; object-position: 74% 40%;
+  border: 0; background: transparent; opacity: .52;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 74%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 74%, transparent 100%);
+  mask-composite: intersect;
+}
+.inicio-stage::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(0,0,0,.62) 0%, rgba(0,0,0,.28) 48%, rgba(0,0,0,.58) 100%),
+    linear-gradient(to bottom, rgba(0,0,0,.18) 0%, transparent 36%, rgba(0,0,0,.78) 100%);
+}
+.inicio-stage .hero,
+.inicio-stage .actions,
+.inicio-stage .core { position: relative; z-index: 1 }
 .hero { margin-bottom: 18px }
 .hero h1 { font-size: clamp(36px, 10vw, 64px); line-height: .96; letter-spacing: -.05em; font-weight: 700 }
 .hero p { max-width: 42ch; margin-top: 12px; color: var(--mut) }
-.hero .eyebrow { color: var(--rule); font-size: 14px; letter-spacing: -.01em }
-.cover-blend {
-  margin: 8px 0 28px; overflow: hidden; background: transparent;
-}
-.cover-blend .cover {
-  display: block; width: 128%; max-width: none; height: 148px; margin-left: -14%;
-  object-fit: cover; object-position: 72% 48%;
-  border: 0; border-radius: 0; background: transparent;
-  opacity: .7;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
-  mask-composite: intersect;
-}
 .core { margin: 0 0 28px; padding: 8px 0 4px; text-align: center }
+.core svg { background: radial-gradient(circle, rgba(11,14,25,.88) 0 46%, transparent 68%) }
 .core svg { display: block; width: min(48vw, 168px); height: auto; margin: 0 auto 10px }
 .core h2 { font-size: 20px; font-weight: 650; letter-spacing: -.03em }
 #count { font: 500 13px/1.4 var(--sans); color: var(--dim) }
@@ -213,15 +223,33 @@ select { text-overflow: ellipsis }
   main:has(#view-overview:not([hidden])) { max-width: 1080px; padding: 28px 56px 150px }
   header { margin-bottom: 40px }
   #view-overview:not([hidden]) { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 36px; align-items: start }
+  #view-overview .inicio-stage {
+    grid-column: 1 / -1; grid-row: 1;
+    display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 36px; align-items: start;
+    margin: -12px 0 8px; padding: 12px 0 8px;
+  }
+  #view-overview .inicio-stage .cover {
+    top: -30%; right: -16%; width: 78%; height: 156%; opacity: .4;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 24%, #000 70%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 70%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 24%, #000 70%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 12%, #000 70%, transparent 100%);
+  }
+  #view-overview .inicio-stage::after {
+    background:
+      radial-gradient(circle at 78% 40%, rgba(0,0,0,.78) 0%, rgba(0,0,0,.42) 26%, transparent 54%),
+      linear-gradient(to right, rgba(0,0,0,.58) 0%, rgba(0,0,0,.22) 48%, rgba(0,0,0,.5) 100%),
+      linear-gradient(to bottom, rgba(0,0,0,.16) 0%, transparent 36%, rgba(0,0,0,.8) 100%);
+  }
   #view-overview .hero { grid-column: 1 / span 7; grid-row: 1; margin: 0 }
   #view-overview .actions { grid-column: 1 / span 7; grid-row: 2; margin: 22px 0 0 }
   #view-overview .core { grid-column: 8 / span 5; grid-row: 1 / span 2; align-self: center; margin: 0 }
-  #view-overview .cover-blend { grid-column: 1 / -1; grid-row: 3; margin: 28px 0 0 }
-  #view-overview .cover-blend .cover { height: 188px }
-  #view-overview > .section { grid-column: 1 / span 6; grid-row: 4; margin: 40px 0 0 }
+  #view-overview > .section { grid-column: 1 / span 6; grid-row: 2; margin: 40px 0 0 }
   #view-overview > .section + .section { grid-column: 7 / span 6 }
-  #view-overview .summary-link { grid-column: 1 / -1; grid-row: 5; margin-top: 36px }
-  #view-overview .wb-sign { grid-column: 1 / -1; grid-row: 6; margin-top: 48px }
+  #view-overview .summary-link { grid-column: 1 / -1; grid-row: 3; margin-top: 36px }
+  #view-overview .wb-sign { grid-column: 1 / -1; grid-row: 4; margin-top: 48px }
 }
 @media (max-width: 699px) {
   header { margin-bottom: 22px }
@@ -230,8 +258,9 @@ select { text-overflow: ellipsis }
   .hero p { margin-top: 8px }
   .actions { margin-bottom: 16px }
   .actions button { min-height: 48px }
-  .cover-blend .cover { height: 96px; opacity: .62 }
-  .core { margin-bottom: 18px }
+  .inicio-stage { margin-bottom: 18px }
+  .inicio-stage .cover { top: -10%; right: -22%; width: 118%; height: 86%; opacity: .42 }
+  .core { margin-bottom: 8px }
   .core svg { width: min(42vw, 140px) }
 }
 @media (max-width: 350px) {
