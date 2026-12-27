@@ -217,8 +217,8 @@ test("each offline worker can launch without any network, on both installed path
     });
     const offlinePage = await reply;
     const html = await offlinePage.text();
-    assert.ok(html.includes('app.js?v=19"'), folder + " should open offline");
-    const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|svg|jpg)(?:\?v=19)?)"/g)].map((m) => m[1]);
+    assert.ok(html.includes('app.js?v=20"'), folder + " should open offline");
+    const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|svg|jpg)(?:\?v=20)?)"/g)].map((m) => m[1]);
     assert.equal(assets.length, 6);
     for (const name of assets) {
       assert.ok(stored.has(new URL(name, scope).href), "not precached: " + name);
@@ -260,7 +260,7 @@ test("bundled app does not use third-party scripts", () => {
   const html = fs.readFileSync(path.join(__dirname, "../docs/app/index.html"), "utf8");
   assert.equal(/<script[^>]+src=["']https?:\/\//.test(html), false);
   assert.ok(html.includes('src="logic.js"'));
-  assert.ok(html.includes('src="app.js?v=19"'));
+  assert.ok(html.includes('src="app.js?v=20"'));
 });
 
 test("JSON restore control has one visible accessible picker in both builds", () => {
@@ -277,11 +277,11 @@ test("JSON restore control has one visible accessible picker in both builds", ()
   }
 });
 
-test("offline app and readiness check use the current v19 cache", () => {
+test("offline app and readiness check use the current v20 cache", () => {
   const sw = fs.readFileSync(path.join(shared, "sw.js"), "utf8");
   const js = fs.readFileSync(path.join(shared, "app.js"), "utf8");
-  assert.ok(sw.includes('const CACHE = PREFIX + "v19";'));
-  assert.ok(js.includes('"-v19"'));
+  assert.ok(sw.includes('const CACHE = PREFIX + "v20";'));
+  assert.ok(js.includes('"-v20"'));
 });
 
 test("Spanish item counters use singular and plural correctly", () => {
@@ -362,15 +362,15 @@ test("global search is bundled in both launch paths without changing stored sche
     assert.equal((html.match(/id="global-search-input"/g)||[]).length, 1);
     assert.ok(html.includes('id="global-search-results"'));
     assert.ok(html.includes('aria-live="polite"'));
-    assert.ok(html.includes('href="https://sites.google.com/view/wrbycker"'), "official brand gateway must be linked");
+    assert.ok(html.includes('href="https://jperezg93-cloud.github.io/Wrbycker/"'), "official brand gateway must be linked");
     assert.ok(html.includes("Control Center V2"));
     assert.ok(js.includes("D.searchRecords(model, query, 25)"));
     assert.ok(js.includes('$("#global-search-input").addEventListener("input", searchAll)'));
     assert.ok(js.includes("VISTA PREVIA DEL RESPALDO"));
     assert.ok(css.includes(".global-result-button"));
     assert.ok(logic.includes("function searchRecords("));
-    assert.ok(js.includes('"-v19"'));
-    assert.ok(fs.readFileSync(path.join(shared, "sw.js"),"utf8").includes('PREFIX + "v19"'));
+    assert.ok(js.includes('"-v20"'));
+    assert.ok(fs.readFileSync(path.join(shared, "sw.js"),"utf8").includes('PREFIX + "v20"'));
   }
   assert.equal(D.VERSION, 1);
   assert.deepEqual(D.blank(), {version:1,tasks:[],ideas:[],prompts:[],characters:[],workflows:[]});
@@ -402,7 +402,7 @@ test("V2 mobile Control Center uses existing modules and preserved local data fo
     assert.equal(js.includes('for (const btn of $("[data-go]")) {'), false, "do not iterate a single DOM element");
     assert.ok(js.includes('const moreMenu = $("#dock-more-menu")'), "More menu must be wired after shortcut handlers");
     assert.ok(js.includes('"wrbycker.control-center.v1"'));
-    assert.ok(sw.includes('PREFIX + "v19"'));
+    assert.ok(sw.includes('PREFIX + "v20"'));
   }
   const data = D.blank();
   data.tasks.push(task());

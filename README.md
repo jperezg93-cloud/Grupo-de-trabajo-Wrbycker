@@ -19,7 +19,7 @@ Tus datos se guardan solo en tu navegador: sin cuentas, sin pagos y sin seguimie
 ## Abrir
 
 - [Control Center](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/)
-- [Puerta principal](https://sites.google.com/view/wrbycker)
+- [Puerta principal](https://jperezg93-cloud.github.io/Wrbycker/)
 
 ## Licencia
 

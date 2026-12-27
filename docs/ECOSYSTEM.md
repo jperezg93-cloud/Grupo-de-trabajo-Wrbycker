@@ -1,10 +1,10 @@
 # Ecosistema WrBycker
 
-La [Puerta Principal](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/puerta/) es la entrada oficial. El [portafolio](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/marca.html), Agent Lab y la guía conservan direcciones propias.
+La [Puerta Principal](https://jperezg93-cloud.github.io/Wrbycker/) es la entrada oficial. El [portafolio](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/marca.html), Agent Lab y la guía conservan direcciones propias.
 
 | Componente | Responsabilidad | Fuente |
 | --- | --- | --- |
-| Puerta Principal | Presentación, acceso a los dos espacios y enlaces del creador | `Grupo-de-trabajo-Wrbycker/docs/puerta/` |
+| Puerta Principal | Presentación, acceso a los dos espacios y enlaces del creador | `https://jperezg93-cloud.github.io/Wrbycker/` |
 | [Universe](https://jperezg93-cloud.github.io/wrbycker-universe/) | Exploración pública de personajes, historias, skills y plataformas | [wrbycker-universe](https://github.com/jperezg93-cloud/wrbycker-universe) |
 | [Control Center](https://jperezg93-cloud.github.io/Grupo-de-trabajo-Wrbycker/app/) | Gestión en el dispositivo de tareas, ideas, plantillas, fichas y workflows | `docs/app/` y entrada compatible `app/` |
 
