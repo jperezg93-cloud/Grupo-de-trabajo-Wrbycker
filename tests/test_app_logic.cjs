@@ -238,8 +238,8 @@ test("each offline worker can launch without any network, on both installed path
     });
     const offlinePage = await reply;
     const html = await offlinePage.text();
-    assert.ok(html.includes('app.js?v=21"'), folder + " should open offline");
-    const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|svg|jpg|png)(?:\?v=21)?)"/g)].map((m) => m[1]);
+    assert.ok(html.includes('app.js?v=22"'), folder + " should open offline");
+    const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|svg|jpg|png)(?:\?v=22)?)"/g)].map((m) => m[1]);
     assert.equal(assets.length, 7);
     for (const name of assets) {
       assert.ok(stored.has(new URL(name, scope).href), "not precached: " + name);
@@ -286,7 +286,7 @@ test("bundled app does not use third-party scripts", () => {
   const html = fs.readFileSync(path.join(__dirname, "../docs/app/index.html"), "utf8");
   assert.equal(/<script[^>]+src=["']https?:\/\//.test(html), false);
   assert.ok(html.includes('src="logic.js"'));
-  assert.ok(html.includes('src="app.js?v=21"'));
+  assert.ok(html.includes('src="app.js?v=22"'));
 });
 
 test("JSON restore control has one visible accessible picker in both builds", () => {
@@ -303,11 +303,11 @@ test("JSON restore control has one visible accessible picker in both builds", ()
   }
 });
 
-test("offline app and readiness check use the current v21 cache", () => {
+test("offline app and readiness check use the current v22 cache", () => {
   const sw = fs.readFileSync(path.join(shared, "sw.js"), "utf8");
   const js = fs.readFileSync(path.join(shared, "app.js"), "utf8");
-  assert.ok(sw.includes('const CACHE = PREFIX + "v21";'));
-  assert.ok(js.includes('"-v21"'));
+  assert.ok(sw.includes('const CACHE = PREFIX + "v22";'));
+  assert.ok(js.includes('"-v22"'));
 });
 
 test("Spanish item counters use singular and plural correctly", () => {
@@ -398,8 +398,8 @@ test("global search is bundled in both launch paths without changing stored sche
     assert.ok(css.includes(".global-result-button"));
     assert.ok(logic.includes("function searchRecords("));
     assert.ok(logic.includes("function foldText("));
-    assert.ok(js.includes('"-v21"'));
-    assert.ok(fs.readFileSync(path.join(shared, "sw.js"),"utf8").includes('PREFIX + "v21"'));
+    assert.ok(js.includes('"-v22"'));
+    assert.ok(fs.readFileSync(path.join(shared, "sw.js"),"utf8").includes('PREFIX + "v22"'));
   }
   assert.equal(D.VERSION, 1);
   assert.deepEqual(D.blank(), {version:1,tasks:[],ideas:[],prompts:[],characters:[],workflows:[]});
@@ -438,7 +438,7 @@ test("V2 mobile Control Center uses existing modules and preserved local data fo
     assert.equal(js.includes('for (const btn of $("[data-go]")) {'), false, "do not iterate a single DOM element");
     assert.ok(js.includes('const moreMenu = $("#dock-more-menu")'), "More menu must be wired after shortcut handlers");
     assert.ok(js.includes('"wrbycker.control-center.v1"'));
-    assert.ok(sw.includes('PREFIX + "v21"'));
+    assert.ok(sw.includes('PREFIX + "v22"'));
   }
   const data = D.blank();
   data.tasks.push(task());
@@ -464,6 +464,9 @@ test("V2 ships the signed composition without prototype content or storage chang
   assert.ok(html.includes('id="signature-knockout"'));
   assert.equal(html.includes("Created by Jael · WrBycker"), false);
   assert.ok(html.includes("cover-control-center.png"));
+  assert.ok(html.includes('<p class="eyebrow">wrbycker</p>'));
+  assert.equal(html.includes('<p class="eyebrow">wrbycker Control Center</p>'), false);
+  assert.ok(html.indexOf('class="actions"') < html.indexOf('class="cover-blend"'));
   assert.ok(html.includes("https://jperezg93-cloud.github.io/wrbycker-universe/"));
   assert.ok(html.includes("https://github.com/jperezg93-cloud/Wrbycker-Os-Launcher/releases/tag/v2.2"));
   assert.ok(html.includes("https://jperezg93-cloud.github.io/Wrbycker---PixelBoard-Theme-Creador/"));

@@ -8,9 +8,9 @@
   <meta name="color-scheme" content="dark">
   <title>wrbycker Control Center</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="app.css?v=21">
+  <link rel="stylesheet" href="app.css?v=22">
   <script src="logic.js" defer></script>
-  <script src="app.js?v=21" defer></script>
+  <script src="app.js?v=22" defer></script>
   <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
@@ -78,10 +78,17 @@
     </section>
     <section id="view-overview" aria-labelledby="overview-title" hidden>
       <div class="hero">
-        <p class="eyebrow">wrbycker Control Center</p>
+        <p class="eyebrow">wrbycker</p>
         <h1 id="overview-title" tabindex="-1">Control Center</h1>
         <p>Organiza, orienta y resuelve. Un espacio local para tu trabajo.</p>
-        <img class="cover" src="../../assets/cover-control-center.png" alt="Portada de wrbycker Control Center" width="1280" height="720">
+      </div>
+      <div class="actions">
+        <button type="button" data-go="tasks" data-focus="task-title"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span>Nueva tarea
+        </button>
+        <button type="button" data-go="ideas" data-focus="idea-title"><span aria-hidden="true" class="mint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C11 9 9 11 2 12c7 1 9 3 10 10 1-7 3-9 10-10C15 11 13 9 12 2Z"/></svg></span>Nueva idea
+        </button>
+        <button type="button" id="quick-export"><span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></span>Exportar</button>
+        <button type="button" id="quick-import"><span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></span>Importar</button>
       </div>
       <div class="core">
         <svg viewBox="0 0 240 240" role="img" aria-label="Progreso de tareas" id="dial">
@@ -92,14 +99,9 @@
         <h2 id="status">Listo para comenzar.</h2>
         <p id="count">0 de 0 tareas completadas</p>
       </div>
-      <div class="actions">
-        <button type="button" data-go="tasks" data-focus="task-title"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span>Nueva tarea
-        </button>
-        <button type="button" data-go="ideas" data-focus="idea-title"><span aria-hidden="true" class="mint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C11 9 9 11 2 12c7 1 9 3 10 10 1-7 3-9 10-10C15 11 13 9 12 2Z"/></svg></span>Nueva idea
-        </button>
-        <button type="button" id="quick-export"><span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></span>Exportar</button>
-        <button type="button" id="quick-import"><span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></span>Importar</button>
-      </div>
+      <figure class="cover-blend">
+        <img class="cover" src="../../assets/cover-control-center.png" alt="Portada de wrbycker Control Center" width="1280" height="720">
+      </figure>
       <div class="section">
         <h2 class="eyebrow">Espacio creativo</h2>
         <button type="button" class="studio" data-go="prompts"><span class="arrow"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span><span class="copy-h2">Prompt Studio</span><span class="copy-p">De la intención a la instrucción. Aquí viven tus plantillas.</span>

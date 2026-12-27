@@ -40,7 +40,7 @@ Los tests JavaScript se encuentran en `tests/` de la raíz del repositorio.
 
 `logic.js` concentra validación, modelos de datos, plantillas y reglas y también puede ejecutarse con Node para pruebas. `app.js` solo controla formularios, interfaz y almacenamiento. `sw.js` almacena los recursos estáticos de la aplicación para uso sin conexión, sin ejecutar tareas programadas. `manifest.webmanifest` habilita el modo instalable.
 
-## Interfaz v2.0 y caché v21
+## Interfaz v2.0 y caché v22
 
 La bienvenida aparece al abrir la raíz sin datos guardados ni un destino explícito. «Comenzar a trabajar» lleva a `#overview`. Si aún no se ha guardado nada, la bienvenida puede reaparecer en una visita nueva a la raíz. Configuración permite volver a abrirla. No se escribe una preferencia al iniciar.
 
@@ -50,7 +50,7 @@ La barra inferior ofrece Inicio, Tareas, Ideas y Más. El progreso muestra tarea
 
 Tras guardar una conversión manual, el mismo flujo y origen quedan bloqueados durante 1,6 segundos. «Repetir» solicita confirmación explícita. El bloqueo vive en la pestaña y se libera al cambiar de origen. La aplicación conserva la detección de modificaciones simultáneas entre pestañas.
 
-Las dos rutas usan los mismos scripts y estilos. La revisión de CSS y JS evita que el worker v20 entregue esos archivos antiguos junto con el HTML actual. El worker v21 guarda el logotipo oficial, la portada, la firma y los recursos necesarios antes de activarse. El identificador, el alcance, la ruta de inicio y los iconos de instalación se conservan.
+Las dos rutas usan los mismos scripts y estilos. La revisión de CSS y JS evita que el worker v21 entregue esos archivos antiguos junto con el HTML actual. El worker v22 guarda el logotipo oficial, la portada, la firma y los recursos necesarios antes de activarse. El identificador, el alcance, la ruta de inicio y los iconos de instalación se conservan.
 
 Con Playwright para Python y Chromium disponibles, `python tests/control_center_browser.py` comprueba las dos rutas en perfiles aislados de un servidor local temporal. Se puede indicar el ejecutable mediante `CHROMIUM_BIN`. Esta prueba adicional es independiente de las pruebas de Node y de la matriz de Python.
 
