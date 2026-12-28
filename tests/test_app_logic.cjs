@@ -238,8 +238,8 @@ test("each offline worker can launch without any network, on both installed path
     });
     const offlinePage = await reply;
     const html = await offlinePage.text();
-    assert.ok(html.includes('app.js?v=23"'), folder + " should open offline");
-    const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|svg|jpg|png)(?:\?v=23)?)"/g)].map((m) => m[1]);
+    assert.ok(html.includes('app.js?v=24"'), folder + " should open offline");
+    const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:css|js|svg|jpg|png)(?:\?v=24)?)"/g)].map((m) => m[1]);
     assert.equal(assets.length, 7);
     for (const name of assets) {
       assert.ok(stored.has(new URL(name, scope).href), "not precached: " + name);
@@ -286,7 +286,7 @@ test("bundled app does not use third-party scripts", () => {
   const html = fs.readFileSync(path.join(__dirname, "../docs/app/index.html"), "utf8");
   assert.equal(/<script[^>]+src=["']https?:\/\//.test(html), false);
   assert.ok(html.includes('src="logic.js"'));
-  assert.ok(html.includes('src="app.js?v=23"'));
+  assert.ok(html.includes('src="app.js?v=24"'));
 });
 
 test("JSON restore control has one visible accessible picker in both builds", () => {
@@ -303,11 +303,27 @@ test("JSON restore control has one visible accessible picker in both builds", ()
   }
 });
 
-test("offline app and readiness check use the current v23 cache", () => {
+test("text analysis file picker is a visible Spanish control in both builds", () => {
+  for (const folder of ["app", "docs/app"]) {
+    const root = path.join(__dirname, "..", folder);
+    const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+    const css = fs.readFileSync(path.join(shared, "app.css"), "utf8");
+    assert.equal((html.match(/id="inspect-file"/g) || []).length, 1);
+    assert.ok(html.includes('for="inspect-file" class="file-label"'));
+    assert.ok(html.includes("Seleccionar archivo de texto"));
+    assert.equal(html.includes("Choose File"), false);
+    assert.ok(css.includes("#inspect-file { position: absolute;"));
+    assert.ok(css.includes("#inspect-file:focus-visible + .file-label"));
+    assert.ok(css.includes("scrollbar-color: rgba(155, 117, 239, .42) #0B0E19"));
+    assert.equal(html.includes('onclick="'), false);
+  }
+});
+
+test("offline app and readiness check use the current v24 cache", () => {
   const sw = fs.readFileSync(path.join(shared, "sw.js"), "utf8");
   const js = fs.readFileSync(path.join(shared, "app.js"), "utf8");
-  assert.ok(sw.includes('const CACHE = PREFIX + "v23";'));
-  assert.ok(js.includes('"-v23"'));
+  assert.ok(sw.includes('const CACHE = PREFIX + "v24";'));
+  assert.ok(js.includes('"-v24"'));
 });
 
 test("Spanish item counters use singular and plural correctly", () => {
@@ -398,8 +414,8 @@ test("global search is bundled in both launch paths without changing stored sche
     assert.ok(css.includes(".global-result-button"));
     assert.ok(logic.includes("function searchRecords("));
     assert.ok(logic.includes("function foldText("));
-    assert.ok(js.includes('"-v23"'));
-    assert.ok(fs.readFileSync(path.join(shared, "sw.js"),"utf8").includes('PREFIX + "v23"'));
+    assert.ok(js.includes('"-v24"'));
+    assert.ok(fs.readFileSync(path.join(shared, "sw.js"),"utf8").includes('PREFIX + "v24"'));
   }
   assert.equal(D.VERSION, 1);
   assert.deepEqual(D.blank(), {version:1,tasks:[],ideas:[],prompts:[],characters:[],workflows:[]});
@@ -438,7 +454,7 @@ test("V2 mobile Control Center uses existing modules and preserved local data fo
     assert.equal(js.includes('for (const btn of $("[data-go]")) {'), false, "do not iterate a single DOM element");
     assert.ok(js.includes('const moreMenu = $("#dock-more-menu")'), "More menu must be wired after shortcut handlers");
     assert.ok(js.includes('"wrbycker.control-center.v1"'));
-    assert.ok(sw.includes('PREFIX + "v23"'));
+    assert.ok(sw.includes('PREFIX + "v24"'));
   }
   const data = D.blank();
   data.tasks.push(task());

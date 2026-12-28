@@ -156,6 +156,9 @@ select { text-overflow: ellipsis }
 .file-label { cursor: pointer; padding: 15px; margin-bottom: 8px }
 #import-data { position: absolute; width: 1px; min-height: 0; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); border: 0 }
 #import-data:focus-visible + .file-label { outline: 2px solid var(--violet); outline-offset: 3px }
+#inspect-file { position: absolute; width: 1px; min-height: 0; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); border: 0 }
+#inspect-file:focus-visible + .file-label { outline: 2px solid var(--violet); outline-offset: 3px }
+.upload-panel .file-label { margin-top: 8px }
 .entry-list, .stack-list { list-style: none; padding: 0 }
 .entry-card, .overview-entry, .empty { padding: 18px 0; border-bottom: 1px solid var(--line) }
 .entry-detail { white-space: pre-wrap; margin-top: 6px }
@@ -298,3 +301,22 @@ footer.wb-sign {
 .svg-filters { position: absolute; width: 0; height: 0; overflow: hidden }
 .wb-sign small { display: block; margin: 10px auto 0; font-size: 13px; color: #c8c8c8 }
 #view-overview .wb-sign { margin-inline: 0 }
+
+/* Configuración: barra de desplazamiento discreta, paleta v2.0 */
+dialog:has(#view-settings:not([hidden])) {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(155, 117, 239, .42) #0B0E19;
+}
+dialog:has(#view-settings:not([hidden]))::-webkit-scrollbar { width: 8px }
+dialog:has(#view-settings:not([hidden]))::-webkit-scrollbar-track {
+  background: #0B0E19; border-radius: 99px;
+}
+dialog:has(#view-settings:not([hidden]))::-webkit-scrollbar-thumb {
+  background: rgba(155, 117, 239, .42); border-radius: 99px; border: 2px solid #0B0E19;
+}
+dialog:has(#view-settings:not([hidden]))::-webkit-scrollbar-thumb:hover {
+  background: rgba(114, 57, 252, .55);
+}
+dialog:has(#view-settings:not([hidden]))::-webkit-scrollbar-button {
+  display: none; width: 0; height: 0;
+}
