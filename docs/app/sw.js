@@ -1,15 +1,15 @@
-/* Offline app shell v23. Scoped to this installed PWA location.
+/* Offline app shell v24. Scoped to this installed PWA location.
  * Never cache personal content; only static files checked into the repository.
  */
 "use strict";
 const SCOPE = self.registration.scope;
 const SCOPE_KEY = new URL(SCOPE).pathname.replace(/[^a-z0-9]/gi, "-");
 const PREFIX = "wrbycker-control-" + SCOPE_KEY + "-";
-const CACHE = PREFIX + "v23";
+const CACHE = PREFIX + "v24";
 // The stable launch URL and the older /docs/app/ installation use the same files.
 const files = self.wrbyckerFiles || "./";
 const asset = (name) => new URL(name, SCOPE).href;
-const CORE = ["index.html", "manifest.webmanifest", files + "app.css?v=23", files + "logic.js", files + "../brand/wrbycker.jpg", files + "app.js?v=23"];
+const CORE = ["index.html", "manifest.webmanifest", files + "app.css?v=24", files + "logic.js", files + "../brand/wrbycker.jpg", files + "app.js?v=24"];
 const OPTIONAL = ["wb-icon-192-v2.png", "wb-icon-512-v2.png", "../favicon.svg",
   "../../assets/cover-control-center.png", "../../assets/wrbycker-signature-card.png"]
   .map((name) => files + name);
@@ -23,7 +23,7 @@ self.addEventListener("install", (event) => {
     // Reject a stale document during rollout rather than activating an incompatible shell.
     const page = await cache.match(asset("index.html"));
     const html = await page.text();
-    if (!html.includes('app.js?v=23"') || !html.includes('app.css?v=23"')) {
+    if (!html.includes('app.js?v=24"') || !html.includes('app.css?v=24"')) {
       await caches.delete(CACHE);
       throw new Error("Control Center shell is out of date");
     }
