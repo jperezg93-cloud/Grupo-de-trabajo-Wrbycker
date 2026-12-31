@@ -1,11 +1,11 @@
 ---
 name: wrbycker-workspace-report
-description: Generate an offline, read-only metadata inventory of permitted workspace text files using Wrbycker Agent Lab's Python CLI. Use for local repository inventories when the user authorizes the workspace.
+description: Generate an offline, read-only metadata inventory of permitted workspace text files using wrbycker Agent Lab's Python CLI. Use for local repository inventories when the user authorizes the workspace.
 ---
 
-# Wrbycker Workspace Report
+# wrbycker Workspace Report
 
-Use this skill only when a user wants a **local metadata inventory** of a directory they can access, and when Python 3.11+ and the Wrbycker Agent Lab source code are available in the execution environment.
+Use this skill only when a user wants a **local metadata inventory** of a directory they can access, and when Python 3.11+ and the wrbycker Agent Lab source code are available in the execution environment.
 
 ## Workflow
 

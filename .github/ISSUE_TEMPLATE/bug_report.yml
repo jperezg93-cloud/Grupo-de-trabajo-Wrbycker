@@ -1,5 +1,5 @@
 name: "Reporte de error"
-description: "Ayúdanos a reproducir un problema en Wrbycker Agent Lab"
+description: "Ayúdanos a reproducir un problema en wrbycker Agent Lab"
 title: "[Bug]: "
 labels: ["bug"]
 body:

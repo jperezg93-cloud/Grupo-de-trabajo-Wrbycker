@@ -1,6 +1,6 @@
 # Contribuir
 
-Gracias por colaborar con Wrbycker Agent Lab.
+Gracias por colaborar con wrbycker Agent Lab.
 
 1. Abre un issue con el problema y el comportamiento esperado (sin secretos ni datos personales).
 2. Crea una rama para los cambios y añade pruebas de regresión.

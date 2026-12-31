@@ -112,7 +112,7 @@ class SiteTests(unittest.TestCase):
     def test_v31_premium_gateway_preserves_canon_links_and_brand(self):
         refined = (DOCS / "laboratorio/puerta-v31/index.html").read_text(encoding="utf-8")
         fallback = (DOCS.parent / "laboratorio/puerta-v31/index.html").read_text(encoding="utf-8")
-        logo_pattern = r'<img alt="Monograma wb original de WrBycker" src="([^"]+)"'
+        logo_pattern = r'<img alt="Monograma wb original de wrbycker" src="([^"]+)"'
         refined_logo = re.search(logo_pattern, refined)
         self.assertIsNotNone(refined_logo)
         self.assertEqual(refined_logo.group(1), "../../brand/wrbycker.jpg")
@@ -184,7 +184,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn(f'href="{PUBLIC}app/"', ecosystem)
         self.assertIn('href="guia.html"', ecosystem)
         self.assertIn('href="https://linktr.ee/wrbycker"', ecosystem)
-        self.assertIn("WrBycker | IA y Afiliados", ecosystem)
+        self.assertIn("wrbycker | IA y Afiliados", ecosystem)
         self.assertIn("mayores de 18 años", ecosystem)
         self.assertIn("comisiones", ecosystem)
         self.assertNotIn("ourdreamai.everflowclient.io", ecosystem)
@@ -203,12 +203,12 @@ class SiteTests(unittest.TestCase):
         self.assertIn('id="proyectos"', brand)
         self.assertIn('id="filosofia"', brand)
         self.assertIn("No porque se haga igual, va a ser igual.", brand)
-        self.assertIn("Wrbycker no busca ser otra página de IA", brand)
+        self.assertIn("wrbycker no busca ser otra página de IA", brand)
         self.assertIn('href="index.html"', brand)
         self.assertIn(f'href="{PUBLIC}app/"', brand)
         self.assertIn('href="ecosistema.html"', brand)
         self.assertIn('href="https://linktr.ee/wrbycker"', brand)
-        for project in ("Wrbycker Agent Lab", "Wrbycker Control Center", "Personajes y experiencias"):
+        for project in ("wrbycker Agent Lab", "wrbycker Control Center", "Personajes y experiencias"):
             self.assertIn(project, brand)
         self.assertIn('src="app/wb-icon-512-v2.png"', brand)
         self.assertNotIn("Nuestros colores", brand)
@@ -247,12 +247,12 @@ class SiteTests(unittest.TestCase):
             self.assertIn('property="og:image"', page)
             self.assertIn('name="twitter:card"', page)
             self.assertIn('href="marca.html"', page)
-        self.assertIn('href="marca.html">Wrbycker', 
+        self.assertIn('href="marca.html">wrbycker', 
                       (DOCS / "guia.html").read_text(encoding="utf-8"))
 
-    def test_control_center_v2_keeps_existing_landing_untouched(self):
+    def test_landing_and_app_show_control_center_v2(self):
         landing = (DOCS / "index.html").read_text(encoding="utf-8")
-        self.assertIn("CONTROL CENTER 1.2", landing)
+        self.assertIn("CONTROL CENTER 2.0", landing)
         for path in (DOCS / "app/index.html", DOCS.parent / "app/index.html"):
             html = path.read_text(encoding="utf-8")
             self.assertIn("wrbycker Control Center", html)
@@ -336,6 +336,26 @@ class SiteTests(unittest.TestCase):
         self.assertIn(".agents/skills/", page)
         codex_skill = DOCS.parent / ".agents" / "skills" / "wrbycker-workspace-report" / "SKILL.md"
         self.assertEqual(codex_skill.read_text(encoding="utf-8"), skill)
+
+    def test_brand_name_is_always_lowercase(self):
+        # Repository names and URLs keep their registered spelling.
+        capitalized = re.compile(r"(?<![\w/.-])(?=[Ww][Rr][Bb]ycker|WRBYCKER)(?!wrbycker)\w+(?![\w-])")
+        root = DOCS.parent
+        pages = [*root.glob("*.html"), *root.glob("app/*.html"), *root.glob("puerta/*.html"),
+                 *root.glob("laboratorio/*/*.html"), *DOCS.rglob("*.html"), *DOCS.rglob("*.svg"),
+                 *(p for p in DOCS.rglob("*.md") if p.name != "DEPLOY.md")]
+        for page in pages:
+            with self.subTest(page=page.relative_to(root).as_posix()):
+                text = page.read_text(encoding="utf-8")
+                self.assertEqual(capitalized.findall(text), [])
+                self.assertNotIn("Created by Jael · wrbycker", text)
+
+    def test_docs_state_the_current_cache_and_products(self):
+        cache = re.search(r'PREFIX \+ "(v\d+)"', (DOCS / "app/sw.js").read_text(encoding="utf-8")).group(1)
+        for name in ("ECOSYSTEM.md", "ROADMAP.md"):
+            text = (DOCS / name).read_text(encoding="utf-8")
+            for phrase in ("caché " + cache, "releases/tag/v2.3", "85 temas"):
+                self.assertIn(phrase, text, name)
 
     def test_respects_reduced_motion(self):
         css = (DOCS / "styles.css").read_text(encoding="utf-8")

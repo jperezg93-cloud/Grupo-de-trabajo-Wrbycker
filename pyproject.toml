@@ -9,7 +9,7 @@ description = "Educational supervised agent with read-only offline reports, cons
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
-authors = [{name = "Wrbycker contributors"}]
+authors = [{name = "wrbycker contributors"}]
 keywords = ["ai", "agents", "responses-api", "human-in-the-loop", "open-source"]
 
 [project.scripts]

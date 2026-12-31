@@ -1,17 +1,21 @@
-# Identidad visual WrBycker — 22 de octubre de 2026
+# Identidad visual wrbycker — documento técnico
 
-**Aprobado por el creador:** un único monograma `wb` sobre el texto `wrbycker`, en minúsculas. El mismo diseño se utilizará para Agent Lab, Control Center y la marca paraguas. Cada proyecto puede añadir un descriptor secundario, pero no cambiar la geometría del símbolo.
+La referencia de marca vigente es [Identidad y dirección conceptual v2.0](manual-oficial.md). Este documento reúne los detalles de los archivos y se actualizó en diciembre de 2026.
+
+**Aprobado por el creador el 22 de octubre de 2026:** un único monograma `wb` sobre el texto `wrbycker`, en minúsculas. El mismo diseño se utilizará para Agent Lab, Control Center y la marca paraguas. Cada proyecto puede añadir un descriptor secundario, pero no cambiar la geometría del símbolo.
 
 ## Paleta oficial
 
 | Función | Valor | Uso |
 |---|---|---|
-| Violeta del monograma | `#7239FC` | Trazo de la w |
+| Negro OLED | `#000000` | Fondo principal |
+| Noche | `#0B0E19` | Superficies e iconos |
+| Violeta del monograma | `#7239FC` | Trazo de la w y acción principal |
 | Blanco de la marca | `#FDFDFD` | Trazo de la b y nombre |
-| Menta de acento | `#75EBCB` | Segmento superior de la b |
-| Negro azulado de soporte | `#0B0E19` | Fondos oscuros, iconos |
+| Menta de acento | `#75EBCB` | Segmento superior de la b e información funcional |
+| Bordes y reglas | `#9B75EF` | Contornos y separadores |
 
-Los valores se aproximaron a partir de los colores dominantes del kit PNG aprobado; no son una especificación Pantone ni garantizan correspondencia de impresión. Para texto y controles pueden usarse tonos más claros de violeta o menta por motivos de contraste accesible sin cambiar los colores del logotipo.
+Los valores del monograma se aproximaron a partir de los colores dominantes del kit PNG aprobado; no son una especificación Pantone ni garantizan correspondencia de impresión. Para texto y controles pueden usarse tonos más claros de violeta o menta por motivos de contraste accesible sin cambiar los colores del logotipo.
 
 ## Activos y límites
 

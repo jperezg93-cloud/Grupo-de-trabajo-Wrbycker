@@ -1,4 +1,17 @@
-# Hoja de ruta de Wrbycker Agent Lab
+# Hoja de ruta de wrbycker
+
+Agent Lab y Control Center viven en este repositorio. wrbycker OS y PixelBoard Studio tienen el suyo y aquí solo se registra su estado público.
+
+## Estado vigente — diciembre de 2026
+
+| Proyecto | Versión pública |
+| --- | --- |
+| Control Center | Interfaz v2.0, caché v24 en ambas entradas |
+| Agent Lab | v0.2 |
+| wrbycker OS | [v2.3](https://github.com/jperezg93-cloud/Wrbycker-Os-Launcher/releases/tag/v2.3) |
+| PixelBoard Studio | [85 temas](https://jperezg93-cloud.github.io/Wrbycker---PixelBoard-Theme-Creador/): 50 estándar, 15 Premium y 20 Exclusivos |
+
+Las secciones siguientes son el historial. Los números de caché que aparecen en ellas corresponden a cada etapa.
 
 ## v0.1 — prototipo educativo (completado)
 - [x] Lectura limitada a archivos dentro de un workspace
@@ -35,7 +48,7 @@
 - [ ] Validación de integración con API real y presupuesto asignado
 - [ ] Soporte opcional AG-UI tras validar su especificación
 
-**No consideres la presencia en esta lista como una función existente hasta verla marcada como completada.** Wrbycker es independiente del proyecto OpenBot de CopilotKit.
+**No consideres la presencia en esta lista como una función existente hasta verla marcada como completada.** wrbycker es independiente del proyecto OpenBot de CopilotKit.
 
 ## Control Center 1.1 — mejoras gratuitas (implementación web)
 
@@ -54,3 +67,10 @@
 - [x] Documentación UX Core y caché v16 en ambas entradas.
 - [x] «Más» confirmado por el propietario en v16 antes de consolidar.
 - [ ] Revisar la instalación física en Android tras la consolidación, incluida la apertura sin conexión.
+
+## Control Center 2.0 — interfaz vigente
+- [x] Paleta oficial v2.0 y barra inferior con Inicio, Tareas, Ideas y Más.
+- [x] Bienvenida con ayuda, que se puede volver a abrir desde Configuración.
+- [x] Repetición de workflows con confirmación explícita.
+- [x] Caché v24 en ambas entradas, sin cambiar `wrbycker.control-center.v1` ni el esquema JSON 1.
+- [ ] Probar la actualización instalada en Android físico, incluido el arranque en modo avión (ver [QA](app/QA.md)).
