@@ -1,4 +1,4 @@
-# Arquitectura: Wrbycker Agent Lab v0.2
+# Arquitectura: wrbycker Agent Lab v0.2
 
 ```text
 CLI local (Python 3.11+)

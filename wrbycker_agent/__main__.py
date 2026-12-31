@@ -1,4 +1,4 @@
-"""Command-line interface for the Wrbycker Agent Lab."""
+"""Command-line interface for the wrbycker Agent Lab."""
 from __future__ import annotations
 
 import argparse
@@ -20,8 +20,8 @@ def approval(path: str, content: str) -> bool:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Wrbycker Agent Lab - agente supervisado y análisis local")
-    parser.add_argument("--version", action="version", version=f"Wrbycker Agent Lab {__version__}")
+    parser = argparse.ArgumentParser(description="wrbycker Agent Lab - agente supervisado y análisis local")
+    parser.add_argument("--version", action="version", version=f"wrbycker Agent Lab {__version__}")
     parser.add_argument("--workspace", default=".", help="Directorio de trabajo (por defecto: actual)")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor", help="Revisar configuración sin usar la API")
@@ -39,7 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         workspace = Workspace(args.workspace)
         if args.command == "doctor":
-            print(f"Wrbycker Agent Lab v{__version__}")
+            print(f"wrbycker Agent Lab v{__version__}")
             print(f"Workspace: {workspace.root}")
             print("OpenAI API key:", "configurada" if os.environ.get("OPENAI_API_KEY") else "ausente")
             print("Modo: lectura por defecto; escritura bajo aprobación interactiva")

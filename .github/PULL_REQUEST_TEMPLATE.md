@@ -7,7 +7,7 @@ Describe el problema y tu solución.
 - [ ] `python -m unittest discover -s tests -v`
 - [ ] No se añadieron claves o datos personales.
 - [ ] Se documentaron los permisos adicionales, si los hay.
-- [ ] No se atribuyó código externo a Wrbycker.
+- [ ] No se atribuyó código externo a wrbycker.
 
 ## Riesgos o límites
 

@@ -45,7 +45,7 @@ def build_report(workspace: Workspace) -> dict[str, Any]:
 
 def format_report(report: dict[str, Any]) -> str:
     lines = [
-        "Wrbycker Agent Lab · Informe local",
+        "wrbycker Agent Lab · Informe local",
         "=" * 34,
         f"Archivos permitidos: {report['file_count']}",
         f"Tamaño total: {report['total_bytes']} bytes",

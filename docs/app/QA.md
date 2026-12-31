@@ -13,7 +13,7 @@
 
 La prueba opcional de navegador se describe en [README.md](README.md). Los resultados históricos que siguen corresponden a versiones anteriores.
 
-# Wrbycker Control Center — verificación de la versión 1.2.0
+# wrbycker Control Center — verificación de la versión 1.2.0
 
 ## Alcance gratuito
 
