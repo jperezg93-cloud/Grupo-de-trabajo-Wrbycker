@@ -487,7 +487,7 @@ test("V2 ships the signed composition without prototype content or storage chang
   assert.ok(html.indexOf('class="inicio-stage"') < html.indexOf('id="overview-title"'));
   assert.ok(html.indexOf('cover-control-center.png') < html.indexOf('class="actions"'));
   assert.ok(html.includes("https://jperezg93-cloud.github.io/wrbycker-universe/"));
-  assert.ok(html.includes("https://github.com/jperezg93-cloud/Wrbycker-Os-Launcher/releases/tag/v2.2"));
+  assert.ok(html.includes("https://github.com/jperezg93-cloud/Wrbycker-Os-Launcher/releases/tag/v2.3"));
   assert.ok(html.includes("https://jperezg93-cloud.github.io/Wrbycker---PixelBoard-Theme-Creador/"));
   assert.equal(html.includes("Agent Lab"), false);
   assert.equal(html.includes("servidor MCP"), false);
